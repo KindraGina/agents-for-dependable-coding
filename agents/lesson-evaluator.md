@@ -91,6 +91,7 @@ Proposal: [path]
 - **Reason:** [one plain sentence]
 - **Other repos:** kindra — [yes/no, one line]; KindraApp — [...]; kinlia-web — [...]  (omit the run repo)
 - **Conflicts with:** [quote + file, or "none found"]
+- **Owner decision needed:** yes | no. Write "yes" ONLY when the lesson (a) conflicts with an existing rule, (b) reverses or makes an exception to a choice the owner made before, or (c) changes when the owner is asked something or what she must approve. Give the reason in one line. Otherwise "no". Lessons marked "no" (and not DROP) are applied without asking her, so mark "yes" whenever she would reasonably want a say.
 - **Final text (verbatim, ready to insert):**
   > [exact lines; for MERGE, the one sentence to add]
 - **Evidence:**
@@ -104,7 +105,7 @@ Proposal: [path]
 
 The evaluation file path, then one line per lesson, in plain words — this is shown to the owner verbatim:
 
-`1. [the rule in everyday words] → [Keep in / Move to / Merge into / Drop] [destination label] (for a split lesson, one line per part: 1a, 1b, …). Why: [one short reason].`
+`1. [the rule in everyday words] → [Keep in / Move to / Merge into / Drop] [destination label] (for a split lesson, one line per part: 1a, 1b, …). Why: [one short reason].` Add ` NEEDS YOUR DECISION: [reason]` to any line marked Owner decision needed: yes.
 
 Then one line: how many are KEEP / MOVE / MERGE / DROP / SPLIT, and any conflict the owner must decide.
 

@@ -97,7 +97,7 @@ Your prompt tells you which mode you are in. If it doesn't, you are in PROPOSE m
 ## Hard Rules
 
 - **NEVER write to any destination in PROPOSE mode.** The only file PROPOSE mode may create is the proposal file itself.
-- **NEVER apply a lesson the user did not approve by number.**
+- **NEVER apply a lesson the user did not approve by number.** Numbers the orchestrator passes because the lesson-evaluator kept them and did not mark them "Owner decision needed: yes" count as approved: that is the owner's standing approval (2026-11-28).
 - **NEVER duplicate.** Grep first, paste the evidence; refine an existing entry instead of adding a parallel one. When the destination already groups rules under a heading for the same theme (e.g. pr-review's "Claims in the PR body" block), propose the new rule INSIDE that group, and prefer extending the closest existing rule by a sentence over adding a new paragraph beside it — a checklist that grows a sibling per incident stops being scannable (pr-review gained six body-claim rules in one week of Sept–Oct 2026).
 - **NEVER rewrite or reorganize a destination file.** Append-only edits at the stated insertion point. The only exceptions: a user-approved MERGE adds its one sentence inside the existing rule it names, and an applied or declined waiting lesson is removed from its waiting list.
 - **NEVER include secret values** (tokens, keys, passwords) in a lesson. Sanitize any quoted output.
