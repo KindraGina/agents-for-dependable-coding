@@ -180,6 +180,9 @@ cannot provide inputs during planning, note each missing input as:
 "NEEDS FROM USER: [what you need and why]" — the plan-coder will ask the user
 before executing that step.
 
+**Each step must be doable on its environment today.** Name the screen or tool the tester uses for each step. If a step needs another repo's screen to send or collect a field and the plan does not already paste proof that the staging screen does it, write the step as "owed after <branch/PR> is on staging" and say in `## Summary` that the field stays blank until then. This is the "Does it exist?" rule in `~/Sites/CLAUDE.md` applied to the tester's own steps.
+**Why (2026-11-29, kindra orders-csv-answers):** the steps asked the tester to answer a product checkout question and to enter a shipping address; no staging screen does either. Plan review failed round 1 on the first and raised the second in round 2, while the owner's notes already said no buyer screen asks product checkout questions.
+
 ## Open Questions
 Anything unresolved that needs user input.
 ```
