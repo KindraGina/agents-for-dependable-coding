@@ -134,15 +134,20 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 4. **Run the lesson step yourself, once, for the whole run** — the critique's Step 7 (`skills/critique/SKILL.md`) launches `lesson-learner` and `lesson-evaluator`, and the spawned Plan Creator cannot launch agents, so it never happens there. Pass every finalize, review, audit and critique file from this run plus the human corrections; skip the pipeline's own end-of-run lesson step so it runs once. It never blocks the Stage 4 summary.
    **Why (2026-11-27, kindra product-orders-quantity-answer):** no lesson step ran at all, and the owner had to ask why.
 
-**If verdict is APPROVE:** Proceed to Stage 4 (Done).
+**If verdict is APPROVE:** Proceed to Stage 3.5 (Save the Work), then Stage 4.
 
 **If verdict is CONCERNS:**
-- Report the concerns to the user.
-- Ask: "The critique found minor concerns. Want me to address them, or are you comfortable shipping as-is?"
+- Do not stop and do not ask. Proceed to Stage 3.5, which opens the pull request as a **draft** with the concerns listed at the top, then Stage 4. The owner decides about the concerns when she reads the summary; any fix becomes one more commit on the same pull request.
 
 **If verdict is REJECT:**
 - Report the rejection to the user with the full list of issues.
 - Do NOT proceed. The user decides next steps (re-run pipeline, manual fixes, etc.).
+
+---
+
+## Stage 3.5 — Save the Work: commit, push, open the pull request (WITHOUT ASKING)
+
+Do exactly what Stage 3.5 of `skills/cascade/SKILL.md` says: commit only this run's work, run the pre-flight merge check, push the feature branch and open a pull request into the staging branch (as a draft if the critique said CONCERNS). Standing owner permission (2026-11-29); this is not a stop. Never into a production branch, never a force push, and never merge. On REJECT, save nothing.
 
 ---
 
@@ -158,14 +163,14 @@ Report a summary to the user:
 - **Pipeline:** /pipeline-light — completed
 - **Critique:** [APPROVE / CONCERNS / REJECT]
 - **Live Verification:** [PASSED — all steps verified with real data / NOT TESTED — no live verification steps in plan / PARTIALLY TESTED — N of M steps verified, K could not be executed]
-- **Saved:** [Committed on <branch> as <sha>, pushed / Committed on <branch>, NOT pushed / NOT committed — changes exist only on disk in <path>]
+- **Saved:** [Committed on <branch> as <sha>, pushed, pull request <link> into <staging branch> (draft if CONCERNS), NOT merged / NOT saved, because <merge conflict in <files> / critique REJECT / target is a production branch> — changes exist only on disk in <path>]
 
-[If APPROVE]: All stages passed. Code is ready for your review before merge.
-[If CONCERNS]: Pipeline passed but critique found minor issues. See [critique file path].
+[If APPROVE]: All stages passed. The one decision left is yours: merge the pull request to put it on staging.
+[If CONCERNS]: Pipeline passed but critique found minor issues: [one everyday sentence each]. The pull request is a draft. Tell me to fix them, or to mark it ready as it is.
 [If REJECT]: Critique rejected the pipeline output. See [critique file path] for details.
 ```
 
-Fill **Saved** from `git status --short` and `git log origin/<branch>..HEAD` run at this moment — never call the work finished or "ready for your review before merge" without it. **Why (2026-10-10, kindra login-history fix):** the cascade-light summary said "Coding stage: finished" and listed staging checks while nothing was committed, so the work could not reach staging.
+Fill **Saved** from `git status --short`, `git log origin/<branch>..HEAD` and `gh pr view --json url,isDraft,state` run at this moment — never call the work finished or "ready for your review before merge" without it. **Why (2026-10-10, kindra login-history fix):** the cascade-light summary said "Coding stage: finished" and listed staging checks while nothing was committed, so the work could not reach staging.
 
 If the critique capped its verdict at CONCERNS because of unverified interaction changes, reproduce its `## Manual Verification Required` steps verbatim in this summary — the user must run them before merge, and the cascade must not present the run as fully passed until then.
 

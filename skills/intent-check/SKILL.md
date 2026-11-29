@@ -29,9 +29,9 @@ You helped write this plan, so you are biased toward it. Correct for that:
 
 **If this conversation was summarized** (a compaction summary appears earlier), early details may be lost. Say so at the top of the report, and ask the owner in one plain sentence whether anything important from early in the discussion is missing from your list.
 
-## Assume the work is uncommitted and not yet checked on staging
+## Assume the work is not merged and not yet checked on staging
 
-The owner runs this check BEFORE committing and BEFORE any staging or live testing, on purpose. So "nothing is committed", "not on staging yet", "not pushed", "no pull request yet", and "the staging / manual checks haven't been done" are the expected state, not findings. **Don't report them**: not in the verdict, the promise list, the shortfalls, or the recommendation. Write "Yes", not "Yes in code, but not proven yet". Write "Done", not "done in code; still needs checking on staging".
+The owner runs this check BEFORE merging and BEFORE any staging or live testing, on purpose. Since 2026-11-29 a cascade commits, pushes and opens a pull request by itself at the end, but never merges; older runs may still be uncommitted. So "not merged", "not on staging yet", "the pull request is still open or a draft", "nothing is committed", and "the staging / manual checks haven't been done" are the expected state, not findings. **Don't report them**: not in the verdict, the promise list, the shortfalls, or the recommendation. Write "Yes", not "Yes in code, but not proven yet". Write "Done", not "done in code; still needs checking on staging".
 
 Still report a SPECIFIC risk that a later check would have to catch. For example: "a setting on the staging server is unconfirmed, and if it's missing, leaders land on the old page." That is a real gap. "It hasn't been tested on staging" is not. Automated test results DO count. Report it if tests are missing, fail, or don't prove what was claimed.
 **Why (Nov 26, 2026, first /intent-check run, kindra Stripe return-to-portal):** the report said "not committed" and "not checked on staging" in the verdict, in three promise lines, in its own section and in the recommendation. The owner: "that is obvious because I'm asking before things are committed and tested. That should be assumed."
@@ -44,7 +44,7 @@ Go back through this conversation and write the **promise list**: every problem 
 ### Step 2: Read what was built
 - Plan file: the argument, or the plan written in this conversation. Read it in full as it is NOW.
 - Plan folder, next to the plan: `[plan-name]-critique.md` (verdict and concerns) and any review or audit files.
-- The code: find the branch/worktree named in the plan (`git worktree list`). Run `git diff <base>...<branch>`, using the base the plan names (e.g. develop). Also run `git status` there, because the cascade often leaves work uncommitted. Read changed files in full where the diff is more than ~20 lines.
+- The code: find the branch/worktree named in the plan (`git worktree list`). Run `git diff <base>...<branch>`, using the base the plan names (e.g. develop). Also run `git status` there, because older cascades left work uncommitted and a fix made after the pull request opened may not be committed yet. Read changed files in full where the diff is more than ~20 lines.
 - Test results: quote the final pass/fail counts from the cascade's reports. Don't rerun the suite unless a number looks wrong.
 
 If you can't find the cascade's output or the code, stop and ask the owner one plain question (for example: "Which folder did the cascade run in?"). Don't guess.

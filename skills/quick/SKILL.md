@@ -79,7 +79,7 @@ When the full run passes, do all of this without asking:
 1. Update the plan's Status line.
 2. Commit only the files this run changed, plus the plan.
 3. Run the pre-flight merge check against the staging branch.
-4. Push the branch and open a pull request into the staging branch (`develop` for kindra). **Never into `master` or any production branch.**
+4. Push the branch (a plain push, never a force push) and open a pull request into the staging branch: `develop` for kindra, `staging` for kinlia-web, `testflight` for KindraApp. **Never into `main`, `master` or any production branch.**
 
 Do not merge. Merging is the owner's call, because merging is what deploys staging.
 

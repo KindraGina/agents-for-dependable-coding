@@ -48,7 +48,7 @@ For each plan still WAITING, in order:
    - Cascade Rule 10's clean-tree check: before each plan's pipeline, `git status --short` must show nothing except this plan's own files under `docs/plans/`. Anything else means an earlier step left work uncommitted: stop and report it.
    - **Skip the lesson step in each plan's Stage 3** (and the pipeline's own). It runs once for the whole waterfall in Step 4.
    - **Critique CONCERNS does not stop the waterfall.** Record the concerns in the status file's notes, commit the plan (step 3 below), and go on; they are asked about once, in the final summary. The concerns are minor by definition, and asking now would leave the owner managing the run.
-3. **Save the plan's work as one local commit.** Typing `/waterfall`, or answering "waterfall" at a cascade's scope gate, authorizes these local commits. Never push during the waterfall.
+3. **Save the plan's work as one local commit.** Typing `/waterfall`, or answering "waterfall" at a cascade's scope gate, authorizes these local commits. Never push between plans; the one push happens at Step 4.
    - `git status --short`, then `git add` each changed or new file by name (the code, the tests, and this plan's files under `docs/plans/`). Never `git add -A` or `git add .`: it would sweep up anything else that appeared in the folder.
    - `git commit -m "<plan's one-line summary>" -m "Waterfall step <N> of <M>: <plan path>"`. Record the SHA in the status file and mark the plan DONE.
 4. **Status line, then straight on.** One plain sentence: "Plan 2 of 4 (clearer refund messages) is done and saved; starting plan 3 (…)." Do not wait for a reply.
@@ -68,12 +68,13 @@ A plan stops at any of the cascade's sanctioned stops (finalize stuck or at its 
 3. **Summary.** First line: `## /waterfall Complete: <name> — <N> plans` (or `<K> of <N> done` if any were dropped). Then:
    - One row per plan: what it fixes (everyday sentence), finalize rounds, pipeline used, critique verdict, commit SHA, or DROPPED / PAUSED with the reason.
    - The final full-suite result.
-   - **Saved:** from `git status --short` and `git log --oneline <starting commit>..HEAD` run at this moment: "<N> commits on <branch>, NOT pushed."
+   - **Saved:** from `git status --short` and `git log --oneline <starting commit>..HEAD` run at this moment: "<N> commits on <branch>, pushed, pull request <link> into <staging branch>, NOT merged." (or why it was not saved).
    - Any `## Manual Verification Required` steps from any critique, verbatim, grouped by plan.
    - Any cross-repo needs reported by any plan.
    - Lessons: one line each for what was added, and any that need her decision.
    - The rare-failure TODO count, per the cascade rule.
-4. **End with the decisions, as plain questions:** the CONCERNS from any critique ("fix these, or ship as-is?"), then "Push the branch and open one PR with these <N> commits?" Push and open the PR only after she says yes. The PR description lists each plan as its own section with its commit.
+3a. **Before writing the summary, push and open ONE pull request without asking**, following Stage 3.5 of `skills/cascade/SKILL.md` from its step 1 (staging branch), step 3 (pre-flight merge check) and step 4 (plain push, `gh pr create`); the commits already exist. Do this only if the final full-suite run passed. The description lists each plan as its own section with its commit. Open it as a draft if any critique said CONCERNS. Never into a production branch, never a force push, never merge. Standing owner permission (2026-11-29).
+4. **End with the decisions that are left, as plain questions:** the CONCERNS from any critique ("fix these, or mark the pull request ready as it is?"). Merging is hers to do.
 
 ---
 
@@ -81,7 +82,7 @@ A plan stops at any of the cascade's sanctioned stops (finalize stuck or at its 
 
 - **AUTOPILOT, like `/cascade`.** Between Step 2's one question and the final summary, the only stops are a failed preflight, the cascade's sanctioned stops for the plan that is running, and an uncommitted-file or cross-repo conflict. Never ask "shall I start the next plan?"
 - **One branch, one folder, one plan at a time.** Never run two plans of the same waterfall at once: they share the folder, and later plans are checked against earlier plans' commits.
-- **Never push, merge, or open a PR before the owner says yes in Step 4.**
+- **Never push or open the pull request before Step 4, and never merge at all.** Step 4 pushes once and opens one pull request into the staging branch without asking.
 - **The status file is always current.** If you were interrupted, the status file alone must be enough to resume.
 - **Plain-language reporting**, exactly as in `skills/cascade/SKILL.md`.
-- **Authorization covers only this waterfall.** The home CLAUDE.md exception for `/waterfall` covers the cascade stages for the plans in this run and the local commits between them. It covers nothing after the final summary.
+- **Authorization covers only this waterfall.** The home CLAUDE.md exception for `/waterfall` covers the cascade stages for the plans in this run and the local commits between them. It also covers the one push and the one pull request into the staging branch at Step 4. It never covers merging, and nothing after the final summary.

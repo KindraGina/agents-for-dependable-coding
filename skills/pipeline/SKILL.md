@@ -440,7 +440,7 @@ Then show the rest:
 - Key issues caught and fixed
 - Agent accountability
 - Files in docs/plans/
-- "Would you like to commit these changes?"
+- "Would you like to commit these changes?" — standalone runs only. Inside a `/cascade`, `/cascade-light` or `/waterfall`, do NOT ask: the cascade saves the work itself at its Stage 3.5.
 
 **Step 4 — Lessons (final step; never blocks completion).**
 1. Get the repo name from `git remote get-url origin` (`kindra`, `KindraApp`, or `kinlia-web`) and the branch from `git branch --show-current`. Launch the `lesson-learner` agent in PROPOSE mode with: the plan file path, all review/audit file paths from this run, the repo path, repo name, branch, and a one-paragraph summary of what happened (rounds, issues caught, human corrections).
