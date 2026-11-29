@@ -562,6 +562,8 @@ This rule exists because multiple pipeline runs have caught wrong field names, w
 
 ## Plan Verification — Hard Rules
 
+**Exception — `/quick` plans (added 2026-11-29).** A plan written by `/quick` is one page, has no `## Verified References` section, and pastes no command output. The principle still holds: read the real code before writing the plan. The pasting rules below do not apply to it, and neither does step 4 of "NEVER WRITE PLAN CODE FROM MEMORY" above. **Why:** the pasting rules protect a hand-off from a plan writer to a separate coder. In `/quick` the same session reads the code, writes the plan and writes the code minutes later, so there is no hand-off. The 2026-11-29 process review found pasted evidence was the main reason plans reached 1,300 to 6,000 lines for changes of 20 to 700 lines of app code. Plans headed for `/cascade`, `/cascade-light` or `/pipeline` still follow every rule below.
+
 The "NEVER WRITE PLAN CODE FROM MEMORY" rule above is the principle. The eight rules below are how to enforce it. Each is reviewer-checkable: another agent or human can verify compliance without trusting prose.
 
 Added after April 2026 rollback-plan errors where plans were rejected for: paraphrased references never actually verified, cross-branch line numbers, global `replace_all` on SHAs corrupting unrelated references, subagent prose treated as truth, and wrong function-boundary claims.

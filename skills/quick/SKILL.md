@@ -1,0 +1,102 @@
+---
+description: The default way to build a small change. One terminal, one short plan, code with tests, one review, one full test run, then a pull request to staging. No finalize rounds, no reviewer chain, no critique, no lessons step. Use for bug fixes and small features under roughly 300 lines of app code that do not move money. Usage - /quick [what to build or fix, or the path to a short plan]
+---
+
+# /quick — Small change, start to pull request
+
+You do this work yourself, in this terminal, from start to finish. The only agent you launch is the one reviewer in Step 4. The whole run should take under an hour and need at most one or two replies from the owner.
+
+**Why this exists (2026-11-29 process review):** over five weeks, a typical fix was 20 to 700 lines of app code, but it travelled with a 1,300 to 6,000 line plan, 25 to 60 agent runs, and 4 to 10 hours of machine work spread over days. An 18-line fix took 27 agent runs. The heavy process stays available for risky work. This is the lane for everything else.
+
+## When NOT to use it — say so and stop
+
+Stop before writing anything and recommend `/cascade-light` or `/cascade` if the change:
+
+- **Moves money**: charges, refunds, payouts, fees, or anything that changes what a buyer pays or a host receives.
+- **Rewrites stored data**: a migration that changes or deletes existing rows. Adding a new column or table is fine here.
+- **Is big**: you expect more than about 300 lines of app code (tests and docs don't count), or it is really several separate problems.
+
+If you only discover this partway through, stop then, say what you found in one or two sentences, and recommend the heavier process. Do not quietly carry on.
+
+## Step 0 — Where am I (seconds, no questions)
+
+1. Print `pwd` and `git branch --show-current`.
+2. Never work on `main`, `master`, `develop`, `staging`, `testflight`, `production` or `release`. If you are on one, or on someone else's feature branch, create a worktree for this change (`git worktree add <repo>-worktrees/<short-name> -b fix/<short-name> origin/<staging branch>`) and work there. Never switch branches in a shared folder.
+3. In a new worktree, copy or install the libraries it needs without asking.
+
+## Step 1 — Is this worth building? (two lines)
+
+Write these two lines in everyday words:
+
+1. **Who saw it, and when?** A report, a screenshot, something the owner hit, or a feature she asked for. Otherwise: "Nobody. Found by reading code."
+2. **How does a real person hit this today?** "A [buyer / host / member] hits this when they [ordinary action] on the [website / app]."
+
+If line 1 is "Nobody" and line 2 needs a coincidence, two people acting at the same moment, or a request the product never sends: stop, recommend not building it, and offer a one-line note in `docs/TODO.md`. Otherwise carry on without asking.
+
+## Step 2 — One-page plan
+
+Read the real code first: the functions you will change and whoever calls them. Then write `docs/plans/YYYY-MM-DD-<name>.md`, **60 lines at most**, with only these parts:
+
+- **Status** — one line, updated at the end.
+- **What is wrong or wanted** — the two lines from Step 1, plus one or two sentences.
+- **What will change** — the files, and what each change does, in sentences.
+- **What must stay the same** — behaviour that other code or people rely on.
+- **Tests** — the handful of tests you will add, one line each.
+- **How to check it on staging** — numbered steps an intern can follow.
+
+**This plan has no `Verified References` section and no pasted command output.** You are the one writing the code minutes later, with the files open, so there is no hand-off for pasted evidence to protect. This is the stated exception to the plan-pasting rules in `~/Sites/CLAUDE.md`.
+
+If you were given a path to a plan that already exists, use it as it is. Do not expand it.
+
+Do not stop for plan approval. Stop only if the plan needs a product decision that only the owner can make. Ask it as one short question in plain text.
+
+## Step 3 — Build it
+
+1. Write the failing test first, watch it fail, then write the code.
+2. While working, run only the test files you touched.
+3. Build for the ordinary case. Rare crash-timing or same-moment cases go in `docs/TODO.md` under Security as one line each, not into the code.
+4. Stay inside the plan. If you find a neighbouring bug, add one line to `docs/TODO.md` and leave it.
+
+## Step 4 — One review, one round
+
+Launch **one** fresh `general-purpose` agent. Give it the plan path and tell it to read `git diff` against the staging branch and answer four questions, with a file and line for each finding:
+
+1. Does the code do what the plan says, and nothing more?
+2. Does it break anyone who calls the changed code?
+3. Would each new test fail if the fix were removed?
+4. Is anything here unsafe for real users on an ordinary day?
+
+It reports **must-fix** items only, in plain sentences, and writes no file. It does not run the full test suite. Fix the must-fix items. There is no second review round. Mention what you fixed in the final summary.
+
+## Step 5 — One full test run
+
+Run the project's whole test suite **once**, after the review fixes, with a 45-minute limit. If something fails that you did not touch, run that one file again on its own. If it still fails, report it plainly and stop. Do not try more than two fixes for your own failures before stopping to say what is happening.
+
+## Step 6 — Finish without asking
+
+When the full run passes, do all of this without asking:
+
+1. Update the plan's Status line.
+2. Commit only the files this run changed, plus the plan.
+3. Run the pre-flight merge check against the staging branch.
+4. Push the branch and open a pull request into the staging branch (`develop` for kindra). **Never into `master` or any production branch.**
+
+Do not merge. Merging is the owner's call, because merging is what deploys staging.
+
+## Step 7 — Say what happened (10 lines at most)
+
+- First line: the plan name and what it does, in everyday words.
+- What changed for a real person.
+- The pull request link.
+- The staging steps for the interns.
+- Anything left over. Put loose ends on the Kinlia Work Board so this terminal can be closed.
+
+## What this skill never does
+
+- No `/finalize-plan`, no plan reviewers, no verification auditor, no `/critique`, no lessons step.
+- No review or audit files. The only document this run creates is the one plan.
+- No "shall I proceed?" between steps. The sanctioned stops are: the change belongs in a heavier process, Step 1 says don't build, a product decision only the owner can make, or tests that still fail after two tries.
+
+## Plain language
+
+Every message to the owner is in everyday words: no check numbers, no internal labels, no code unless she asks.
