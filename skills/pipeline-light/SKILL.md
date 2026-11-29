@@ -1,5 +1,5 @@
 ---
-description: Lean version of /pipeline for small, low-risk changes. Same plan-creator and same verification-auditor safety gates, but only ONE reviewer per stage (instead of 2 or 3). Roughly 3-4× cheaper than /pipeline. Use for typo fixes, single-file bug fixes, copy updates, config tweaks, or one-function additions where you'd estimate "under ~50 lines, low risk, one file."
+description: The default pipeline. Same plan-creator and same verification-auditor safety gates as /pipeline, but only ONE reviewer per stage (instead of 2 or 3). Use for every plan that does not move money and does not restructure stored data. For changes under roughly 300 lines of app code, /quick is lighter still.
 ---
 
 # Agent Pipeline — Light
@@ -8,23 +8,17 @@ A lean version of `/pipeline` for small, low-risk changes.
 
 ## When to use this vs `/pipeline`
 
-**Use `/pipeline-light` for:**
-- Typo fixes
-- Single-file bug fixes
-- Copy/text changes
-- One-function additions with tests
-- Config tweaks
-- Anything you'd estimate as under ~50 lines, low risk, one file
+**`/pipeline-light` is the default.** Use it for every plan that answers "no" to both questions below.
 
-**Use `/pipeline` (full) for:**
-- New features
-- Multi-file changes
-- Anything touching auth, payments, security, or PII
-- Database migrations
-- Cross-project changes (kindra ↔ kinlia-web ↔ kindraapp)
-- When you're unsure — default to full
+**Use `/pipeline` (full) only when the plan:**
+- **Moves money**: it changes a charge, refund, payout, fee or subscription billing, meaning anything that alters what a buyer pays or a host receives.
+- **Restructures stored data**: a migration that changes or deletes existing rows, or drops, renames or retypes a column or table that already holds data. Adding a new column or table does not count.
 
-The user picks. Do NOT auto-promote or auto-demote between the two — they're explicit choices.
+For a small change (under roughly 300 lines of app code, no money), `/quick` is lighter than either pipeline.
+
+`/cascade` applies this same rule at its Stage 2. A standalone run uses whichever pipeline the user typed. Do NOT auto-promote or auto-demote.
+
+**Why (2026-11-29 process review):** this section used to limit light to "under ~50 lines, low risk, one file" and sent new features and multi-file changes to the full pipeline, so most plans ran with all the reviewers. The owner's decision: light is the default.
 
 ## YOUR ABSOLUTE FIRST ACTION — DO THIS BEFORE EVERYTHING ELSE
 
@@ -188,7 +182,7 @@ After the agent returns, show the user a brief status update and **immediately p
 This loop repeats until the reviewer issues an APPROVE verdict.
 
 **CIRCUIT BREAKER — check BEFORE launching each round:**
-1. Count the `## Proposed Changes` section only — `awk '/^## Proposed Changes/{f=1;next} /^## /{f=0} f' [plan-path] | wc -l` — never the whole file: pasted evidence is not scope (same rule as `/cascade` Stage 0.5 Step D). A light-mode plan whose Proposed Changes exceed **300 lines** has outgrown light scope — pause and invoke the existing "IF THE PLAN GROWS BEYOND LIGHT SCOPE" rule (recommend switching to full `/pipeline` or splitting).
+1. Count the `## Proposed Changes` section only — `awk '/^## Proposed Changes/{f=1;next} /^## /{f=0} f' [plan-path] | wc -l` — never the whole file: pasted evidence is not scope (same rule as `/cascade` Stage 0.5 Step D). A standalone light run whose Proposed Changes exceed **300 lines** pauses once and recommends splitting the plan (more reviewers do not make a big plan smaller). **Inside a `/cascade`, `/cascade-light` or `/waterfall`, skip this pause**: their scope gate has already asked the owner about size.
    **Why (2026-11-21, kindra refund-line-data cascade):** the whole-file count (over 1,000 lines, 82 of them Proposed Changes) stopped a `/cascade` that had already passed its own scope gate; the owner had to ask why the run stopped.
 2. **Pause on NO PROGRESS, not on round count.** Before launching round N+1 (N ≥ 2), compare the critical/important issues in round N's review with round N−1's. If any issue is the SAME item a previous round already raised (same file, same claim), the loop is stuck: pause and tell the user: "Review round [N] re-raised an issue from round [N−1]: [one-line description]. For a light-scope change, a repeat finding means the plan has likely outgrown its scope. I recommend splitting or switching to full `/pipeline`. Continue anyway, split, or switch?" If every issue is new, the plan is converging — launch the next round without asking; the round-6 safety valve below is the hard ceiling.
    **Why (2026-10-01, momence-rendered-text and check-verification-code cascades):** the old rule stopped on round COUNT ("fails twice"), which fired on plans that were converging — the momence plan took four finalize rounds and the check-verification plan three, and in both the later rounds flagged only fresh paste repairs the previous revision had introduced. Each stop was a human round-trip in the middle of a run the user expected to finish unattended. Round count never distinguished "stuck" from "two paste fixes from READY"; a repeated finding does. The same applied here: the earlier wording paused before round 4 regardless of what round 3 found.
@@ -352,7 +346,7 @@ Then show:
   **Why this rule exists (June 2026 marketing-placement incident):** The verification auditor returned FAIL because 4 frontend items from the plan were not implemented. The orchestrator dismissed the FAIL, conflating it with a separate artifact issue (missing review files). The result: the pipeline reported success with 4 plan items unimplemented. Hosts could not use the features the pipeline claimed to have shipped.
 - **PLAN-CODER PROMPTS MUST INCLUDE THE SCOPE WARNING.** Every prompt you send to the plan-coder (initial implementation or fix mode) MUST include this sentence: "Implement ALL items in the plan — you do not get to skip items or invent scope boundaries. If the plan lists a file in the launch repo, that file is in your scope regardless of language or directory. Files outside the launch repo are NEVER in scope — a plan step targeting another repo is a plan defect: do not implement it, report it as BLOCKED per your REPO BOUNDARY rule." This reinforces the rule in the plan-coder's own agent file and prevents the "frontend-only, outside backend scope" failure mode.
 - **THIS IS AUTOPILOT MODE. Never ask "shall I proceed?", "shall I launch?", or "shall I continue?".** Just show a brief status update and immediately move to the next step. The only time you stop and ask the user is at the safety valve (round 6 for reviews, round 4 for post-implementation gate, round 3 for final audit), at the lesson ask, only for lessons the evaluator marked "Owner decision needed: yes" (final step, after the run is reported complete), or if an agent reports a problem.
-- **IF THE PLAN GROWS BEYOND LIGHT SCOPE:** If during plan creation or review it becomes clear the change is bigger than "under ~50 lines, low risk, one file" (e.g. plan-reviewer flags cross-project impacts, security implications, or multi-file scope), STOP and tell the user: "This plan looks bigger than light scope. I recommend switching to full `/pipeline` for the additional reviewer coverage. Do you want to continue in light mode anyway, or restart with /pipeline?" Do not silently continue in light mode on a change that needs full review.
+- **IF THE PLAN TURNS OUT TO NEED THE FULL PIPELINE:** If during plan review it becomes clear the plan moves money or restructures stored data (the two questions under "When to use this vs `/pipeline`"), STOP and tell the user: "This plan [moves money / restructures stored data]: [one sentence]. I recommend restarting with the full `/pipeline` for the extra reviewers. Continue in light mode anyway, or restart?" Size, number of files, or a new feature are NOT reasons to switch.
 - **LONG FULL-SUITE RUNS: WRITE THE FILE FIRST, PASS AN EXPLICIT TIMEOUT.** Every prompt that asks an agent to run the full suite must include: "Create your output file with your findings so far BEFORE starting the full-suite run, then append the results. Pass an explicit long timeout (e.g. `timeout: 600000`) to the test command — do not rely on the default." Never add `| tail` or `| head` to the suite command in a brief: have the agent save the whole output to a scratchpad file and name every failing test from it — a failure count with no names cannot be called pre-existing or new. (2026-10-21, kindra momence-session-data cascade: a `mix test 2>&1 | tail -40` brief hid two failures from the final audit, which then had to run the full suite three more times.)
   **Why this rule exists (Sept 2026 chat-push-json-body run):** the full suite here is ~3141 Docker-run tests; an agent stalled mid-run and lost everything it had already verified, forcing a full re-run of that gate (`## Pipeline Results`: "post-implementation audit | 1 (+1 stall retry)"). A file written early survives a stall; an in-memory review does not.
 - **CHECK THE AUDIT'S OPEN FINDINGS LEDGER.** Every verification audit must end with an `## Open Findings Ledger` section (see `verification-auditor.md`). When an audit returns, check that the section exists and has zero OPEN rows. A PASS with a missing ledger, or a PASS with any OPEN row, is malformed — treat it as FAIL and re-run the auditor. This is a mechanical format check, not a judgment call, and it is the orchestrator-side guard for the Sept 2026 chat-push-json-body failure where ordered fixes fell between differently-scoped audit rounds for three rounds. On the post-implementation (Mode 1) audit, also check before code review starts: `grep -c '^## Implementation Verification — Self Review' <plan>` is at least 1, and the audit contains the line `Coder Self Review items with a pasted command + output block: N of M` with N equal to M. A ledger status other than FIXED, OPEN or DEFERRED (NOTED, CLOSED, INFO, CARRIED …) counts as OPEN. If any of these fails, treat the audit as FAIL. **Why (2026-10-21, kindra luma-full-address — third repeat after 2026-10-08 and 2026-10-19):** Mode 1 logged the missing Self Review as "NOTED" with "OPEN rows: 0", this check passed it, and the final audit failed it — a coder round plus an extra code review, test review and final audit.

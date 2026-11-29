@@ -14,7 +14,7 @@ The user has already collaborated with the Plan Creator agent to draft a plan. T
 
 When the user runs `/cascade [plan path]`:
 - Take the plan file path. If not provided, ask: "Which plan file should I cascade? (path under `docs/plans/`)"
-- Optional: the user can say "use pipeline-light" or "use full pipeline" to force the pipeline choice. If not specified, the Plan Creator decides (see Stage 2).
+- Optional: the user can say "use pipeline-light" or "use full pipeline" to force the pipeline choice. If not specified, you apply the written rule in Stage 2 yourself. Light is the default.
 
 ## THE CARDINAL RULE — DO NOT USE MEMORY
 
@@ -108,16 +108,18 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 
 **Goal:** Full implementation and review via the pipeline.
 
-**Choosing between /pipeline and /pipeline-light:**
-- If the user specified which pipeline to use when invoking `/cascade`, use that.
-- Otherwise, spawn the Plan Creator agent and ask it to assess the plan's complexity and recommend `/pipeline` or `/pipeline-light`. The Plan Creator should consider:
-  - Number of files changed
-  - Number of proposed changes
-  - Risk level (touching payments, auth, data migrations = full pipeline)
-  - Whether the plan spans multiple modules or is contained
-  - Simple bug fixes or small features → `/pipeline-light`
-  - Multi-file features, refactors, anything touching critical paths → `/pipeline`
-3. Report the choice to the user: "Plan Creator recommends `/pipeline` (or `-light`) because [reason]. Proceeding."
+**Choosing between /pipeline and /pipeline-light — a written rule you apply yourself. Do NOT spawn an agent to decide.**
+
+1. If the user named a pipeline when invoking `/cascade`, use that.
+2. Otherwise read the plan's `## Summary` and `## Proposed Changes` and answer two questions:
+   - **Does it move money?** It changes a charge, refund, payout, fee, or subscription billing: anything that alters what a buyer pays or a host receives. Showing or exporting money figures that are already stored does not count.
+   - **Does it restructure stored data?** It has a migration that changes or deletes existing rows, or drops, renames or retypes a column or table that already holds data. Adding a new column or table does not count.
+   - **Yes to either → `/pipeline`** (full). **No to both → `/pipeline-light`.** Size alone never chooses the full pipeline: a plan that is too big is the Stage 0.5 scope gate's job (waterfall), not a reason for more reviewers.
+   - If you cannot tell from those two sections, use `/pipeline-light` and say which question was unclear.
+
+**Why (2026-11-29 process review):** the old rule spent an agent run asking the Plan Creator, and its guidance ("multi-file features, anything touching critical paths → full") sent most plans to the full pipeline. Over five weeks, light runs took 21 to 33 agent runs and full runs 31 to 61, for changes that were mostly under 300 lines of app code. The owner's decision: light is the default; the extra reviewers are kept for money and for stored data, where a mistake is hardest to undo.
+
+3. Report the choice to the user in one sentence: "Running `/pipeline-light`: this plan does not move money or restructure stored data." or "Running the full `/pipeline` because [it moves money / it restructures stored data]: [the plan line that says so]." Then proceed.
 4. Run the chosen pipeline skill, passing the plan path. The user's explicit `/cascade` invocation carries pipeline authorization through this run — the pipeline's explicit-invocation gate recognizes an in-progress `/cascade` and must NOT re-prompt for "yes /pipeline".
 
 **Wait for the pipeline to complete fully before proceeding.** The pipeline has its own internal review loops, verification auditors, and gates. Do not interfere with those.

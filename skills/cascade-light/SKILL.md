@@ -183,7 +183,7 @@ If the critique capped its verdict at CONCERNS because of unverified interaction
 
 4. **Respect the user's time.** The cascade can take a while. If something fails early (finalize-plan flags the same item in two consecutive rounds and it is not only a paste or wording gap, or the same paste gap a third time, or hits its 5-round ceiling with a repeat or build-changing finding — Stage 1 steps 5–6), stop early and bring the user in rather than burning through pipeline credits on a plan that isn't ready.
 
-5. **Always uses /pipeline-light.** This is the lightweight cascade — it never escalates to the full `/pipeline`. If the plan turns out to need the full pipeline, stop and tell the user to run `/cascade` instead.
+5. **Always uses /pipeline-light.** This is the lightweight cascade — it never escalates to the full `/pipeline`. If the plan turns out to move money or restructure stored data, stop and tell the user to run `/cascade` instead.
 
 6. **The Plan Creator is the thread.** It authored the plan with the user, it revises based on finalize feedback, and it runs the final critique. This continuity is by design — the Plan Creator knows the user's intent better than any other agent.
 
