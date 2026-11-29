@@ -72,6 +72,8 @@ If you proposed running a pipeline and the user replied ambiguously, you must AS
 
 **Exception — `/cascade` and `/cascade-light`:** when the user explicitly types `/cascade` or `/cascade-light`, that single named invocation authorizes the cascade's documented stages (`/finalize-plan`, `/pipeline` or `/pipeline-light`, `/critique`) for that run only. `/cascade` must still announce which pipeline it chose before Stage 2 so the user can override, but neither cascade needs a fresh "yes /pipeline". This exception applies only to those two cascades themselves — no other skill or ambiguous reply inherits it. (2026-09-28: `/cascade-light` added; it was missing here and in `pipeline-light/SKILL.md` while `cascade-light/SKILL.md` claimed the gate already covered it.)
 
+**Exception — `/waterfall`:** a waterfall runs several plans one after another, each through the cascade stages, on one branch. It is authorized when the user types `/waterfall`, OR when a `/cascade` or `/cascade-light` the user typed reaches its scope gate, offers a waterfall, and the user replies "waterfall" to that question. That reply counts only for that one question in that one run; a "yes" anywhere else still starts nothing. The authorization covers, for that run only: the cascade stages for every plan in the waterfall, and a local commit after each finished plan. It does NOT cover pushing, merging or opening a PR; the waterfall asks for that once at the end. (2026-11-28: the owner found running split plans as separate cascades too hard to manage.)
+
 ## Pipeline Agents — Source of Truth
 
 **THE RULE — every custom agent and skill lives in the repo. No exceptions, no list to consult.**

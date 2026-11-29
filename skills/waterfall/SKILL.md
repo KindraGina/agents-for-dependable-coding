@@ -1,0 +1,87 @@
+---
+description: Run several plans one after another in ONE terminal, each as a full cascade (finalize → pipeline → critique), on one branch, with one PR at the end. Usually started for you by /cascade or /cascade-light when the plan turns out to be several separate problems and you reply "waterfall". Can also be typed directly. Usage - /waterfall plan-a.md plan-b.md ... | /waterfall big-plan.md | /waterfall <waterfall status file> (to resume)
+---
+
+# /waterfall — Several Plans, One Terminal, One After Another
+
+You are the orchestrator. You run each plan through the `/cascade` stages in turn, save each finished plan as its own local commit, and go on to the next one. The owner should not have to manage anything between plans. You do NOT write code, review code, or edit plans yourself. You invoke skills and agents, pass results between them, and enforce gates, exactly as `/cascade` does.
+
+**Why this exists (2026-11-28, owner request):** when a plan turned out to be several problems, the cascade's scope gate offered to split it, and the owner then had to run and watch several cascades in several terminals. Plans 2, 4 and 5 of one split edited the same files and were heading for merge conflicts. The owner: "i don't like splitting the cascade because it is a pain to manage ... claude just runs them one after another and i don't have to fuss with managing the different cascades."
+
+## How it starts
+
+1. **From a cascade's scope gate (the usual way).** `/cascade` or `/cascade-light` found that the plan fixes several separate problems, offered a waterfall, and the owner replied "waterfall". The owner's `/cascade` (or `/cascade-light`) invocation plus that reply is the authorization. Carry over the cascade's choice: a waterfall started from `/cascade-light` runs every plan with `/pipeline-light`; one started from `/cascade` lets the Plan Creator choose per plan (cascade Stage 2).
+2. **Typed directly with several plans:** `/waterfall plan-a.md plan-b.md plan-c.md`. Run them in the order given unless the Plan Creator reports that a later plan must land first (then reorder and say so in one status line).
+3. **Typed directly with one big plan:** `/waterfall big-plan.md`. Do the split step below, then run the parts.
+4. **Resuming:** `/waterfall <path to the -waterfall.md status file>`. Read the status file, skip every plan marked DONE, and continue from the first one that is not.
+
+## THE CARDINAL RULE — DO NOT USE MEMORY
+
+Every claim, every file reference, every assertion must come from files read in this session. The status file (below) is the memory of the waterfall, not your context. A waterfall can outlast a context compaction, so re-read the status file before starting each plan.
+
+---
+
+## Step 1 — Set up once
+
+1. **Run `/cascade` Stage 0 (Launch Preflight) once**, in the folder the waterfall will use, with the same rules as written in `skills/cascade/SKILL.md`. All plans run in this one folder on this one branch.
+   - **Use a dedicated worktree** (`git worktree add <repo>-worktrees/<branch> -b <branch>`) unless the cascade that started this waterfall was already running in one. Never run a waterfall in a shared main checkout: the local commits between plans would land on a branch other sessions are using.
+   - Protected-branch check (cascade Rule 7) applies: never `main`, `master`, `staging`, `testflight`, `production`, `prod`, `release`.
+2. **Split, if needed.** If the waterfall was given one plan that fixes several problems (from the cascade's scope gate, or `/waterfall big-plan.md`), spawn `plan-creator` once with the plan path and this brief: "Split this plan into one plan per independent problem (the cascade Stage 0.5 test). Write each as its own file `docs/plans/<date>-<name>-part-<N>-<short-name>.md`, with its own Verified References re-run for that part. Order them so a part that another part builds on comes first; after that, the one with the clearest real-world effect first. Do not delete or rewrite the original plan; add a line at its top naming the parts. Return the ordered list of paths and one everyday sentence per part." Do not split it yourself.
+3. **Write the status file** `docs/plans/<date>-<name>-waterfall.md` (use the Write tool) with: the branch, the folder, the starting commit (`git rev-parse HEAD`), how it started (cascade / cascade-light / typed), and a table with one row per plan: `# | plan path | what it fixes (one everyday sentence) | status | pipeline | commit | notes`. Status starts as WAITING. Update this file after every stage of every plan.
+
+## Step 2 — Ask every question up front, in ONE message
+
+The owner should be able to walk away after this step.
+
+1. **Real-user gate for every plan.** Run `/cascade` Stage 0.4 (the REAL-USER GATE from `skills/pipeline/SKILL.md`, Steps A–C) for each plan, and write `## Provenance` into each plan. A split part does not pass just because the original plan passed: it passes on the original's Provenance only if the original's "how does a real person hit this today" line covers that part. Otherwise write the part's own two lines.
+2. **Scope gate for every plan given directly.** For a plan you were handed (not one the Plan Creator just split), run `/cascade` Stage 0.5. If a plan turns out to be several problems, do not ask: have `plan-creator` split it as in Step 1.2, put the parts in its place in the order, and say so in one status line. The owner can interrupt.
+3. **Ask once.** If any plan needs an answer from the real-user gate, put every such question in ONE message, numbered by plan, each in plain words with your recommendation ("build it" / "drop it"). Say which plans need no answer and will run regardless. Wait for the reply, mark dropped plans DROPPED in the status file, and go on. If nothing needs the owner, say so in one line and go on without waiting.
+
+## Step 3 — Run the plans, one after another
+
+For each plan still WAITING, in order:
+
+1. **Re-read the status file.** Mark the plan RUNNING.
+2. **Run `/cascade` Stages 1–3 on it, exactly as written in `skills/cascade/SKILL.md`** (or `skills/cascade-light/SKILL.md` for a waterfall started from `/cascade-light`): finalize loop, pipeline choice and run, critique. Every cascade rule applies, including autopilot, the no-in-place-git-moves rule, repo containment and plain-language reporting, with these differences:
+   - Stages 0, 0.4 and 0.5 already ran in Steps 1–2; do not repeat them.
+   - **Finalize runs on each plan at its turn, never all at the start.** The code under plan 3 changes when plans 1 and 2 are committed, so its Verified References must be checked against the code as it is when plan 3 starts. Tell the finalize agent and the Plan Creator: "Earlier plans in this waterfall are already committed on this branch (`git log --oneline <starting commit>..HEAD`). Verify against the current code, not the code the plan was first written against."
+   - Cascade Rule 10's clean-tree check: before each plan's pipeline, `git status --short` must show nothing except this plan's own files under `docs/plans/`. Anything else means an earlier step left work uncommitted: stop and report it.
+   - **Skip the lesson step in each plan's Stage 3** (and the pipeline's own). It runs once for the whole waterfall in Step 4.
+   - **Critique CONCERNS does not stop the waterfall.** Record the concerns in the status file's notes, commit the plan (step 3 below), and go on; they are asked about once, in the final summary. The concerns are minor by definition, and asking now would leave the owner managing the run.
+3. **Save the plan's work as one local commit.** Typing `/waterfall`, or answering "waterfall" at a cascade's scope gate, authorizes these local commits. Never push during the waterfall.
+   - `git status --short`, then `git add` each changed or new file by name (the code, the tests, and this plan's files under `docs/plans/`). Never `git add -A` or `git add .`: it would sweep up anything else that appeared in the folder.
+   - `git commit -m "<plan's one-line summary>" -m "Waterfall step <N> of <M>: <plan path>"`. Record the SHA in the status file and mark the plan DONE.
+4. **Status line, then straight on.** One plain sentence: "Plan 2 of 4 (clearer refund messages) is done and saved; starting plan 3 (…)." Do not wait for a reply.
+
+### When a plan stops
+
+A plan stops at any of the cascade's sanctioned stops (finalize stuck or at its ceiling, the pipeline's circuit breakers and safety valves, critique REJECT, an agent reporting a problem it cannot solve).
+
+- Mark it PAUSED in the status file with the reason in one line. Do not start later plans: they build on this one's code.
+- Tell the owner in plain words: which plan, what stopped it, what you recommend, and which plans are done (and saved) and which are waiting. End with the status file path and: "When you answer, I'll pick up from here. If this terminal is closed, run `/waterfall <status file path>` to resume."
+- When she answers, act on it and continue the loop. If she says to drop the plan, mark it DROPPED, check whether any later plan depends on it (ask `plan-creator` if it is not obvious), and continue with the ones that do not.
+
+## Step 4 — Finish
+
+1. **Lessons, once for the whole waterfall.** Run the lesson step from `skills/critique/SKILL.md` (Step 7) yourself, passing every finalize, review, audit and critique file from every plan plus the human corrections. Lessons the lesson-evaluator does not mark "Owner decision needed: yes" are applied without asking. It never blocks the summary.
+2. **Run the full test suite once on the final branch**, following the full-test-run rule in `~/Sites/CLAUDE.md` (45-minute limit, check any other run before waiting on it). Each plan's pipeline ran the suite on its own state; this proves the plans together still pass.
+3. **Summary.** First line: `## /waterfall Complete: <name> — <N> plans` (or `<K> of <N> done` if any were dropped). Then:
+   - One row per plan: what it fixes (everyday sentence), finalize rounds, pipeline used, critique verdict, commit SHA, or DROPPED / PAUSED with the reason.
+   - The final full-suite result.
+   - **Saved:** from `git status --short` and `git log --oneline <starting commit>..HEAD` run at this moment: "<N> commits on <branch>, NOT pushed."
+   - Any `## Manual Verification Required` steps from any critique, verbatim, grouped by plan.
+   - Any cross-repo needs reported by any plan.
+   - Lessons: one line each for what was added, and any that need her decision.
+   - The rare-failure TODO count, per the cascade rule.
+4. **End with the decisions, as plain questions:** the CONCERNS from any critique ("fix these, or ship as-is?"), then "Push the branch and open one PR with these <N> commits?" Push and open the PR only after she says yes. The PR description lists each plan as its own section with its commit.
+
+---
+
+## Rules
+
+- **AUTOPILOT, like `/cascade`.** Between Step 2's one question and the final summary, the only stops are a failed preflight, the cascade's sanctioned stops for the plan that is running, and an uncommitted-file or cross-repo conflict. Never ask "shall I start the next plan?"
+- **One branch, one folder, one plan at a time.** Never run two plans of the same waterfall at once: they share the folder, and later plans are checked against earlier plans' commits.
+- **Never push, merge, or open a PR before the owner says yes in Step 4.**
+- **The status file is always current.** If you were interrupted, the status file alone must be enough to resume.
+- **Plain-language reporting**, exactly as in `skills/cascade/SKILL.md`.
+- **Authorization covers only this waterfall.** The home CLAUDE.md exception for `/waterfall` covers the cascade stages for the plans in this run and the local commits between them. It covers nothing after the final summary.
