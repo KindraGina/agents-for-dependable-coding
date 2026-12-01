@@ -1,0 +1,12 @@
+#!/bin/bash
+# Keeps README.md's agent and skill tables in step with the real files, on every commit.
+# Turned on per clone with:  git config core.hooksPath .githooks
+# It never blocks a commit: if the script fails, it says so and the commit goes ahead.
+root=$(git rev-parse --show-toplevel) || exit 0
+cd "$root" || exit 0
+if python3 scripts/build-readme.py; then
+  git diff --quiet -- README.md || git add README.md
+else
+  echo "pre-commit: could not rebuild README.md (see message above). Commit continues; README may be out of date." >&2
+fi
+exit 0

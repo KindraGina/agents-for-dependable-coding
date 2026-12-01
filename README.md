@@ -6,6 +6,16 @@ A team of AI agents and orchestration skills for Claude Code that automate code 
 
 This is a set of markdown-based agent prompts and skill playbooks that turn Claude Code into a multi-agent development pipeline. Each agent has a specific role and runs autonomously as a subprocess with its own tools.
 
+## Which process to use
+
+| The work | Run | What happens |
+|----------|-----|--------------|
+| A small fix or small feature (under roughly 300 lines of app code, no money involved) | `/quick` | One terminal: a one-page plan, code with tests, one review, one full test run, then a pull request into staging. |
+| Anything bigger, with a plan already drafted | `/cascade` | Checks the plan, builds it, reviews it, then critiques the result. Uses the light pipeline unless the plan moves money or restructures stored data; then it uses the full pipeline with every reviewer. |
+| A plan that turns out to be several separate problems | `/waterfall` | Runs each part as its own cascade, one after another, in one terminal, with one pull request at the end. |
+
+Every one of these ends the same way: the run commits its own work, pushes the feature branch and opens a pull request into the staging branch. It never merges; merging is the owner's decision.
+
 ## Architecture
 
 ```
@@ -35,13 +45,25 @@ This is a set of markdown-based agent prompts and skill playbooks that turn Clau
 6. **Test review loop** — 2 reviewers asking "could this test pass with broken code?" They independently `ls -la` every test file and paste raw terminal output.
 7. **Final audit** — the verification auditor re-runs, this time checking all 9 agents' claims. Marks each HONEST or DISHONEST.
 
-### `/pipeline-light`
+### `/pipeline-light` (the default)
 
-Same gates and auditor, but 1 reviewer per stage instead of 2-3. About 3-4x cheaper. Good for single-file fixes under ~50 lines.
+Same gates and auditor as `/pipeline`, but one reviewer per stage instead of two or three. `/cascade` uses it for every plan that does not move money and does not restructure stored data.
 
 ### `/cascade`
 
-Chains finalize → pipeline (auto-chosen) → critique in one command so you don't have to invoke each step manually.
+Chains finalize → pipeline → critique in one command, then saves the work as a pull request into staging. It picks the pipeline itself from a written two-question rule: does the plan move money, and does it restructure stored data? Yes to either runs the full `/pipeline`; otherwise `/pipeline-light`.
+
+### `/quick`
+
+The lane for small changes. No finalize rounds, no reviewer chain, no critique: the session writes a one-page plan, builds it with tests, gets one review, runs the full test suite once and opens the pull request. It stops and recommends `/cascade` if the change moves money, rewrites stored data, or is bigger than about 300 lines of app code.
+
+### `/waterfall`
+
+For a plan that is really several separate problems. Runs each one through the cascade stages in turn, on one branch, with a commit after each and one pull request at the end.
+
+### `/intent-check`
+
+Run in the terminal where the plan was discussed, after a cascade finishes elsewhere. It checks the finished work against everything said in that planning conversation, which the cascade's own agents never see.
 
 ### `/critique` — Adversarial post-pipeline audit
 
@@ -75,71 +97,136 @@ The rules in this system weren't designed theoretically — each one exists beca
 
 ## Agents (`agents/`)
 
+<!-- BEGIN GENERATED agents -->
+19 agents. This list is built from the agent files on every commit; do not edit it by hand.
+
+### Plan
+
 | Agent | Role |
 |-------|------|
-| `plan-creator` | Creates implementation plans from requirements. Single-repo only. |
-| `plan-reviewer` | First plan reviewer — completeness, architecture, feasibility |
-| `plan-reviewer-2` | Second plan reviewer — audits plan AND reviewer 1's feedback |
-| `plan-reviewer-3` | Third plan reviewer — real-world impact, deployment risk |
-| `plan-coder` | Implements plans using TDD. Also fixes code from reviewer feedback. |
-| `verification-auditor` | Verifies every agent's claims against actual code. Catches phantom implementations. |
-| `code-quality-reviewer` | First code reviewer — correctness, security, quality |
-| `code-quality-reviewer-2` | Second code reviewer — audits code AND reviewer 1's findings |
-| `test-reviewer` | First test reviewer — coverage, quality, runs actual tests |
-| `test-reviewer-2` | Second test reviewer — audits tests AND reviewer 1's findings |
-| `runbook-reviewer` | Reviews ops runbooks (AWS CLI sequences, deployment procedures, manual migrations) for command correctness, bundled mutations, missing flags, and fragile rollbacks |
+| [`plan-creator`](agents/plan-creator.md) | Collaborates with the user to create and iteratively revise implementation plans based on reviewer feedback. Use when starting a new feature, bug fix, or refactor. |
+| [`plan-reviewer`](agents/plan-reviewer.md) | First plan reviewer. Reviews implementation plans for completeness, architecture, and feasibility. Runs iteratively until plan is approved. Use after plan-creator has written or revised a plan. |
+| [`plan-reviewer-2`](agents/plan-reviewer-2.md) | Second plan reviewer. Audits both the plan AND the first reviewer's feedback. Catches anything missed. Runs iteratively until plan is approved. Use after plan-reviewer has completed its review. |
+| [`plan-reviewer-3`](agents/plan-reviewer-3.md) | Third plan reviewer. Final safety net — audits the plan, reviewer 1's feedback, AND reviewer 2's feedback. Focused on real-world user impact, deployment risk, and things that look correct on paper but break in production. Runs iteratively until plan is approved. |
+
+### Build and check
+
+| Agent | Role |
+|-------|------|
+| [`plan-coder`](agents/plan-coder.md) | Implements an approved plan using TDD. Also fixes code based on code-quality and test reviewer feedback in iterative rounds. Use after both plan reviewers have approved. |
+| [`verification-auditor`](agents/verification-auditor.md) | Verification auditor that checks every agent's claims against the actual codebase. Runs twice — once after implementation (gate before code review) and once as final audit (gate before done). Catches phantom implementations, hallucinated files, and unverified DONE claims. |
+| [`code-quality-reviewer`](agents/code-quality-reviewer.md) | First code quality reviewer. Reviews implemented code for quality, security, and correctness. Runs iteratively until code is approved. Use after plan-coder has finished implementation or fixes. |
+| [`code-quality-reviewer-2`](agents/code-quality-reviewer-2.md) | Second code quality reviewer. Audits code AND the first code reviewer's feedback. Catches what was missed. Runs iteratively until code is approved. Use after code-quality-reviewer. |
+| [`test-reviewer`](agents/test-reviewer.md) | First test coverage reviewer. Reviews test quality and coverage. Runs iteratively until tests are approved. Use after plan-coder has finished implementation or fixes. |
+| [`test-reviewer-2`](agents/test-reviewer-2.md) | Second test coverage reviewer. Audits tests AND the first test reviewer's feedback. Catches missed coverage gaps. Runs iteratively until approved. Use after test-reviewer. |
+
+### Lessons
+
+| Agent | Role |
+|-------|------|
+| [`lesson-learner`](agents/lesson-learner.md) | Post-run learner that extracts lessons from completed pipeline, critique, and PR-review runs. Proposes 0–3 lessons with pasted dedup evidence; writes NOTHING until the user approves. |
+| [`lesson-evaluator`](agents/lesson-evaluator.md) | Cross-repo reviewer for proposed lessons. Runs right after lesson-learner's PROPOSE mode. |
+
+### Runbooks
+
+| Agent | Role |
+|-------|------|
+| [`runbook-reviewer`](agents/runbook-reviewer.md) | Substantive reviewer for ops runbooks (AWS CLI sequences, deployment procedures, manual migrations). Catches command-correctness, bundled-mutations, missing flags, fragile rollbacks, data-dependent verification, host-label drift, and memory-writing in operator-executed plans. |
+
+### Mobile app builds
+
+| Agent | Role |
+|-------|------|
+| [`build-prereq-auditor`](agents/build-prereq-auditor.md) | First pre-flight auditor for EAS builds. Runs every check the EAS build server will run, locally, before a build credit is spent. |
+| [`commit-state-auditor`](agents/commit-state-auditor.md) | Pre-flight auditor for EAS builds. Confirms the local git state is safe to build — right branch, no uncommitted changes that should have been included in the build, no recently-committed-but-unintended changes. Shows the user the exact commit SHA that will ship. |
+| [`env-var-auditor`](agents/env-var-auditor.md) | Pre-flight auditor for EAS builds. |
+| [`sentry-config-auditor`](agents/sentry-config-auditor.md) | Pre-flight auditor for EAS builds. Verifies Sentry configuration is consistent across all the places that need to agree — sentry.properties, app.config.ts plugin block, the DSN constant in App.tsx, the EAS environment SENTRY_AUTH_TOKEN, and .env.sentry-build-plugin. |
+| [`build-log-analyzer`](agents/build-log-analyzer.md) | Post-failure auditor for EAS builds. |
+| [`build-postmortem-updater`](agents/build-postmortem-updater.md) | Post-build agent that records what was learned. Runs after every build (success or failure). |
+<!-- END GENERATED agents -->
 
 ## Skills (`skills/`)
 
-### Full Pipelines
+<!-- BEGIN GENERATED skills -->
+28 skills. This list is built from the skill files on every commit; do not edit it by hand.
 
-| Skill | Usage | What It Does |
-|-------|-------|-------------|
-| `/pipeline` | `/pipeline docs/plans/my-plan.md` | Full autopilot: plan → review → code → verify → review → verify |
-| `/pipeline-light` | `/pipeline-light docs/plans/my-plan.md` | Lean pipeline for small, low-risk changes. Same safety gates, one reviewer per stage instead of 2-3. Roughly 3-4x cheaper than `/pipeline`. |
-| `/cascade` | `/cascade docs/plans/my-plan.md` | End-to-end chain: finalize-plan → pipeline (or pipeline-light) → critique. Run after you and the plan-creator have finished drafting. |
-| `/pipeline-audit` | `/pipeline-audit docs/plans/stalled-plan.md` | Resume a stalled plan: verification audit → new scoped plan from failures → clean pipeline run |
+### Build a change, start to finish
 
-### Plan Creation & Review
+| Skill | How to run it | What it does |
+|-------|---------------|--------------|
+| [`/quick`](skills/quick/SKILL.md) | `/quick [what to build or fix, or the path to a short plan]` | The default way to build a small change. One terminal, one short plan, code with tests, one review, one full test run, then a pull request to staging. No finalize rounds, no reviewer chain, no critique, no lessons step. |
+| [`/cascade`](skills/cascade/SKILL.md) | `/cascade [path to plan file]` | End-to-end plan-to-critique cascade. Run this AFTER you and the Plan Creator have finished drafting the plan together. Chains finalize-plan → pipeline (or pipeline-light) → critique in sequence, with automatic revision loops where needed. |
+| [`/cascade-light`](skills/cascade-light/SKILL.md) | `/cascade-light [path to plan file]` | Lightweight plan-to-critique cascade. Run this AFTER you and the Plan Creator have finished drafting the plan together. Chains finalize-plan → pipeline-light → critique in sequence, with automatic revision loops where needed. |
+| [`/waterfall`](skills/waterfall/SKILL.md) | `/waterfall plan-a.md plan-b.md ... \| /waterfall big-plan.md \| /waterfall <waterfall status file> (to resume)` | Run several plans one after another in ONE terminal, each as a full cascade (finalize → pipeline → critique), on one branch, with one PR at the end. |
+| [`/pipeline`](skills/pipeline/SKILL.md) | `/pipeline` | Run the full plan → review → code → verify → review → verify pipeline with iterative loops. Agents review each other's work in rounds until all approve. Includes verification auditor gates to catch phantom implementations. |
+| [`/pipeline-light`](skills/pipeline-light/SKILL.md) | `/pipeline-light` | The default pipeline. Same plan-creator and same verification-auditor safety gates as /pipeline, but only ONE reviewer per stage (instead of 2 or 3). Use for every plan that does not move money and does not restructure stored data. |
+| [`/pipeline-audit`](skills/pipeline-audit/SKILL.md) | `/pipeline-audit` | Resume a stalled or partially completed plan. Runs a verification audit first to get ground truth, creates a new scoped plan from only the failures, then runs a clean pipeline on it. |
 
-| Skill | Usage | What It Does |
-|-------|-------|-------------|
-| `/plan` | `/plan docs/plans/my-plan.md` | Create a formal implementation plan using plan-creator with strict verified references |
-| `/finalize-plan` | `/finalize-plan docs/plans/my-plan.md` | Pre-pipeline gate. Verifies plan completeness, pasted evidence for every code reference, no contradictions, no cross-repo bleed. Run AFTER drafting, BEFORE `/pipeline`. |
-| `/review-plan` | `/review-plan docs/plans/my-plan.md` | Human-in-the-loop plan review (you decide what to change each round) |
+### Plans
 
-### Code Review & Verification
+| Skill | How to run it | What it does |
+|-------|---------------|--------------|
+| [`/plan`](skills/plan/SKILL.md) | `/plan` | Create an implementation plan using the plan-creator agent with strict verified references. Use when you want a formal plan that will go through the pipeline. |
+| [`/finalize-plan`](skills/finalize-plan/SKILL.md) | `/finalize-plan [path to plan file]` | Pre-pipeline gate. Run this AFTER drafting a plan but BEFORE running /pipeline or /pipeline-light. Verifies the plan is comprehensive, every code reference has pasted grep/read evidence, no internal contradictions, no cross-repo bleed, and tests are specific. |
+| [`/review-plan`](skills/review-plan/SKILL.md) | `/review-plan` | Run iterative review loops on an existing plan with the human in the loop. Reviews the plan, shows you the feedback, and you decide what to change before each next round. |
+| [`/intent-check`](skills/intent-check/SKILL.md) | `/intent-check [path to plan file]` | Run in the ORIGINAL planning terminal after /cascade or /cascade-light finishes in another terminal. Checks the finished work against everything said in this planning conversation. Does it actually solve the problem we discussed? |
 
-| Skill | Usage | What It Does |
-|-------|-------|-------------|
-| `/review-code` | `/review-code docs/plans/my-plan.md` | Code + test reviews with verification gates (skips plan review) |
-| `/verify` | `/verify docs/plans/my-plan.md` | Verification audit only — see what's actually done vs. claimed |
-| `/critique` | `/critique docs/plans/my-plan.md` | Adversarial post-pipeline audit. Reviews the plan, code, and pipeline process with fresh eyes. Run AFTER `/pipeline` completes. |
-| `/pr-review` | `/pr-review <PR-URL-or-number>` | Review a GitHub PR: reads diff, traces callers, runs tests, audits for security, anti-patterns, and PR hygiene |
+### Code review and checking
 
-### Runbook Skills
+| Skill | How to run it | What it does |
+|-------|---------------|--------------|
+| [`/review-code`](skills/review-code/SKILL.md) | `/review-code` | Run code quality reviewers (2) and test reviewers (2) on already-implemented code, with verification auditor gates. Use after coding a phase to get iterative reviews without re-running plan review. |
+| [`/verify`](skills/verify/SKILL.md) | `/verify` | Run the verification auditor on a plan to check what was actually implemented vs what agents claimed. Use to audit a completed or partially completed plan, or before resuming work on a stalled plan. |
+| [`/critique`](skills/critique/SKILL.md) | `/critique [path to plan file or branch name]` | Adversarial post-pipeline audit. Run this AFTER /pipeline (or /pipeline-light) has completed. The agent reviewing the pipeline output critiques the plan, the code, and the pipeline process itself with fresh eyes. |
+| [`/pr-review`](skills/pr-review/SKILL.md) | `/pr-review [PR URL or PR number]` | Review a GitHub pull request against the current codebase. |
+| [`/review`](skills/review/SKILL.md) | `/review` | Review code for issues, improvements, and best practices. |
+| [`/evidence`](skills/evidence/SKILL.md) | `/evidence` | Audit the most recent cause claim in this conversation. Every "the reason is / because / it happened when" sentence must be backed by checkable evidence or rewritten as a hypothesis or "I don't know yet". |
 
-| Skill | Usage | What It Does |
-|-------|-------|-------------|
-| `/finalize-runbook` | `/finalize-runbook docs/runbooks/my-runbook.md` | Pre-execution gate for ops runbooks. Verifies state claims, single-mutation commands, recovery paths. Different from `/finalize-plan` (which is for code-change plans). |
-| `/review-runbook` | `/review-runbook docs/runbooks/my-runbook.md` | Substantive runbook review by the runbook-reviewer agent. Human-in-the-loop — one round at a time. Catches AWS command issues, bundled mutations, fragile rollbacks. |
+### Runbooks
 
-### Utilities
+| Skill | How to run it | What it does |
+|-------|---------------|--------------|
+| [`/finalize-runbook`](skills/finalize-runbook/SKILL.md) | `/finalize-runbook [path to runbook file]` | Pre-execution gate for ops runbooks (AWS CLI sequences, deployment procedures, manual migrations — anything you the operator will execute manually, one command at a time, with per-command approval). |
+| [`/review-runbook`](skills/review-runbook/SKILL.md) | `/review-runbook [path to runbook file]` | Substantive review of an ops runbook by the runbook-reviewer agent. Human-in-the-loop — runs ONE reviewer per round, shows you the findings, you decide what to fix before the next round. |
 
-| Skill | Usage | What It Does |
-|-------|-------|-------------|
-| `/terminal-color` | `/terminal-color blue` | Change Terminal.app background color to visually distinguish terminals. Supports: red, orange, yellow, green, blue, purple, pink, gray, dark, light, reset, or hex codes. |
+### Mobile app builds
+
+| Skill | How to run it | What it does |
+|-------|---------------|--------------|
+| [`/build-app`](skills/build-app/SKILL.md) | `/build-app` | Build the Kindra mobile app for iOS or Android via EAS, with sequential pre-flight auditors that catch every class of failure before a build credit is spent. |
+
+### Keeping track of work
+
+| Skill | How to run it | What it does |
+|-------|---------------|--------------|
+| [`/next`](skills/next/SKILL.md) | `/next` | What should I work on now? Reads the Kinlia Work Board and names the top three things to do, in plain English, from any terminal in any repo. |
+| [`/wrap`](skills/wrap/SKILL.md) | `/wrap` | Check if anything is outstanding in this terminal before closing it. |
+| [`/board-sync`](skills/board-sync/SKILL.md) | `/board-sync` | Sweep every Kinlia repo and note file for unfinished work and bring the Kinlia Work Board up to date. Shows the proposed card changes and waits for a yes before writing anything. |
+| [`/tldr`](skills/tldr/SKILL.md) | `/tldr` | One-sentence, plain-English summary of where things stand right now. Run /tldr whenever the conversation has become too long or technical to follow. No jargon, no code, no lists — just the situation in one sentence. |
+
+### Other skills
+
+| Skill | How to run it | What it does |
+|-------|---------------|--------------|
+| [`/explain`](skills/explain/SKILL.md) | `/explain` | Explain what code does line by line so you can understand and learn from it. |
+| [`/my-dna`](skills/my-dna/SKILL.md) | `/my-dna` | Set up your personal DNA - how you like to work and communicate with Claude. |
+| [`/styleguide`](skills/styleguide/SKILL.md) | `/styleguide` | Generate a complete HTML/React styleguide page for your project based on your design preferences. |
+| [`/terminal-color`](skills/terminal-color/SKILL.md) | `/terminal-color <color>` | Change the current macOS Terminal.app window's background color so you can visually distinguish terminals working on different repos / branches / topics. |
+<!-- END GENERATED skills -->
 
 ## Installation
 
-Copy the `agents/` and `skills/` directories into your project's `.claude/` directory:
+On the owner's Mac this repo lives at `~/claude-pipeline-agents/`, and every entry under `~/.claude/agents/` and `~/.claude/skills/` is a symlink into it, so editing a skill is editing this repo. To add a new skill:
 
 ```bash
-cp -r agents/ /path/to/your/project/.claude/agents/
-cp -r skills/ /path/to/your/project/.claude/skills/
+mkdir -p ~/claude-pipeline-agents/skills/<name>      # write SKILL.md in here
+ln -s ~/claude-pipeline-agents/skills/<name> ~/.claude/skills/<name>
+cd ~/claude-pipeline-agents && git add skills/<name> && git commit && git push
 ```
 
-Then use them in Claude Code from that project directory.
+To use the agents and skills in another project instead, copy `agents/` and `skills/` into that project's `.claude/` directory.
+
+**After cloning, turn on the commit hook once:** `git config core.hooksPath .githooks`. It rebuilds the agent and skill tables above on every commit (`scripts/build-readme.py`), so a new skill appears in this README without anyone remembering to add it.
 
 ## Key Design Decisions
 
@@ -149,3 +236,4 @@ Then use them in Claude Code from that project directory.
 - **Browser testing required.** Web changes need Playwright. Mobile changes need Maestro. No "verified" claims without runtime evidence.
 - **Agents must show evidence.** Test reviewers paste raw terminal output. Code reviewers run actual builds. No summaries accepted as proof.
 - **Edit over Write for existing files.** The plan-coder must use the Edit tool (targeted replacement) instead of Write (full overwrite) when modifying existing files. Write destroys git's diff context, making PRs show entire files as deleted+added even when most content is unchanged.
+- **The agent and skill tables in this README are generated, not typed.** They are rebuilt from the files on every commit. The hand-typed list went three months without an update and was missing 13 skills.
