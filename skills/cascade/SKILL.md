@@ -22,6 +22,21 @@ Every claim, every file reference, every assertion must come from reading actual
 
 ---
 
+## Before Stage 0 — Fresh Terminal Check (added 2026-12-01)
+
+**A terminal that wrote or edited the plan may not run it.** Before any other step, answer one question from this conversation's own history (including any summary of its earlier part): before this run started, did THIS conversation draft the plan with the owner, write the plan file, or edit it? That includes the plan this one was split from.
+
+- **Yes:** STOP. Launch no agent and run no later stage. Tell the owner, in plain words: "I wrote (or edited) this plan, so I should not be the one to run it. Open a fresh terminal in `<folder the plan's Target names>`, start Claude, and paste this line:" followed by the one line on its own, with the plan's absolute path: `/cascade <absolute plan path>`. If the run was conditional ("if it needs three plans..."), say first what you decided and why, in one sentence. Then stay available in this terminal for `/intent-check` afterwards.
+- **No:** carry on to Stage 0.
+
+This applies however the run was started: typed as a slash command, or asked for in a sentence. There is no "run it here anyway".
+
+It does not count as editing the plan when agents launched by this run revise it (the Plan Creator in Stage 1), or when this run writes the plan's `## Provenance` in Stage 0.4. Those happen after the run started.
+
+**Why (2026-11-29, kindra purchase-emails):** a terminal rewrote a plan, was told "If it needs three plans, let's run it in a /waterfall", and four minutes later started the waterfall itself. The reviewers were still fresh agents, but the coordinator that passes findings along, decides when a round is settled and writes the owner's summary was the plan's own author. The long run also condenses the planning conversation, which is the one thing `/intent-check` needs intact.
+
+---
+
 ## Stage 0 — Launch Preflight (before ANY agent is spawned)
 
 Thirty seconds of read-only shell checks that prevent hours of wasted agent rounds. Run these yourself, in order. If any fails, STOP — report it in plain language and wait for the user; do not spawn any agent.
@@ -197,7 +212,7 @@ If the critique capped its verdict at CONCERNS because of unverified interaction
 
 ## Rules
 
-**THIS IS AUTOPILOT MODE — one invocation, all stages, no permission asks.** From `/cascade [plan]` to the Stage 4 summary, never ask "shall I proceed?", "want me to run X?", or any variant between stages. The ONLY sanctioned stops are the ones this file scripts: a failed Stage 0 preflight, the Stage 0.4 real-user gate, the Stage 0.5 scope gate, a stale finalize verdict, finalize stalling on a repeated finding or hitting its 5-round ceiling with a repeat or build-changing finding (Stage 1 step 6), an uncommitted-changes or cross-repo conflict (Rules 9/10), the pipeline's own internal circuit breakers and safety valves, and a critique verdict of CONCERNS or REJECT. Everything else runs straight through. Announcements (Rule 3, Rule 5's pipeline-choice report) are status updates that do NOT wait for a reply — say it and keep moving; the user can interrupt to override.
+**THIS IS AUTOPILOT MODE — one invocation, all stages, no permission asks.** From `/cascade [plan]` to the Stage 4 summary, never ask "shall I proceed?", "want me to run X?", or any variant between stages. The ONLY sanctioned stops are the ones this file scripts: the Fresh Terminal Check, a failed Stage 0 preflight, the Stage 0.4 real-user gate, the Stage 0.5 scope gate, a stale finalize verdict, finalize stalling on a repeated finding or hitting its 5-round ceiling with a repeat or build-changing finding (Stage 1 step 6), an uncommitted-changes or cross-repo conflict (Rules 9/10), the pipeline's own internal circuit breakers and safety valves, and a critique verdict of CONCERNS or REJECT. Everything else runs straight through. Announcements (Rule 3, Rule 5's pipeline-choice report) are status updates that do NOT wait for a reply — say it and keep moving; the user can interrupt to override.
 
 1. **You are an orchestrator.** You do NOT read code, write code, review plans, or make implementation decisions. You invoke skills and agents and pass results between them.
 

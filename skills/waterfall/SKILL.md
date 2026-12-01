@@ -15,6 +15,12 @@ You are the orchestrator. You run each plan through the `/cascade` stages in tur
 3. **Typed directly with one big plan:** `/waterfall big-plan.md`. Do the split step below, then run the parts.
 4. **Resuming:** `/waterfall <path to the -waterfall.md status file>`. Read the status file, skip every plan marked DONE, and continue from the first one that is not.
 
+## Fresh Terminal Check — before anything else (added 2026-12-01)
+
+**A terminal that wrote or edited the plans may not run them.** When the waterfall is typed directly or asked for in a sentence (ways 2 and 3 above), apply the Fresh Terminal Check exactly as written in `skills/cascade/SKILL.md` before Step 1. If this conversation drafted, wrote or edited any of the plans before this run started: STOP, launch nothing, say in one sentence what you decided if the request was conditional ("it needs three plans because..."), and give the owner the one line to paste into a fresh terminal: `/waterfall <absolute plan path(s)>`. There is no "run it here anyway".
+
+This does not stop a waterfall started from a cascade's scope gate (way 1: that cascade already passed the check) or a resume in the terminal that was running it (way 4). Plans split or revised by the Plan Creator agent during the run do not count as this terminal editing them.
+
 ## THE CARDINAL RULE — DO NOT USE MEMORY
 
 Every claim, every file reference, every assertion must come from files read in this session. The status file (below) is the memory of the waterfall, not your context. A waterfall can outlast a context compaction, so re-read the status file before starting each plan.
