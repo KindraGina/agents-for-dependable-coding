@@ -42,7 +42,7 @@ Read the real code first: the functions you will change and whoever calls them. 
 - **What will change** — the files, and what each change does, in sentences.
 - **What must stay the same** — behaviour that other code or people rely on.
 - **Tests** — the handful of tests you will add, one line each.
-- **How to check it on staging** — numbered steps an intern can follow.
+- **How to check it on staging** — numbered steps an intern can follow. Name the screen and button for each step only after grepping the website and app for the endpoint and reading the screen that calls it; an error or message you promise the tester will see must be text that screen actually displays, not a field in the server's reply. If no screen shows it, point the tester at the log line or history table that does. (2026-12-05, kindra staging SMS allow-list: the steps named a "send test" button the Reminders tab does not have and a reason no screen reads; testers would have been told to check their message length or add a phone number they already had.)
 
 **This plan has no `Verified References` section and no pasted command output.** You are the one writing the code minutes later, with the files open, so there is no hand-off for pasted evidence to protect. This is the stated exception to the plan-pasting rules in `~/Sites/CLAUDE.md`.
 
