@@ -373,7 +373,8 @@ Not a hard FAIL.
 
 ### Step 3 — Write the review
 
-Save to: `/tmp/pr-review-[number].md` (or print to the conversation if the user prefers — ask if unsure).
+Save to: `/tmp/pr-review-[number]-round[N].md`, where N is this review's round for this PR: 1 for the first review, otherwise one more than the highest existing `/tmp/pr-review-[number]-round*.md` (or one more than the round named in the last posted review comment, if the files are gone). Never overwrite an earlier round's file. (Or print to the conversation if the user prefers — ask if unsure.)
+**Why (PR #452, 2026-10-29):** rounds 2 and 3 were both saved to `/tmp/pr-review-452.md`; round 2's findings survived only because they were copied aside by hand. A later round has to be compared against the earlier one, so each round keeps its own file.
 
 ### Step 4 — Lessons (after the review is delivered; never blocks completion)
 
@@ -384,7 +385,7 @@ After presenting the review (and posting it to GitHub if the user asked):
 4. **Apply without asking.** Re-launch `lesson-learner` in APPLY mode with the proposal path, the evaluation path, and, as the approved numbers, every lesson (or split part) the evaluator did NOT mark DROP and did NOT mark **Owner decision needed: yes**. The owner's standing approval covers these. Then tell the owner what was added: one plain line per lesson saying where it went, and the commit.
 5. **Ask only about lessons that need the owner.** If any lesson is marked **Owner decision needed: yes**, show only those, each in plain words with the one-line reason it needs her, and ask in plain text: "Apply these? (e.g. 'apply 2', or 'skip')". This ask comes after the run is already reported complete, so it never holds up the work. On approval, re-launch `lesson-learner` in APPLY mode for those numbers. List dropped lessons in one line; they are not applied unless the owner names them.
    **Why (2026-11-28, owner decision):** on the kindra clear-purchase-errors cascade, the lesson-evaluator finished in 3 minutes, then the run waited 3.5 hours on "Apply the recommendations?" for lessons the evaluator had already judged keep-as-written. The owner: apply what the evaluator recommends, and stop only when her decision is actually needed.
-6. On 'skip' or no reply, do nothing — both files remain on disk (`/tmp/pr-review-[number]-lessons.md` and its `-evaluation` file). If the evaluator errors, say so and show the learner's own proposals with "Apply any of these? (e.g. 'apply 1 and 3', or 'skip')". If the learner errors, say so and finish normally. Neither failure changes the review verdict.
+6. On 'skip' or no reply, do nothing — both files remain on disk (`/tmp/pr-review-[number]-round[N]-lessons.md` and its `-evaluation` file). If the evaluator errors, say so and show the learner's own proposals with "Apply any of these? (e.g. 'apply 1 and 3', or 'skip')". If the learner errors, say so and finish normally. Neither failure changes the review verdict.
 
 ## Output Format
 

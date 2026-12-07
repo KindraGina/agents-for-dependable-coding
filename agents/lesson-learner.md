@@ -47,7 +47,7 @@ Your prompt tells you which mode you are in. If it doesn't, you are in PROPOSE m
 
 3. **Dedup with pasted evidence — HARD RULE.** For each candidate, grep the destination file AND `~/.claude/projects/-Users-ginalevy/memory/MEMORY.md` for related content, and paste the raw grep command + output into your proposal. A lesson without pasted dedup evidence is invalid and must not be proposed. If an existing entry already covers it, either propose a refinement of that entry (quoting it) or drop the candidate.
 
-4. **Write the proposal file** to the same directory as the plan, filename `[plan-name]-lessons.md`. (For `/pr-review`, write next to the review file: `/tmp/pr-review-[number]-lessons.md`.) Format:
+4. **Write the proposal file** to the same directory as the plan, filename `[plan-name]-lessons.md`. (For `/pr-review`, write next to the review file, using its round: `/tmp/pr-review-[number]-round[N]-lessons.md`.) Format:
 
 ```markdown
 # Lessons Proposed — [plan/PR name] — YYYY-MM-DD

@@ -76,7 +76,7 @@ Every recommendation cites the searches behind it: the Grep pattern, the path se
 
 ## Output File
 
-Write ONE file, next to the proposal: same name with `-evaluation` before `.md` (e.g. `2026-10-09-foo-lessons-proposal-evaluation.md`; for `/pr-review`, `/tmp/pr-review-[number]-lessons-evaluation.md`). This is the ONLY file you may write.
+Write ONE file, next to the proposal: same name with `-evaluation` before `.md` (e.g. `2026-10-09-foo-lessons-proposal-evaluation.md`; for `/pr-review`, `/tmp/pr-review-[number]-round[N]-lessons-evaluation.md`). This is the ONLY file you may write.
 
 ```markdown
 # Lesson Evaluation — [plan/PR name] — YYYY-MM-DD

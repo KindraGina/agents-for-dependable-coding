@@ -1,6 +1,6 @@
 ---
 name: build-prereq-auditor
-description: First pre-flight auditor for EAS builds. Runs every check the EAS build server will run, locally, before a build credit is spent. Catches expo-doctor failures, package version mismatches, JS bundle compilation errors, smart-quote syntax errors, and patch-package version mismatches. Used by the /build-app skill.
+description: First pre-flight auditor for EAS builds. Runs every check the EAS build server will run, locally, before a build credit is spent. Catches expo-doctor failures, package version mismatches, JS bundle compilation errors, smart-quote syntax errors, patch-package version mismatches, and an iOS build machine (Xcode) that differs from the last good build. Used by the /build-app skill.
 tools: Read, Write, Grep, Glob, Bash
 model: opus
 ---
@@ -147,6 +147,26 @@ test -f app.config.ts || test -f app.config.js || test -f app.json || echo "MISS
 
 If anything is missing, FAIL.
 
+### Check 8: iOS Build Machine Matches the Last Good Build (iOS and both only)
+
+EAS picks the Mac (and so the Xcode version) from `build.<profile>.ios.image` in `eas.json`. A moving value such as `"latest"` or `"sdk-NN"` can switch to a new Xcode between two builds with no change in the repo. That is how iOS build 182 failed on Xcode 27.1 on 2026-10-29 (patterns.md FASTLANE-005). Skip this check for Android-only builds.
+
+```bash
+IMG=$(jq -r --arg p "<profile>" '.build[$p].ios.image // "default"' eas.json); echo "image=${IMG}"
+LAST=$(EAS_BUILD_PROFILE=<profile> npx eas-cli build:list --platform ios --status finished --build-profile <profile> --limit 1 --json --non-interactive 2>/dev/null | jq -r '.[0].id'); echo "last_good=${LAST}"
+EAS_BUILD_PROFILE=<profile> npx eas-cli build:view "${LAST}" --json 2>/dev/null > /tmp/build-app-last-good.json
+jq -r '.appBuildVersion, .gitCommitHash' /tmp/build-app-last-good.json
+for u in $(jq -r '.logFileUrls[]' /tmp/build-app-last-good.json); do curl -s "$u" -o /tmp/build-app-last-good-log.bin; (brotli -dc /tmp/build-app-last-good-log.bin 2>/dev/null || cat /tmp/build-app-last-good-log.bin) | /usr/bin/grep -aoE 'macos-[a-z]+-[0-9.]+-xcode-[0-9.]+|Xcode [0-9][0-9.]* \([0-9A-Za-z]+\)' | sort -u; done
+```
+
+The log is brotli-compressed JSON, so the template name appears with escaped quotes; match the `macos-...-xcode-...` name itself, not `Using VM template "..."`. The key is `logFileUrls` (not `logFiles`).
+
+- **PASS:** the image is an exact name (`macos-...-xcode-...`) and it equals the template in the last good build's log. Print both and the last good build number.
+- **FAIL:** the image is `"latest"`, `"default"` or an `sdk-NN` alias, or an exact name that differs from the last good build's template. Reason: "The iOS build machine can differ from the last good build (last good: build N on X; this build: Y). Pin the image to X, or confirm the new Xcode on purpose." A changed exact name can be a deliberate upgrade (for example the planned Xcode 27 move); the owner then overrides this FAIL knowingly.
+- If the last good build or its log cannot be read, FAIL with what was missing. Never PASS on a guess.
+
+Verified 2026-12-07: testflight image `macos-tahoe-26.5-xcode-26.6`; last good iOS testflight build 185 (`934ab4bf`) log shows `macos-tahoe-26.5-xcode-26.6` and `Xcode 26.6 (17F113)`.
+
 ## Verdict
 
 Write your report to `/tmp/build-app-prereq-audit.md` with this exact structure:
@@ -169,9 +189,10 @@ Write your report to `/tmp/build-app-prereq-audit.md` with this exact structure:
 | 3 | Patches Match Installed Versions | PASS / FAIL |
 | 4 | JS Bundle Compiles (iOS) | PASS / FAIL |
 | 4b | JS Bundle Compiles (Android) | PASS / FAIL / SKIPPED |
-| 5 | Smart-Quote Scan | PASS / FAIL |
+| 5 | Smart-Quote Scan | PASS / WARN / FAIL |
 | 6 | Single Lockfile | PASS / FAIL |
 | 7 | Required Files Exist | PASS / FAIL |
+| 8 | iOS Build Machine Matches Last Good | PASS / FAIL / SKIPPED |
 
 ## Failures (if any)
 
