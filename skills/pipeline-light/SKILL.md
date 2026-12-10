@@ -109,7 +109,9 @@ Pipeline-light ONLY runs on plans that have passed `/finalize-plan`. This is a s
 
 **Step D — If the audit file exists, read it.** Extract the `## Verdict:` line.
 - If verdict is **READY** → proceed to Phase 2 (Plan Review Loop).
-- If verdict is **NEEDS WORK** → REFUSE verbatim:
+- If verdict is **NEEDS WORK** and this run was started by `/cascade-light`, `/cascade` or `/waterfall` under their Stage 1 step 6 ceiling rule (the last finalize round's findings, round 5 or a later round after an owner resume, were all NEW wording/paste/test-description fixes, applied by the Plan Creator and recorded in the plan as `## Revision Notes — Finalize Round N` for that round): check that heading exists (`grep -c`), say so in one status line, and proceed to Phase 2. The plan reviewers re-check that text. Mirrors `skills/pipeline/SKILL.md`'s gate; keep the two in step.
+  **Why (2026-12-10, kinlia-web product-checkout-answers waterfall, Part 2):** finalize round 6 found one wording-only item, the Plan Creator fixed it, and cascade-light said go straight to review; this gate had no such exception, so a seventh finalize round ran for nothing.
+- Otherwise, if verdict is **NEEDS WORK** → REFUSE verbatim:
 
 > "The `/finalize-plan` audit at `[audit-path]` has verdict NEEDS WORK. Fix the failed checks listed in that file, re-run `/finalize-plan` until READY, then re-invoke `/pipeline-light`. STOPPING."
 
