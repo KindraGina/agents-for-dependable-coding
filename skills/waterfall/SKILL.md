@@ -71,14 +71,10 @@ A plan stops at any of the cascade's sanctioned stops (finalize stuck or at its 
 
 1. **Lessons, once for the whole waterfall.** Run the lesson step from `skills/critique/SKILL.md` (Step 7) yourself, passing every finalize, review, audit and critique file from every plan plus the human corrections. Lessons the lesson-evaluator does not mark "Owner decision needed: yes" are applied without asking. It never blocks the summary.
 2. **Run the full test suite once on the final branch**, following the full-test-run rule in `~/Sites/CLAUDE.md` (45-minute limit, check any other run before waiting on it). Each plan's pipeline ran the suite on its own state; this proves the plans together still pass.
-3. **Summary.** First line: `## /waterfall Complete: <name> — <N> plans` (or `<K> of <N> done` if any were dropped). Then:
+3. **Final Report.** Use the Final Report from Stage 4 of `skills/cascade/SKILL.md`, with its rules: it is the last message of the run, it is filled from the files rather than memory, and it is sent in full even after a stop. First line: `## /waterfall Complete: <name> — <N> plans` (or `<K> of <N> done` if any were dropped). Then:
    - One row per plan: what it fixes (everyday sentence), finalize rounds, pipeline used, critique verdict, commit SHA, or DROPPED / PAUSED with the reason.
-   - The final full-suite result.
-   - **Saved:** from `git status --short` and `git log --oneline <starting commit>..HEAD` run at this moment: "<N> commits on <branch>, pushed, pull request <link> into <staging branch>, NOT merged." (or why it was not saved).
-   - Any `## Manual Verification Required` steps from any critique, verbatim, grouped by plan.
-   - Any cross-repo needs reported by any plan.
-   - Lessons: one line each for what was added, and any that need her decision.
-   - The rare-failure TODO count, per the cascade rule.
+   - **For each plan**, its own short block with the report's sections **What changes for people**, **Result of each stage**, **Planned vs. done** and **Issues that came up**.
+   - **Once for the whole waterfall**: the final full-suite result; **Recommendations and decisions for you** (every critique's `## Manual Verification Required` steps word for word, grouped by plan, and any cross-repo needs); **Lessons learned**; **Lessons evaluated**; the rare-failure TODO count; and **Saved**, from `git status --short` and `git log --oneline <starting commit>..HEAD` run at this moment: "<N> commits on <branch>, pushed, pull request <link> into <staging branch>, NOT merged." (or why it was not saved).
 3a. **Before writing the summary, push and open ONE pull request without asking**, following Stage 3.5 of `skills/cascade/SKILL.md` from its step 1 (staging branch), step 3 (pre-flight merge check) and step 4 (plain push, `gh pr create`); the commits already exist. Do this only if the final full-suite run passed. The description lists each plan as its own section with its commit. Open it as a draft if any critique said CONCERNS. Never into a production branch, never a force push, never merge. Standing owner permission (2026-11-29).
 4. **End with the decisions that are left, as plain questions:** the CONCERNS from any critique ("fix these, or mark the pull request ready as it is?"). Merging is hers to do.
 

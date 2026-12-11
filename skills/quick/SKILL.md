@@ -83,13 +83,25 @@ When the full run passes, do all of this without asking:
 
 Do not merge. Merging is the owner's call, because merging is what deploys staging.
 
-## Step 7 — Say what happened (10 lines at most)
+## Step 7 — The Final Report (short form)
 
-- First line: the plan name and what it does, in everyday words.
-- What changed for a real person.
-- The pull request link.
-- The staging steps for the interns.
-- Anything left over. Put loose ends on the Kinlia Work Board so this terminal can be closed.
+This is the last message of the run, with every heading below, each one to three lines. Use "None." rather than dropping a heading. If a stop came after Step 6 started (a merge clash, a question), send the full report once that is answered and the pull request is open, never a short "it's done" note. It is the short form of the Final Report in Stage 4 of `skills/cascade/SKILL.md`. **Why (2026-12-11, owner request):** runs had stopped ending with a clear overview, and the owner had to ask for the conclusion.
+
+```
+## /quick Complete: [plan name] — [one everyday sentence: what it fixes or adds]
+
+**Plan:** [plan path] · **Repo / branch:** [repo] / [branch]
+**What changes for people:** [1–3 bullets]
+**Planned vs. done:** [each plan step: done / done differently (why) / not done (why)]
+**Issues that came up:** [the reviewer's must-fix items and how each was fixed; any test failure and what it was]
+**Tests:** full suite [N] tests, [N] failures; [N] new or changed tests
+**Recommendations and decisions for you:** [numbered, each with my recommendation; leftovers and the Work Board card each went to]
+**Staging checks for the interns:** [steps]
+**Lessons:** none, because /quick has no lessons step. [If something in this run should become a lesson, say it in one line and suggest it.]
+**Saved:** [committed as <sha>, pushed, pull request <link> into <staging branch>, NOT merged / not saved, because ...]
+```
+
+Put loose ends on the Kinlia Work Board so this terminal can be closed.
 
 ## What this skill never does
 

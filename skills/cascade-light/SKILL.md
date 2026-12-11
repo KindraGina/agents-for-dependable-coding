@@ -157,24 +157,9 @@ Do exactly what Stage 3.5 of `skills/cascade/SKILL.md` says: commit only this ru
 
 ---
 
-## Stage 4 — Done
+## Stage 4 — Done: the Final Report
 
-Report a summary to the user:
-
-```
-## /cascade-light Complete
-
-- **Plan:** [plan file path]
-- **Finalize:** READY (round [N])
-- **Pipeline:** /pipeline-light — completed
-- **Critique:** [APPROVE / CONCERNS / REJECT]
-- **Live Verification:** [PASSED — all steps verified with real data / NOT TESTED — no live verification steps in plan / PARTIALLY TESTED — N of M steps verified, K could not be executed]
-- **Saved:** [Committed on <branch> as <sha>, pushed, pull request <link> into <staging branch> (draft if CONCERNS), NOT merged / NOT saved, because <merge conflict in <files> / critique REJECT / target is a production branch> — changes exist only on disk in <path>]
-
-[If APPROVE]: All stages passed. The one decision left is yours: merge the pull request to put it on staging.
-[If CONCERNS]: Pipeline passed but critique found minor issues: [one everyday sentence each]. The pull request is a draft. Tell me to fix them, or to mark it ready as it is.
-[If REJECT]: Critique rejected the pipeline output. See [critique file path] for details.
-```
+Send the **Final Report** exactly as written in Stage 4 of `skills/cascade/SKILL.md`: every section, filled from the files rather than memory, with the first line `## /cascade-light Complete: [plan name] — [one everyday sentence]` and **Pipeline:** `/pipeline-light`. It is the last message of the run. If anything stopped the run after the critique (a merge clash, a lesson that needs the owner), send the full report once that is answered and the work is saved, never a short "it's done" note. (2026-12-11, owner request: runs had stopped ending with the full overview.)
 
 Fill **Saved** from `git status --short`, `git log origin/<branch>..HEAD` and `gh pr view --json url,isDraft,state` run at this moment — never call the work finished or "ready for your review before merge" without it. **Why (2026-10-10, kindra login-history fix):** the cascade-light summary said "Coding stage: finished" and listed staging checks while nothing was committed, so the work could not reach staging.
 

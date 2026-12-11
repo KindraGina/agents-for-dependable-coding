@@ -175,7 +175,7 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 
 1. **Find the staging branch for this repo:** `develop` for kindra, `staging` for kinlia-web, `testflight` for KindraApp. If the plan's `## Target` names a different branch to merge into, use that one. **If the target would be `main`, `master`, `production`, `prod` or `release`: STOP and say so. Never open a pull request into a production branch.**
 2. **Commit only this run's work.** Stage by file name: the code and test files the pipeline changed, the plan file, and any `docs/TODO.md` lines this run added. Never `git add -A` or `git add .`. Review, audit and critique files stay uncommitted, as before. Any other modified file in the folder is not yours: leave it and mention it in the summary.
-3. **Run the pre-flight merge check** from `~/Sites/CLAUDE.md` against the staging branch (fetch, then a dry-run merge). If it shows a conflict: STOP, say which files clash, and wait. Do not merge the staging branch into this branch on your own.
+3. **Run the pre-flight merge check** from `~/Sites/CLAUDE.md` against the staging branch (fetch, then a dry-run merge). If it shows a conflict: STOP, say which files clash, and wait. Do not merge the staging branch into this branch on your own. Keep this stop message to the clash and the question. When the owner answers and the pull request is open, send the full Stage 4 Final Report.
 4. **Push the feature branch** (a plain push, never a force push) **and open the pull request** into the staging branch with `gh pr create`. The description is in everyday words: what changes for a real person, the staging checks an intern can follow, and the plan's path. If the verdict was CONCERNS, open it as a **draft** and list the concerns at the top.
 5. **Do NOT merge.** Merging is what deploys staging, and it stays the owner's decision.
 
@@ -185,23 +185,55 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 
 ---
 
-## Stage 4 — Done
+## Stage 4 — Done: the Final Report
 
-Report a summary to the user:
+**The Final Report is the last message of every run, and it always has every section below.** `/cascade-light` and `/waterfall` use this same report; `/quick` uses a short form of it.
+
+- **Nothing replaces it.** A stop after the critique (a merge clash at Stage 3.5, a lesson that needs the owner, any question) is not the end of the run. Ask the question; once it is answered and the work is saved, send the full Final Report with the updated **Saved** line. Never end with a short "it's done, here's the link" note.
+- **Fill it from the files, not from memory.** Long runs condense their own history. Before writing, re-read: the plan's `## Summary`, `## Proposed Changes` and `## Pipeline Results`, the critique file, and the lesson proposal and lesson evaluation files from this run.
+- **Everyday words**, per the plain-language rule. Leave a section in with "None." rather than dropping it, so the owner always sees the same shape.
+
+**Why (2026-12-08/09, kindra come-back emails, owner request 2026-12-11):** the run stopped at Stage 3.5 on a `docs/TODO.md` clash and folded its conclusion into that question. After the owner answered, it ended with a ten-line "pull request is open" note. The owner had to ask twice ("usually there is a conclusion but i don't see it", "where is the conclusion of the cascade?"). The old Stage 4 template listed only stage verdicts, and once lessons were applied without asking (2026-11-28), reports shrank to "Lessons saved: three". The owner wants every run to end with the full overview: plan name, what it did, the result, planned versus done, issues, recommendations, lessons learned and lessons evaluated.
 
 ```
-## /cascade Complete
+## /cascade Complete: [plan name] — [one everyday sentence: what it fixes or adds]
 
-- **Plan:** [plan file path]
-- **Finalize:** READY (round [N])
-- **Pipeline:** [/pipeline or /pipeline-light] — completed
-- **Critique:** [APPROVE / CONCERNS / REJECT]
-- **Live Verification:** [PASSED — all steps verified with real data / NOT TESTED — no live verification steps in plan / PARTIALLY TESTED — N of M steps verified, K could not be executed]
-- **Saved:** [Committed on <branch> as <sha>, pushed, pull request <link> into <staging branch> (draft if CONCERNS), NOT merged / NOT saved, because <merge conflict in <files> / critique REJECT / target is a production branch> — changes exist only on disk in <path>]
+**Plan:** [plan file path] · **Repo / branch:** [repo] / [branch]
+
+### What changes for people
+[2–4 bullets: what a buyer, host, member or admin sees differently. Who is not affected, if that matters.]
+
+### Result of each stage
+- **Finalize:** READY in round [N]. [One line: what the rounds changed, if anything.]
+- **Pipeline:** [/pipeline or /pipeline-light]. Plan review [N] rounds, coding, code review [N] rounds, test review [N] rounds, final check [passed/failed].
+- **Critique:** [APPROVE / CONCERNS / REJECT]. [One line on why.]
+- **Tests:** full suite [N] tests, [N] failures. [N] new or changed tests.
+- **Live checks:** [PASSED, all steps checked with real data / NOT TESTED, no live steps in the plan / PARTLY, N of M steps checked, K could not be run and why]
+
+### Planned vs. done
+[One line per item in the plan's Proposed Changes: Done / Done differently (why) / Not done (why). Anything built that the plan did not ask for, and why.]
+
+### Issues that came up
+[Each real problem found during the run, in one or two everyday sentences: what it was, which stage caught it, how it was fixed. Include every stop and what the owner decided. "None." if the run went straight through.]
+
+### Recommendations and decisions for you
+[Numbered. Each critique concern in one everyday sentence with my recommendation. The critique's `## Manual Verification Required` steps, word for word. Cross-repo needs. Follow-ups and where they were put (Work Board card, docs/TODO.md). End with the staging checks an intern can follow.]
+
+### Lessons learned
+[One line per lesson that was applied: what it says in everyday words, where it went (which repo and file), and the commit. "No lessons this run." if none.]
+
+### Lessons evaluated
+[One line per lesson lesson-learner proposed: lesson-evaluator's verdict (keep / move / merge / split / drop) and its one-line reason. Lessons that need the owner's decision, each with its question. Dropped lessons by name.]
+
+### Rare-failure notes
+[N] one-line entries added to the Security section of docs/TODO.md. [Or "None."]
+
+### Saved
+[Committed on <branch> as <sha>, pushed, pull request <link> into <staging branch> (draft if CONCERNS), NOT merged / NOT saved, because <merge conflict in <files> / critique REJECT / target is a production branch>, and the changes exist only on disk in <path>]
 
 [If APPROVE]: All stages passed. The one decision left is yours: merge the pull request to put it on staging.
-[If CONCERNS]: Pipeline passed but critique found minor issues: [one everyday sentence each]. The pull request is a draft. Tell me to fix them, or to mark it ready as it is.
-[If REJECT]: Critique rejected the pipeline output. See [critique file path] for details.
+[If CONCERNS]: The pull request is a draft because of the concerns above. Tell me to fix them, or to mark it ready as it is.
+[If REJECT]: The critique rejected the work. Nothing was saved. Details: [critique file path].
 ```
 
 Fill **Saved** from `git status --short`, `git log origin/<branch>..HEAD` and `gh pr view --json url,isDraft,state` run at this moment — never call the work finished or "ready for your review before merge" without it. **Why (2026-10-10, kindra login-history fix):** the cascade-light summary said "Coding stage: finished" and listed staging checks while nothing was committed, so the work could not reach staging.
