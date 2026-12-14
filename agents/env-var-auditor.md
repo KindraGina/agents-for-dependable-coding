@@ -22,7 +22,7 @@ In April 2026, Apple rejected every App Store submission because the production 
 
 ## FIRST STEP — ALWAYS
 
-1. Run `pwd` and confirm you are in `/Users/ginalevy/Sites/KindraApp`.
+1. Run `pwd` and confirm you are in `~/Sites/KindraApp` (`$HOME/Sites/KindraApp`).
 2. Run `git branch --show-current` and record.
 
 ## Inputs

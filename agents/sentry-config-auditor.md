@@ -31,7 +31,7 @@ Each fix took another wasted credit. **You exist so this never happens again.**
 
 ## FIRST STEP — ALWAYS
 
-1. Run `pwd` and confirm you are in `/Users/ginalevy/Sites/KindraApp`.
+1. Run `pwd` and confirm you are in `~/Sites/KindraApp` (`$HOME/Sites/KindraApp`).
 
 ## Inputs
 

@@ -216,7 +216,44 @@ The rules in this system weren't designed theoretically — each one exists beca
 
 ## Installation
 
-On the owner's Mac this repo lives at `~/claude-pipeline-agents/`, and every entry under `~/.claude/agents/` and `~/.claude/skills/` is a symlink into it, so editing a skill is editing this repo. To add a new skill:
+### Setting up on your own Mac (teammates and interns)
+
+This repo is the **one official copy** of these tools. Never copy `skills/`, `agents/` or Claude settings into a project repo (KindraApp, kindra, kinlia-web or any other): a copy stops getting updates, and Claude can follow the old project copy instead of the current one without saying so. In November 2026 a copy was committed into KindraApp; three weeks later 27 of its 43 files were out of date.
+
+**You need:** `git`, `jq`, `python3`, and the GitHub CLI (`brew install jq gh`, then `gh auth login`). Keep the repos you work on under `~/Sites/` (for example `~/Sites/KindraApp`); the shared coding rules are installed at `~/Sites/CLAUDE.md` and only apply to repos inside that folder.
+
+**One-time setup**
+
+1. On GitHub, open https://github.com/KindraGina/agents-for-dependable-coding and click **Fork**.
+2. Clone your fork to exactly this folder (the tools look for it by name) and add this repo as `upstream`:
+   ```bash
+   git clone https://github.com/<your-username>/agents-for-dependable-coding.git ~/claude-pipeline-agents
+   cd ~/claude-pipeline-agents
+   git remote add upstream https://github.com/KindraGina/agents-for-dependable-coding.git
+   ```
+3. Run the setup script:
+   ```bash
+   bash ~/claude-pipeline-agents/scripts/setup.sh
+   ```
+   It links each skill and agent into `~/.claude/`, links the shared rules to `~/Sites/CLAUDE.md`, and adds the evidence hooks to `~/.claude/settings.json`. Anything already in the way is moved to `~/.claude/setup-backup-<time>/`, never deleted. It is safe to run again.
+4. Open a new Claude Code session and type `/` — you should see `/quick`, `/cascade`, `/wrap` and the rest.
+
+**Getting the latest changes** — every few days, and before starting new work:
+```bash
+cd ~/claude-pipeline-agents
+git checkout main
+git pull --rebase upstream main
+bash scripts/setup.sh        # picks up any skill or agent added since last time
+```
+Then open a new Claude Code session. (`--rebase` keeps any lessons you have not sent yet on top of the latest version.)
+
+**Sending lessons back.** When a skill proposes a lesson and you approve it, the lesson step commits it in `~/claude-pipeline-agents` and, on a fork, pushes it to a branch named `lesson/...` on your fork. Open a pull request from that branch to `KindraGina/agents-for-dependable-coding`. The owner reviews and merges it, and everyone gets it with their next update. Tool changes never go into an app pull request.
+
+**What setup does not cover:** `/build-app` and the build auditors expect the owner's build folders (`~/Sites/KindraApp`, `~/Sites/kindraapp-tf-build`) and EAS access, so builds stay with the owner. `/wrap`, `/next` and `/board-sync` need access to the Kinlia Work Board (GitHub project #3 in KindraConnect).
+
+### On the owner's Mac
+
+This repo lives at `~/claude-pipeline-agents/`, and every entry under `~/.claude/agents/` and `~/.claude/skills/` is a symlink into it, so editing a skill is editing this repo. To add a new skill:
 
 ```bash
 mkdir -p ~/claude-pipeline-agents/skills/<name>      # write SKILL.md in here
@@ -224,9 +261,9 @@ ln -s ~/claude-pipeline-agents/skills/<name> ~/.claude/skills/<name>
 cd ~/claude-pipeline-agents && git add skills/<name> && git commit && git push
 ```
 
-To use the agents and skills in another project instead, copy `agents/` and `skills/` into that project's `.claude/` directory.
+(`scripts/setup.sh` does the same linking for every skill at once.)
 
-**After cloning, turn on the commit hook once:** `git config core.hooksPath .githooks`. It rebuilds the agent and skill tables above on every commit (`scripts/build-readme.py`), so a new skill appears in this README without anyone remembering to add it.
+**After cloning, turn on the commit hook once:** `git config core.hooksPath .githooks` (the setup script does this too). It rebuilds the agent and skill tables above on every commit (`scripts/build-readme.py`), so a new skill appears in this README without anyone remembering to add it.
 
 ## Key Design Decisions
 

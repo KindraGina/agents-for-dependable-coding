@@ -69,7 +69,7 @@ If this session created or edited anything under `~/.claude/skills/` or `~/.clau
 python3 -c "import os,sys;print(os.path.realpath(sys.argv[1]))" ~/.claude/skills/<name>/SKILL.md
 ```
 
-If the resolved path does NOT start with `/Users/ginalevy/claude-pipeline-agents/`, that file exists on this laptop and nowhere else. **Flag it as outstanding.** Then check the repo for uncommitted or unpushed work:
+If the resolved path does NOT start with your own `~/claude-pipeline-agents/` folder (`$HOME/claude-pipeline-agents/`), that file exists on this laptop and nowhere else. **Flag it as outstanding.** Then check the repo for uncommitted or unpushed work:
 
 ```bash
 cd ~/claude-pipeline-agents && git status --short && git log --branches --not --remotes --oneline

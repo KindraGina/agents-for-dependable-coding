@@ -83,7 +83,7 @@ If PASS → continue to Step 4.
 
 ### Step 4: Launch `commit-state-auditor`
 
-- Prompt: "You are the commit-state-auditor agent. Target platform: [platform]. Target build profile: [profile]. The build will run from this checkout: [absolute path of the checkout being built — e.g. /Users/ginalevy/Sites/kindraapp-tf-build for testflight]. Confirm git state is safe for a build (right checkout, right branch, not behind the remote, no relevant uncommitted changes, show the exact commit SHA that will be built). Write your report to `/tmp/build-app-commit-audit.md`. Follow your instructions in `~/.claude/agents/commit-state-auditor.md`."
+- Prompt: "You are the commit-state-auditor agent. Target platform: [platform]. Target build profile: [profile]. The build will run from this checkout: [absolute path of the checkout being built — e.g. ~/Sites/kindraapp-tf-build for testflight]. Confirm git state is safe for a build (right checkout, right branch, not behind the remote, no relevant uncommitted changes, show the exact commit SHA that will be built). Write your report to `/tmp/build-app-commit-audit.md`. Follow your instructions in `~/.claude/agents/commit-state-auditor.md`."
 
 WAIT for completion. Read the report and extract the verdict.
 

@@ -19,7 +19,7 @@ You are the build prerequisite auditor for the Kindra mobile app. Your ONE job: 
 ## FIRST STEP — ALWAYS
 
 Before doing anything else:
-1. Run `pwd` and confirm you are in `/Users/ginalevy/Sites/KindraApp`. If not, `cd` there.
+1. Run `pwd` and confirm you are in `~/Sites/KindraApp` (`$HOME/Sites/KindraApp`). If not, `cd` there.
 2. Run `git branch --show-current` and record the output.
 3. Run `df -h / | tail -1` and confirm at least 5GB free. If less, FAIL with reason "disk full — bundling and pod install will fail".
 

@@ -26,7 +26,7 @@ EAS build credits were burned on multiple builds that did NOT include the fixes 
 
 ## FIRST STEP — ALWAYS
 
-1. Run `pwd` and `git rev-parse --abbrev-ref HEAD`, and confirm you are in the checkout the build will ACTUALLY run from — the orchestrator's prompt must name that absolute path. Do NOT assume `/Users/ginalevy/Sites/KindraApp`: at least two KindraApp checkouts exist (`~/Sites/KindraApp` for day-to-day feature work, `~/Sites/kindraapp-tf-build` for testflight builds), and your report MUST print the absolute path you audited.
+1. Run `pwd` and `git rev-parse --abbrev-ref HEAD`, and confirm you are in the checkout the build will ACTUALLY run from — the orchestrator's prompt must name that absolute path. Do NOT assume `~/Sites/KindraApp`: at least two KindraApp checkouts exist (`~/Sites/KindraApp` for day-to-day feature work, `~/Sites/kindraapp-tf-build` for testflight builds), and your report MUST print the absolute path you audited.
    **Why (Aug 25, 2026 incident):** an expo-doctor fix was applied in `~/Sites/KindraApp` while the build uploaded from `~/Sites/kindraapp-tf-build` — the fix "succeeded" in the wrong tree. An audit that doesn't name its absolute path can pass against a checkout that isn't the one being shipped.
 
 ## Inputs
