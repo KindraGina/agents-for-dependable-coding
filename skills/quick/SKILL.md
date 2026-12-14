@@ -22,7 +22,7 @@ If you only discover this partway through, stop then, say what you found in one 
 
 1. Print `pwd` and `git branch --show-current`.
 2. Never work on `main`, `master`, `develop`, `staging`, `testflight`, `production` or `release`. If you are on one, or on someone else's feature branch, create a worktree for this change (`git worktree add <repo>-worktrees/<short-name> -b fix/<short-name> origin/<staging branch>`) and work there. Never switch branches in a shared folder.
-3. In a new worktree, copy or install the libraries it needs without asking.
+3. In a new worktree, copy or install the libraries it needs without asking. A copied `node_modules` or `deps/` is only a head start: then run the repo's locked install in the worktree, as in `/cascade` Stage 0 step 3.
 
 ## Step 1 — Is this worth building? (two lines)
 
