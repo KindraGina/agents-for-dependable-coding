@@ -158,7 +158,7 @@ If the plan changes the response shape, status code, or render path of an existi
 - Do NOT trust that the coder ran tests. Run them yourself.
 - **You MUST run the FULL test suite for each affected project, NOT just the test files touched by this change.** Bugs hide in tests for files this change didn't directly modify but indirectly broke. The April 2026 tier-upsell incident shipped to staging because the pipeline ran 126 tests instead of the project's full 2,175 — CI caught the regression after deploy, not the pipeline.
   - kindra: `cd kindra && mix test` (the whole suite — do NOT pass a file path)
-  - kinlia-web: `cd kinlia-web && yarn test:run` (the whole suite)
+  - kinlia-web: `cd kinlia-web && yarn test` (the whole suite)
   - kindraapp: `cd kindraapp && yarn test` (the whole suite)
 - Report: **the project's total test count**, how many passed, how many failed, any errors. If your count is far below the project's known total (e.g., 126 when the project has 2,175), you ran a subset — re-run the full suite before approving.
 - If ANY test fails — including a test outside the files this change touched — that's an automatic NEEDS CHANGES verdict.

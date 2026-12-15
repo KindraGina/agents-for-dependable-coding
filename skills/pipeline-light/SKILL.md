@@ -259,7 +259,7 @@ This loop repeats until the reviewer issues an APPROVE verdict.
 **Each round (N = 1, 2, 3, ...):**
 
 **Step 1:** Launch `test-reviewer` agent.
-- Prompt: "You are the test-reviewer agent. This is test review round [N]. Review the tests for the plan at [plan-path]. Run the FULL test suite (mix test / yarn test:run / yarn test with no file path argument). Write your review to [plan-path-without-ext]-test-review-1-r[N].md. If round 2+, read your previous reviews. Follow your instructions in .claude/agents/test-reviewer.md."
+- Prompt: "You are the test-reviewer agent. This is test review round [N]. Review the tests for the plan at [plan-path]. Run the FULL test suite (mix test / yarn test (kinlia-web) / yarn test with no file path argument). Write your review to [plan-path-without-ext]-test-review-1-r[N].md. If round 2+, read your previous reviews. Follow your instructions in .claude/agents/test-reviewer.md."
 
 **Step 2:** Extract verdict.
 
@@ -339,7 +339,7 @@ Then show:
   **Why this rule exists (July 2026 tag-taxonomy incident):** the backend tag-taxonomy plan passed finalize as single-repo; a mid-pipeline revision then wrote the exact kinlia-web fix into a mainline step ("specified here so it cannot be silently dropped"); nothing re-checked single-repo after the revision, and the run created a branch and edited files inside kinlia-web — a repo with its own active session — leaving unannounced uncommitted changes in that session's working tree.
 - **NEVER skip a verification gate.** Both gates (Phase 3.5 and Phase 5.5) are mandatory in light mode too. Skipping them would defeat the purpose of having light mode — the auditor is what makes "one reviewer per stage" safe.
 - **NEVER skip the pre-flight checks (Phase 0).** Branch must be confirmed before ANYTHING else happens.
-- **TEST RUNS MUST BE THE FULL SUITE.** Same rule as full /pipeline — the test-reviewer and verification-auditor must invoke `mix test` / `yarn test:run` / `yarn test` with NO file path argument. Subset runs are an invalid review even in light mode.
+- **TEST RUNS MUST BE THE FULL SUITE.** Same rule as full /pipeline — the test-reviewer and verification-auditor must invoke `mix test` / `yarn test` (kinlia-web) / `yarn test` with NO file path argument. Subset runs are an invalid review even in light mode.
 - The plan-creator revises the plan IN PLACE (same file, adds revision notes).
 - The plan-coder fixes code based on the reviewer's feedback.
 - If any agent reports a discrepancy, STOP and tell the user.

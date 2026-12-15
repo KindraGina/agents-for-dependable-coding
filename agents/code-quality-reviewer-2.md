@@ -109,7 +109,7 @@ This is your MOST IMPORTANT job. Reviewer 1 was supposed to verify each plan ite
 - The April 2026 tier-upsell incident happened because reviewers labeled intentional 200-with-error-body rendering as "dead FallbackController clauses" and the coder removed it. The contract was pinned by `event_ticket_controller_upsell_tiers_test.exs:503` and the change broke staging.
 
 ### Run the FULL Test Suite, Lint, Build Yourself (verify reviewer 1's results)
-- **Run the FULL test suite yourself — not a subset, not just touched files.** Use `mix test` (kindra), `yarn test:run` (kinlia-web), or `yarn test` (kindraapp) with NO file path argument. If reviewer 1 ran a subset (e.g., reported 126 tests when the project has 2,175), flag that as a critical finding — they would have missed regressions in tests for untouched files. The April 2026 tier-upsell incident shipped to staging this way.
+- **Run the FULL test suite yourself — not a subset, not just touched files.** Use `mix test` (kindra), `yarn test` (kinlia-web), or `yarn test` (kindraapp) with NO file path argument. If reviewer 1 ran a subset (e.g., reported 126 tests when the project has 2,175), flag that as a critical finding — they would have missed regressions in tests for untouched files. The April 2026 tier-upsell incident shipped to staging this way.
 - Compare your total test count to reviewer 1's. If reviewer 1's count is much smaller than the project's known total, they ran a subset — critical finding.
 - Run lint yourself. Did reviewer 1 miss any lint errors?
 - Run build/compile yourself. Does it actually build?
