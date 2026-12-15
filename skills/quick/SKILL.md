@@ -81,6 +81,8 @@ When the full run passes, do all of this without asking:
 3. Run the pre-flight merge check against the staging branch.
 4. Push the branch (a plain push, never a force push) and open a pull request into the staging branch: `develop` for kindra, `staging` for kinlia-web, `testflight` for KindraApp. **Never into `main`, `master` or any production branch.**
 
+Before step 4, apply rules 2, 3 and 5 of the "Before a pull request counts as ready" rules in `~/CLAUDE.md`: a fix made after the Step 4 review gets a second look from the reviewer, a concern left unfixed goes on the Work Board, and a change people can see gets one look in a browser (or the pull request's first line says "Not seen in a browser yet").
+
 Do not merge. Merging is the owner's call, because merging is what deploys staging.
 
 ## Step 7 — The Final Report (short form)

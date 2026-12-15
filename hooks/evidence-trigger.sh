@@ -17,8 +17,13 @@ flag="${TMPDIR:-/tmp}/claude-evidence-${session_id}.flag"
 # (that would lift the gate with no reply from the user).
 # Why (2026-11-09, null-timezone cascade): 20 of 40 notices set the flag and edits were
 # refused 3 times; the notices with no keyword silently cleared it.
+# A helper agent's report to the session that launched it arrives the same way, opening
+# "Another Claude session sent a message:" and then an <agent-message from=...> tag.
+# Why (2026-12-10, kinlia-web product-checkout waterfall): three such reports set the flag in
+# the minute before the plan-coder's edits were refused; five review fixes were left undone.
 case "$prompt" in
   '<task-notification>'*) exit 0 ;;
+  'Another Claude session sent a message:'*'<agent-message from='*) exit 0 ;;
 esac
 # Scan what the user typed, not text they pasted: a pasted report saying "missing" is not a
 # bug report. A message that is ONLY a paste (e.g. a bare error log) is scanned whole.

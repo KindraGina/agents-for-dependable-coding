@@ -143,7 +143,7 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 **If verdict is APPROVE:** Proceed to Stage 3.5 (Save the Work), then Stage 4.
 
 **If verdict is CONCERNS:**
-- Do not stop and do not ask. Proceed to Stage 3.5, which opens the pull request as a **draft** with the concerns listed at the top, then Stage 4. The owner decides about the concerns when she reads the summary; any fix becomes one more commit on the same pull request.
+- Do not stop and do not ask. Put each concern on the Work Board now (rule 3 of the "Before a pull request counts as ready" rules in `~/CLAUDE.md`). Proceed to Stage 3.5, which opens the pull request as a **draft** with the concerns listed at the top, then Stage 4. The owner decides about the concerns when she reads the summary; any fix becomes one more commit on the same pull request.
 
 **If verdict is REJECT:**
 - Report the rejection to the user with the full list of issues.

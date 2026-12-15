@@ -161,7 +161,7 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 **If verdict is APPROVE:** Proceed to Stage 3.5 (Save the Work), then Stage 4.
 
 **If verdict is CONCERNS:**
-- Do not stop and do not ask. Proceed to Stage 3.5, which opens the pull request as a **draft** with the concerns listed at the top, then Stage 4. The owner decides about the concerns when she reads the summary; any fix becomes one more commit on the same pull request.
+- Do not stop and do not ask. Put each concern on the Work Board now (rule 3 of the "Before a pull request counts as ready" rules in `~/CLAUDE.md`). Proceed to Stage 3.5, which opens the pull request as a **draft** with the concerns listed at the top, then Stage 4. The owner decides about the concerns when she reads the summary; any fix becomes one more commit on the same pull request.
 
 **If verdict is REJECT:**
 - Report the rejection to the user with the full list of issues.
@@ -178,6 +178,7 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 3. **Run the pre-flight merge check** from `~/Sites/CLAUDE.md` against the staging branch (fetch, then a dry-run merge). If it shows a conflict: STOP, say which files clash, and wait. Do not merge the staging branch into this branch on your own. Keep this stop message to the clash and the question. When the owner answers and the pull request is open, send the full Stage 4 Final Report.
 4. **Push the feature branch** (a plain push, never a force push) **and open the pull request** into the staging branch with `gh pr create`. The description is in everyday words: what changes for a real person, the staging checks an intern can follow, and the plan's path. If the verdict was CONCERNS, open it as a **draft** and list the concerns at the top.
 5. **Do NOT merge.** Merging is what deploys staging, and it stays the owner's decision.
+6. **Apply rules 2 and 5 of the "Before a pull request counts as ready" rules in `~/CLAUDE.md`** before step 4: a commit added after the last review gets a code reviewer and a test reviewer, or the pull request is a draft whose first line names it; a change people can see gets one look in a browser, or the first line says "Not seen in a browser yet".
 
 **If the critique verdict is REJECT, or the pipeline's final audit did not pass: save nothing.** Leave the work on disk and report.
 

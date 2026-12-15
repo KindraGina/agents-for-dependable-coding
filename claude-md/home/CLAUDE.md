@@ -62,6 +62,40 @@ at once (a daily 8:30 sweep on Gina's Mac catches what is missed, including inte
 (Added 2026-11-23, when ~87 sessions were open because each one was the only record of
 its own loose ends.)
 
+### Before a pull request counts as ready (owner approved 2026-12-14)
+
+These apply to every build run (`/quick`, `/cascade`, `/cascade-light`, `/waterfall`) and to
+any terminal that adds work to a branch by hand.
+
+1. **A small change uses `/quick`.** Under roughly 300 lines of app code and no money moved:
+   recommend `/quick`, not a cascade or a waterfall. A planning terminal that hands off such a
+   plan gives the owner the `/quick` line to paste.
+2. **Nothing joins a branch after its last review without a reviewer.** A fix made after the
+   review, or a merge from the staging branch that needed a clash settled by hand, gets one
+   `code-quality-reviewer` and one `test-reviewer` on those commits before the pull request
+   is opened or marked ready. If that review did not happen, the pull request is a **draft**
+   and its first line names the commits nobody reviewed. A merge that came in with no clash
+   needs no review of its own.
+3. **Every concern goes on the board when it is found.** A critique or review concern that
+   will not be fixed in this run becomes a Work Board card, or a `docs/TODO.md` line for a
+   rare-failure note, in the same step that records it. Never hold concerns for the final
+   summary.
+4. **Bring the staging branch in early.** A run that lasts more than a day, or has several
+   parts, merges the staging branch into its own branch at the start of each part (in its own
+   worktree, never a shared checkout), so the reviewers see the code as it will be on
+   staging. A clash is a stop: say which files and wait.
+5. **Look at it in a browser once.** When the change alters what a person sees, the run
+   opens the changed screen once (local dev server against the staging API, with the Chrome
+   tools) before calling the pull request ready, and says in the summary what it looked at.
+   If it could not look, the pull request's first line and the summary both say "Not seen in
+   a browser yet", and the report does not call the pull request ready.
+
+**Why (kinlia-web product-checkout waterfall, 2026-11-28 to 2026-12-12):** a part with six
+lines of app code took seven plan-check rounds; a staging merge and a late fix reached
+staging with no reviewer, on a pull request that was not a draft; critique concerns were
+held for the final summary and lost when the conversation was condensed; staging was
+brought in only at the end, twelve days in; and nothing was seen in a browser before merge.
+
 ## NEVER auto-invoke multi-agent skills
 
 You may NEVER programmatically invoke `/pipeline`, `/pipeline-light`, `/critique`, `/pipeline-audit`, or any other multi-agent orchestrator skill from inside a main-session conversation unless the user EXPLICITLY named the skill in their current message.
