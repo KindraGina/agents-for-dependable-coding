@@ -32,7 +32,7 @@ Before doing anything else:
 
 ### Check 0: Installed Dependencies Match the Lockfile (runs FIRST — every later check depends on it)
 
-Every other check in this file reads `node_modules` (expo-doctor, `expo install --check`, the JS bundle, patch versions). If the installed tree is stale — e.g. a merge changed `package.json`/`yarn.lock` and nobody re-ran `yarn install` — every later check measures the WRONG tree and can report green against libraries that won't match the build. `/build-app` never runs `yarn install` itself, so this check is the only thing standing between a stale install and a wasted credit.
+Every other check in this file reads `node_modules` (expo-doctor, `expo install --check`, the JS bundle, patch versions). If the installed tree is stale — e.g. a merge changed `package.json`/`yarn.lock` and nobody re-ran `yarn install` — every later check measures the WRONG tree and can report green against libraries that won't match the build. Since 2026-12-14, `/build-app` Phase 0 runs `yarn install --frozen-lockfile` in the build checkout before this auditor starts, so this check should normally pass; it stays as the proof that the install landed in the checkout being built (and still catches runs that skipped Phase 0).
 
 Run (read-only; you may NOT run `yarn install` yourself):
 ```bash

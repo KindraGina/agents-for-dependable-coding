@@ -45,6 +45,24 @@ If no platform is provided, ask the user which one.
 | `build-log-analyzer` | Runs ONLY on build failure. Fetches the EAS log, identifies the failing phase, maps to known root causes, proposes a specific fix at a specific file:line. Does NOT apply fixes |
 | `build-postmortem-updater` | Runs after every build (success or failure). Appends new learnings to `~/Sites/CLAUDE.md` and `~/.claude/skills/build-app/patterns.md`. Avoids duplicates |
 
+## Phase 0: Install dependencies in the build checkout (runs automatically, before any auditor)
+
+The one command the orchestrator runs itself before the audits. Do NOT ask first; it changes no tracked file.
+
+1. Name the checkout the build will run from (`~/Sites/kindraapp-tf-build` for testflight; ask if unclear) and run, in ONE Bash call so the `cd` holds:
+   ```bash
+   cd <absolute checkout path> && pwd && git rev-parse --abbrev-ref HEAD \
+     && yarn install --frozen-lockfile 2>&1 | tail -15 \
+     && yarn check --integrity 2>&1 | tail -2 \
+     && git status --porcelain
+   ```
+2. **Pass:** install finishes, `yarn check --integrity` says `success Folder in sync.`, and `git status --porcelain` prints nothing. Tell the user in one line and go straight to Phase 1.
+3. **Stop and show the user the output if:** `--frozen-lockfile` refuses ("Your lockfile needs to be updated" — `package.json` and `yarn.lock` disagree on the branch, which is a code problem to fix by PR, not here), the install or a `patch-package` patch fails, or `git status --porcelain` shows any tracked change. Never fall back to a plain `yarn install`, which would rewrite `yarn.lock` in the build checkout.
+
+`build-prereq-auditor` Check 0 still verifies the install afterwards; Phase 0 makes it pass instead of making the user run the install and start over.
+
+**Why (2026-12-14, testflight iOS 186 / Android vc27):** the stale-`node_modules` failure (patterns.md SKILL-007) had now happened four times. Check 0 caught it every time, but each catch cost a failed audit, a manual `yarn install` and a full re-run. This time PR #492 had added `unicode-segmenter`, the tf-build checkout was last installed Nov 25, and both JS bundles failed.
+
 ## Phase 1: Pre-Flight Audit
 
 **All four auditors must PASS before the build can be submitted. Auditors run SEQUENTIALLY.**

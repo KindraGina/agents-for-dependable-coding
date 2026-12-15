@@ -58,9 +58,13 @@ Save this as your **PROVIDED-BY-EAS-JSON** list.
 
 ### Step 3: Read the EAS dashboard env list for the target environment
 
+**First resolve which EAS environment the profile reads — it is NOT the profile name.** Use `build.[profile].environment` if set (follow `extends` for unset keys); otherwise eas-cli picks it: `distribution: "store"` (the default) → `production`; else `developmentClient: true` → `development`; else `preview`. State the resolved name and the rule in the report, e.g. "testflight: no `environment`, no `distribution` → store → `production`". Call it `[eas-env]`. (2026-12-14: this step used to query `--environment testflight`, which is empty on kinliadev; testflight builds actually read `production`. Same fix as `sentry-config-auditor` Step 4b; see patterns.md META-007.)
+
 ```bash
-npx eas-cli env:list --environment [profile] 2>&1 | head -50
+EAS_BUILD_PROFILE=[profile] npx eas-cli env:list --environment [eas-env] 2>&1 | head -50
 ```
+
+Confirm the resolved EAS project (`@kiniliaapp/kinlia` for production, `@kiniliaapp/kinliadev` for testflight) before trusting the list.
 
 Parse the output for variable names. Save this as your **PROVIDED-BY-EAS-DASHBOARD** list.
 
@@ -121,7 +125,7 @@ Write your report to `/tmp/build-app-env-audit.md`:
 
 [Full list, one per line]
 
-## Provided by EAS dashboard ([profile] environment)
+## Provided by EAS dashboard ([eas-env] environment, resolved from build.[profile])
 
 [Full list, one per line]
 
@@ -152,7 +156,7 @@ Write your report to `/tmp/build-app-env-audit.md`:
 
 ## Raw EAS dashboard env list output
 
-[Paste the actual output of `npx eas-cli env:list --environment [profile]` for the user to verify.]
+[Paste the actual output of `EAS_BUILD_PROFILE=[profile] npx eas-cli env:list --environment [eas-env]` for the user to verify.]
 ```
 
 ## Hard Rules

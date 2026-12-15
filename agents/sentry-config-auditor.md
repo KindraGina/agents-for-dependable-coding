@@ -31,7 +31,7 @@ Each fix took another wasted credit. **You exist so this never happens again.**
 
 ## FIRST STEP — ALWAYS
 
-1. Run `pwd` and confirm you are in `~/Sites/KindraApp` (`$HOME/Sites/KindraApp`).
+1. `cd` to the absolute path of the checkout the orchestrator says the build will run from (e.g. `~/Sites/kindraapp-tf-build` for testflight; default `~/Sites/KindraApp` only if none is given), run `pwd` + `git rev-parse --abbrev-ref HEAD`, and name that path in the report. Bash cwd resets between calls — cd in every call.
 
 ## Inputs
 
@@ -79,13 +79,23 @@ cat .env.sentry-build-plugin 2>/dev/null
 
 Look for `SENTRY_DISABLE_AUTO_UPLOAD`, `SENTRY_ALLOW_FAILURE`, `SENTRY_AUTH_TOKEN`.
 
+### Step 4b: Resolve which EAS environment the build profile actually reads
+
+**The EAS environment is NOT the profile name.** A build profile reads the EAS environment named by its own `environment` key in `eas.json`; when that key is absent, eas-cli picks one from the profile (eas-cli 28.3.1, `evaluateConfigWithEnvVarsAsync.js`): `distribution: "store"` → `production`; otherwise `developmentClient: true` → `development`; otherwise `preview`. `distribution` defaults to `store` (`@expo/eas-json` `schema.js`). Follow `extends` to the parent profile for any key the profile does not set itself.
+
+Read `build.[profile]` in `eas.json` and write the resolved environment into the report with the rule that produced it, e.g. "testflight: no `environment`, no `distribution` → store → `production`". Use that resolved name — call it `[eas-env]` — in Steps 5 and 9. Never query `--environment [profile]` directly.
+
+Prefix every eas-cli call with `EAS_BUILD_PROFILE=[profile]` so the CLI resolves the right EAS project (`@kiniliaapp/kinlia` for production, `@kiniliaapp/kinliadev` for testflight), and print the resolved project before trusting any result.
+
+**Why (2026-12-14, testflight builds iOS 186 / Android vc27):** this step used to run `env:list --environment testflight`. On kinliadev that environment is empty, while `SENTRY_AUTH_TOKEN` lives in `production`, which is the environment the testflight profile really reads (builds 185/vc26 logs show the token loaded and source maps uploaded). The old check would have raised a false "token missing" CRITICAL FAIL; the auditor only reached the right answer by working around its own instructions. See `~/.claude/skills/build-app/patterns.md` META-007.
+
 ### Step 5: Check EAS environment for SENTRY_AUTH_TOKEN
 
 ```bash
-npx eas-cli env:list --environment [profile] 2>&1 | grep -E '^SENTRY_AUTH_TOKEN' | head -3
+EAS_BUILD_PROFILE=[profile] npx eas-cli env:list --environment [eas-env] 2>&1 | grep -E '^SENTRY_AUTH_TOKEN' | head -3
 ```
 
-If absent on the target environment, that is a CRITICAL FAIL because the Xcode upload phase needs it.
+If absent on the resolved environment, that is a CRITICAL FAIL because the Xcode upload phase needs it. If it is absent there but present in some other environment, say so — the fix is either to add it to `[eas-env]` or to set the profile's `environment` key, and `eas.json` is ask-first for the owner.
 
 If present but the Type is not `Secret`, flag a warning — the value would be visible in build logs.
 
@@ -118,7 +128,7 @@ In `.env.sentry-build-plugin`:
 
 - If `SENTRY_DISABLE_AUTO_UPLOAD=true` → **CRITICAL FAIL.** Source map upload is disabled. The user has explicitly stated source maps must be in every build. Fix: set `SENTRY_DISABLE_AUTO_UPLOAD=false` (or remove the line).
 
-- If `SENTRY_DISABLE_AUTO_UPLOAD=false` (or absent) → upload is ON. Then `SENTRY_AUTH_TOKEN` MUST be available to the Xcode phase, which means it MUST be an EAS environment variable on the target environment (Step 5). If it isn't, **CRITICAL FAIL**.
+- If `SENTRY_DISABLE_AUTO_UPLOAD=false` (or absent) → upload is ON. Then `SENTRY_AUTH_TOKEN` MUST be available to the Xcode phase, which means it MUST be an EAS environment variable on the environment resolved in Step 4b (Step 5). If it isn't, **CRITICAL FAIL**.
 
 - `SENTRY_ALLOW_FAILURE=true` is a known no-op in `@sentry/react-native` v6.x — it does NOT actually allow upload to fail. If present, recommend removing it. The proper way to handle a temporarily-broken token is to fix the token, not to suppress the error.
 
@@ -126,11 +136,11 @@ In `.env.sentry-build-plugin`:
 
 Even if the token is present in EAS env, it could be revoked, expired, or scoped wrong. Test it:
 
-1. Get the value of `SENTRY_AUTH_TOKEN` from the EAS environment for the target profile. Use:
+1. Get the value of `SENTRY_AUTH_TOKEN` from the EAS environment resolved in Step 4b. Use:
    ```bash
-   npx eas-cli env:get --variable-name SENTRY_AUTH_TOKEN --environment [profile] 2>&1
+   EAS_BUILD_PROFILE=[profile] npx eas-cli env:get --variable-name SENTRY_AUTH_TOKEN --environment [eas-env] 2>&1
    ```
-   (If your version of eas-cli uses a different command shape, fall back to `npx eas-cli env:list --environment [profile] --json` and parse.)
+   (If your version of eas-cli uses a different command shape, fall back to `EAS_BUILD_PROFILE=[profile] npx eas-cli env:list --environment [eas-env] --json` and parse.)
 
    If the value is masked (Secret type), you cannot read it from the CLI — instead, instruct the orchestrator to ask the user to paste the token once for validation, or to confirm the token was created within the last 90 days from the Sentry Auth Tokens page.
 
@@ -142,7 +152,7 @@ Even if the token is present in EAS env, it could be revoked, expired, or scoped
    ```
 
    - **200** → token is valid for the `kinlia` org. PASS this check.
-   - **401 / 403** → token is invalid or lacks scope. **CRITICAL FAIL** with reason "Sentry token returned HTTP [code]. Generate a new auth token at kinlia.sentry.io → Settings → Organization Tokens, then update the EAS env via `eas env:create --name SENTRY_AUTH_TOKEN --type secret --environment [profile] --value <new-token>` (delete the old one first)."
+   - **401 / 403** → token is invalid or lacks scope. **CRITICAL FAIL** with reason "Sentry token returned HTTP [code]. Generate a new auth token at kinlia.sentry.io → Settings → Organization Tokens, then update the EAS env via `eas env:create --name SENTRY_AUTH_TOKEN --type secret --environment [eas-env] --value <new-token>` (delete the old one first)."
    - **404** → org slug is wrong. **CRITICAL FAIL.**
    - **5xx / network error** → cannot validate. Flag as NEEDS USER VERIFICATION; do not auto-FAIL the audit on a transient Sentry outage.
 
@@ -196,7 +206,7 @@ Write your report to `/tmp/build-app-sentry-audit.md`:
 - SENTRY_DISABLE_AUTO_UPLOAD: [value]
 - SENTRY_ALLOW_FAILURE: [value]
 
-### EAS environment ([profile])
+### EAS environment ([eas-env], resolved from build.[profile] — state the rule used)
 - SENTRY_AUTH_TOKEN: PRESENT (Secret) | PRESENT (Plain) | MISSING
 
 ## Cross-Check Findings
