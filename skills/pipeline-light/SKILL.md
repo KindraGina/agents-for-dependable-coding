@@ -237,7 +237,7 @@ Read the audit, extract every file path mentioned. Run `ls -la` via Bash on each
 
 This loop repeats until the reviewer issues an APPROVE verdict.
 
-**Before round 1:** run the target-branch check in `skills/pipeline/SKILL.md` Phase 4 ("Before round 1 — has the target branch moved?") exactly as written there.
+**Before round 1:** run the target-branch check in `skills/pipeline/SKILL.md` Phase 4 ("Before round 1 — has the target branch moved?") exactly as written there. Then do the browser look in the paragraph after it ("Before round 1 — look at the changed screens") the same way.
 
 **Each round (N = 1, 2, 3, ...):**
 
