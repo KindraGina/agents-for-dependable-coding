@@ -136,22 +136,41 @@ something it started that is still running, or a skill or agent that is not back
 still owed, another repo's work and things waiting on the owner never do. If a board write
 failed, name the items that did not get a card instead of saying "all on the board".
 
-Then the groups, as bold labels in this order. Leave out empty groups.
+The second line says what the owner has to do, counting only items that need them to act,
+reply or paste something:
+
+- **You: nothing to do.**
+- **You: N thing(s) to do: numbers 1 and 3 below.**
+
+Never list a loose end without saying how to clear it. If you cannot say what the owner should
+do about it, find out before answering; if you still cannot, say exactly what is unknown and
+who to ask.
+
+Then the groups, as bold labels in this order. Leave out empty groups. Number the items straight
+through all the groups (1, 2, 3...), so the owner can reply "do 2".
 
 1. **Not finished in this terminal** (blockers first, each starting "Don't close yet:")
 2. **Merged, needs testing**
 3. **Needs work in another repo** (start each bullet with the repo name)
 4. **Waiting on you**
-5. **Not from this terminal** (one short line each; not counted in N)
+5. **Not from this terminal** (one short line each; not numbered, not counted in N)
 
-How to write each bullet:
+Another terminal's work is left out unless it needs the owner. If it does, check its pull
+requests on GitHub first (what that terminal was waiting for may already be done), then put it
+under "Waiting on you" with the exact reply to paste and which terminal to paste it in.
 
-- One job per bullet, and it OPENS with the action in bold: **who: verb + thing**. "Who" is
+How to write each item:
+
+- One job per item, and it OPENS with the action in bold: **who: verb + thing**. "Who" is
   "You", "Claude" (a terminal can do it once told to) or a named person. Then one short sentence
   of detail. A topic or a status ("Partial refund screen: built and on staging") is not an action.
 - The action must be something a person could start right now without asking what it means. Not
   "follow up on", "look into" or "needs attention": say what to open, run, decide or send.
-- If Claude does it, give the exact line to paste and which repo's terminal to paste it in.
+- If Claude can do it from this terminal, end with: Reply "do 2" and I'll do it. If it belongs in
+  another repo, give the exact line to paste and which repo's terminal to paste it in.
+- A test Claude can run itself (for example in Chrome on staging) is Claude's, offered the same
+  way. Do not leave it for an intern or the owner. Give it to a person only when it needs one,
+  such as a real inbox, a phone or a real card, and say why.
 - If it is blocked, open with **Blocked:**, then what it waits for, then the action that follows.
 - A test is written as steps: where, who to sign in as, what to do, and what they should see.
   Check numbers and pull request numbers go in brackets as a reference, never as the
@@ -161,21 +180,22 @@ How to write each bullet:
 Example:
 
 > **Safe to close. 5 loose ends, all on the board.**
+> **You: 5 things to do: say "do 1" and "do 2", then numbers 3, 4 and 5.**
 >
 > **Not finished in this terminal**
-> - **Claude: open a docs-only pull request for the two partial refund plan notes.** Paste in a kinlia-web terminal: "Open a docs-only pull request into staging for the two partial refund plan notes."
+> 1. **Claude: open a docs-only pull request for the two partial refund plan notes.** Reply "do 1" and I'll do it.
 >
 > **Merged, needs testing**
-> - **You: test the "You don't have permission" message.** On staging, sign in as an event organizer who isn't a leader and try a refund. The message should appear. (#304, check 3.384)
-> - **You: refund the TEST Sticker order with a note typed in.** On staging, then open the buyer's email. The note should be in it.
+> 2. **Claude: test the "You don't have permission" message.** On staging, signed in as an event organizer who isn't a leader, try a refund. The message should appear. (#304, check 3.384) Reply "do 2" and I'll run it.
+> 3. **You: refund the TEST Sticker order with a note typed in.** On staging, then open the buyer's email. The note should be in it. This needs you because I can't open that inbox.
 >
 > **Needs work in another repo**
-> - **Claude, in kindra: plan the backend part of hiding the Refund button from people who can't refund.** Paste in a kindra terminal: "Plan the backend part of hiding the Refund button from people who can't refund." The website part waits for this.
+> 4. **Claude, in kindra: plan the backend part of hiding the Refund button from people who can't refund.** Paste in a kindra terminal: "Plan the backend part of hiding the Refund button from people who can't refund."
 >
 > **Waiting on you**
-> - **Blocked:** waiting for the docs pull request to merge. **You: then reply "yes, delete the two partial refund work folders".**
+> 5. **Blocked:** waiting for the pull request from number 1 to merge. **You: then reply "yes, delete the two partial refund work folders".**
 
-Keep it brief: the verdict, the groups and the one line about cards. Nothing else.
+Keep it brief: the verdict, the "You:" line, the groups and the one line about cards. Nothing else.
 
 **Why the groups (owner asked 2026-12-17):** one flat list mixed work still in progress with
 testing owed on work already merged, and single bullets held several jobs, so the owner could
