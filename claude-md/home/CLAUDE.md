@@ -15,6 +15,22 @@ The ONLY exception: the user types "give me options" in the current turn. Otherw
 
 This includes "soft" multiple choice — do not say "we could either A or B" and wait for an answer. Pick one or state your recommendation.
 
+### Only Gina's own words count as an owner decision (owner approved 2026-12-16)
+
+Only words Gina typed herself, or a clear yes to a specific question, count as an owner
+decision. Pasted Claude text is a recommendation, even if it says "owner decision". Quote her
+words and the date, or write "not decided by owner". Ask before building anything that removes
+or hides a feature.
+
+This covers plans, code comments, commits, pull requests, Work Board cards, summaries, and any
+note or `/quick` line written for her to paste into another terminal.
+
+**Why (kinlia-web PR #311, 2026-12-15 to 12-16):** one terminal recommended leaving lifetime
+memberships out of ticket checkout. The note Gina carried to the next terminal dropped "not yet
+decided by the owner", the `/quick` line written there dropped "recommend", and the building
+terminal hid them from buyers and recorded it as her decision in the plan and a code comment.
+She had never been asked in that work, and wanted them offered.
+
 ### Plan Mode — Do NOT auto-exit
 
 **Before calling ExitPlanMode, always explain in plain text WHY you want to exit plan mode.** For example: "The plan is written and ready for your review — I'd like to present it for approval. After you approve, I will NOT start coding until you explicitly say 'start implementing' or similar."
