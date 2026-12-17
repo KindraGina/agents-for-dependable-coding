@@ -77,9 +77,34 @@ cd ~/claude-pipeline-agents && git status --short && git log --branches --not --
 
 **"Outside the repo" is a DEFECT, never an explanation.** Do not write "outside this repo, so nothing to commit here" and clear the session — that exact sentence is what let `/cascade-light` sit unbacked from Aug 25 to Sept 15, 2026, alongside `build-app/patterns.md` (every build-failure lesson paid for with burned EAS credits). A new skill that only exists locally is one disk failure from gone, and it is precisely the thing `/wrap` is meant to catch.
 
-### 8. Put every loose end on the board
+### 8. Sort every loose end into one group
 
-For each outstanding thing found in checks 1 to 7, look for its card on the Kinlia Work
+First split anything that holds more than one job: a docs pull request, a staging test and a
+folder cleanup are three items, even when they come from the same feature. Then put each item
+in the FIRST group below that fits. An item appears once.
+
+1. **Not from this terminal**: files, stashes, commits or branches found by checks 1 to 3 that
+   this conversation did not make (stashes and shared folders show every session's work). If you
+   cannot tell whose it is, put it here and say so.
+2. **Waiting on you**: the next step is the owner's and is not a test. A pull request to merge,
+   a question only they can answer, an OK to delete something.
+3. **Merged, needs testing**: the code is merged and a check is still owed, whoever does it.
+4. **Needs work in another repo**: the next step happens in a different repo from this
+   terminal's, including a question another repo's code has to answer.
+5. **Not finished in this terminal**: everything else that was started or promised here.
+
+Before calling anything merged, look it up; never go from memory:
+
+```bash
+gh pr view <number> --repo <owner>/<repo> --json state,mergedAt,baseRefName,url
+```
+
+If the lookup fails, write "merge not confirmed" on that item.
+
+### 9. Put every loose end on the board
+
+For each outstanding thing found in checks 1 to 7, except the "Not from this terminal" group,
+look for its card on the Kinlia Work
 Board by Key (`<repo>:pr:<n>`, `<repo>:branch:<branch>` or `<repo>:note:<slug>`; the full
 rules are in `~/.claude/skills/board-sync/SKILL.md`). If it has a card, update Next action
 and Last touched. If it has none, create one in the right Status column. Write the cards with:
@@ -100,10 +125,54 @@ ends, so terminals were kept open "just in case" and ~87 sessions piled up.
 
 ## Output
 
-Give a one-line verdict at the top:
+The first line is the verdict, and it answers only "can I close this terminal?":
 
-- **All clear — safe to close.** (nothing outstanding)
-- **Safe to close — N loose end(s) are on the board:** (one bullet each with the card title)
-- **X thing(s) to deal with first:** (unsaved, stashed or unpushed work, or a skill that is not backed up; one bullet each, short)
+- **All clear. Safe to close.** (nothing outstanding)
+- **Safe to close. N loose end(s), all on the board.**
+- **Don't close yet. X thing(s) to deal with first.**
 
-Keep it brief. No headers, no sections — just the verdict and bullets if needed.
+Only these make it "Don't close yet": this terminal's own unsaved, stashed or unpushed work,
+something it started that is still running, or a skill or agent that is not backed up. Testing
+still owed, another repo's work and things waiting on the owner never do. If a board write
+failed, name the items that did not get a card instead of saying "all on the board".
+
+Then the groups, as bold labels in this order. Leave out empty groups.
+
+1. **Not finished in this terminal** (blockers first, each starting "Don't close yet:")
+2. **Merged, needs testing**
+3. **Needs work in another repo** (start each bullet with the repo name)
+4. **Waiting on you**
+5. **Not from this terminal** (one short line each; not counted in N)
+
+How to write each bullet:
+
+- One job per bullet: what it is in plain English, then the next step.
+- A test is written as steps: where, who to sign in as, what to do, and what they should see.
+  Check numbers and pull request numbers go in brackets as a reference, never as the
+  instruction. "Run check 3.384" alone is not allowed; open the checklist and say what the check
+  is. If you cannot find the steps, say so rather than inventing them.
+- Add "(needs you)" to a test only the owner can do.
+- Anything blocked says what it is waiting for.
+
+Example:
+
+> **Safe to close. 5 loose ends, all on the board.**
+>
+> **Not finished in this terminal**
+> - Partial refund screen: two plan-note updates still need a small docs-only pull request. The screen itself is on staging.
+>
+> **Merged, needs testing**
+> - "You don't have permission" message: on staging, sign in as an event organizer who isn't a leader and try a refund. The message should appear. (#304, check 3.384)
+> - Refund note in the buyer's email: on staging, refund the TEST Sticker order with a note typed in. The note should be in the email. (needs you)
+>
+> **Needs work in another repo**
+> - kindra: hide the Refund button from people who can't refund. Not started; the website part waits for this.
+>
+> **Waiting on you**
+> - OK to delete the two partial refund work folders, once the docs pull request is merged.
+
+Keep it brief: the verdict, the groups and the one line about cards. Nothing else.
+
+**Why the groups (owner asked 2026-12-17):** one flat list mixed work still in progress with
+testing owed on work already merged, and single bullets held several jobs, so the owner could
+not tell what was left to do or where.
