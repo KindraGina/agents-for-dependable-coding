@@ -146,30 +146,34 @@ Then the groups, as bold labels in this order. Leave out empty groups.
 
 How to write each bullet:
 
-- One job per bullet: what it is in plain English, then the next step.
+- One job per bullet, and it OPENS with the action in bold: **who: verb + thing**. "Who" is
+  "You", "Claude" (a terminal can do it once told to) or a named person. Then one short sentence
+  of detail. A topic or a status ("Partial refund screen: built and on staging") is not an action.
+- The action must be something a person could start right now without asking what it means. Not
+  "follow up on", "look into" or "needs attention": say what to open, run, decide or send.
+- If Claude does it, give the exact line to paste and which repo's terminal to paste it in.
+- If it is blocked, open with **Blocked:**, then what it waits for, then the action that follows.
 - A test is written as steps: where, who to sign in as, what to do, and what they should see.
   Check numbers and pull request numbers go in brackets as a reference, never as the
   instruction. "Run check 3.384" alone is not allowed; open the checklist and say what the check
   is. If you cannot find the steps, say so rather than inventing them.
-- Add "(needs you)" to a test only the owner can do.
-- Anything blocked says what it is waiting for.
 
 Example:
 
 > **Safe to close. 5 loose ends, all on the board.**
 >
 > **Not finished in this terminal**
-> - Partial refund screen: two plan-note updates still need a small docs-only pull request. The screen itself is on staging.
+> - **Claude: open a docs-only pull request for the two partial refund plan notes.** Paste in a kinlia-web terminal: "Open a docs-only pull request into staging for the two partial refund plan notes."
 >
 > **Merged, needs testing**
-> - "You don't have permission" message: on staging, sign in as an event organizer who isn't a leader and try a refund. The message should appear. (#304, check 3.384)
-> - Refund note in the buyer's email: on staging, refund the TEST Sticker order with a note typed in. The note should be in the email. (needs you)
+> - **You: test the "You don't have permission" message.** On staging, sign in as an event organizer who isn't a leader and try a refund. The message should appear. (#304, check 3.384)
+> - **You: refund the TEST Sticker order with a note typed in.** On staging, then open the buyer's email. The note should be in it.
 >
 > **Needs work in another repo**
-> - kindra: hide the Refund button from people who can't refund. Not started; the website part waits for this.
+> - **Claude, in kindra: plan the backend part of hiding the Refund button from people who can't refund.** Paste in a kindra terminal: "Plan the backend part of hiding the Refund button from people who can't refund." The website part waits for this.
 >
 > **Waiting on you**
-> - OK to delete the two partial refund work folders, once the docs pull request is merged.
+> - **Blocked:** waiting for the docs pull request to merge. **You: then reply "yes, delete the two partial refund work folders".**
 
 Keep it brief: the verdict, the groups and the one line about cards. Nothing else.
 
