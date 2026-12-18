@@ -49,6 +49,21 @@ Read the real code first: the functions you will change and whoever calls them. 
 
 If you were given a path to a plan that already exists, use it as it is. Do not expand it.
 
+**Show her what you think she said, before building.** As soon as the plan is written, send one short message:
+
+```
+This is what I understand you said:
+1. "[each quote from Owner's words, exactly as she typed it]" ([date])
+
+What I will build: [one everyday sentence].
+After it, will that be true for a real buyer (or host, member)? [Yes / Not yet: what is still missing]
+What a person will still be told no: [each one, and whether she asked for it / "Nothing."]
+
+Tell me if any of this is wrong. I'm carrying on.
+```
+
+Copy her words character for character; do not tidy or combine them. If you cannot quote her because she never said it, write "You have not said this; it is my assumption:" in front of that line. Then carry on without waiting. If she corrects anything, stop, fix the plan and what is built, and show the list again. Put the same list at the top of the Final Report. **Why (owner, 2026-12-17: "it should show me what it thinks i said in the cascade or quick"):** no reviewer can tell her real words from a quote a terminal made up. She can, at a glance.
+
 Do not stop for plan approval. Stop only if the plan needs a product decision that only the owner can make. Ask it as one short question in plain text.
 
 ## Step 3 — Build it
@@ -95,6 +110,7 @@ This is the last message of the run, with every heading below, each one to three
 ```
 ## /quick Complete: [plan name] — [one everyday sentence: what it fixes or adds]
 
+**What I understood you said:** [her quotes, character for character, numbered; "my assumption" in front of anything she did not say]
 **Is her sentence true for people now?** [Yes / Not true yet for buyers (or hosts, members): what is still missing and where it is planned. This is the first line whenever the answer is not Yes.]
 **Plan:** [plan path] · **Repo / branch:** [repo] / [branch]
 **What changes for people:** [1–3 bullets]

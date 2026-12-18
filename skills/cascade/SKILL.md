@@ -54,6 +54,34 @@ Thirty seconds of read-only shell checks that prevent hours of wasted agent roun
 
 ---
 
+## Stage 0.3 — Show Her What The Plan Says She Said
+
+**Run this after Stage 0 passes and before any agent.** No checker in this run heard the owner's conversation, so none can tell a real quote from a made-up one. She can. Read the plan's `## Owner's Words`, `## What a Person Will Be Told No` and the first line of `## Summary`, and send this one message, in everyday words, with nothing else in it:
+
+```
+Before I start, this is what the plan says you said:
+1. "[each quote from Owner's Words, exactly as written there]" ([date])
+2. ...
+
+What the plan will build: [one everyday sentence].
+After it, will that be true for a real buyer (or host, member)? [Yes / Not yet: what is still missing]
+
+What a person will still be told no:
+- [each row: the sentence they read, and "you asked for this: <her quote>" or "you did NOT ask for this; it is not built yet"]
+[or "Nothing."]
+
+Is this right? Reply "yes", or tell me what is wrong.
+```
+
+- Copy the quotes character for character. Do not tidy, shorten or combine them.
+- If the plan has no `## Owner's Words` section, or it holds paraphrase, say so in that message instead of the list: "The plan does not quote you. I can't show you what it thinks you said." STOP; the plan goes back to the terminal that wrote it.
+- Wait for her reply. On "yes", write `Owner confirmed her words on <date>` under `## Owner's Words` and go on. On a correction, launch nothing: the plan is built on something she did not say, so it goes back to the planning terminal with her correction quoted.
+- This is a sanctioned stop. It comes first because she has just pasted the command and is still at the keyboard.
+
+**Why (owner, 2026-12-17: "it should show me what it thinks i said in the cascade or quick"):** kindra PR #2168 ran five finalize rounds, three plan reviewers and a critique on a plan that credited "ONE membership can be added to a free ticket" to her. Every checker passed it, because each compared the plan only to itself. She would have caught it in one glance.
+
+---
+
 ## Stage 0.4 — Real-User Gate: SHOULD THIS BE BUILT AT ALL?
 
 **Run this after Stage 0 passes and BEFORE Stage 0.5 and any agent.** Run the REAL-USER GATE from `skills/pipeline/SKILL.md` (Steps A–C) yourself, reading only the plan's `## Summary`, `## Current Behavior`, `## How a Real Person Hits This Today` and `## Provenance` (if present). Write `## Provenance` into the plan before going on. The pipeline sees it there and does not ask a second time.
@@ -199,6 +227,8 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 ```
 ## /cascade Complete: [plan name] — [one everyday sentence: what it fixes or adds]
 
+**What the plan says you said:** [every quote from the plan's `## Owner's Words`, character for character, numbered, as shown to her at Stage 0.3]
+
 **Is her sentence true for people now?** [Her sentence, quoted from the plan's `## Owner's Words`. Then: Yes / Not true yet for buyers (or hosts, members): what is still missing, in which repo, and the Work Board card it is on. If no screen sends the request this run built, the answer is "Not true yet".]
 
 **Plan:** [plan file path] · **Repo / branch:** [repo] / [branch]
@@ -250,7 +280,7 @@ If the critique capped its verdict at CONCERNS because of unverified interaction
 
 ## Rules
 
-**THIS IS AUTOPILOT MODE — one invocation, all stages, no permission asks.** From `/cascade [plan]` to the Stage 4 summary, never ask "shall I proceed?", "want me to run X?", or any variant between stages. The ONLY sanctioned stops are the ones this file scripts: the Fresh Terminal Check, a failed Stage 0 preflight, the Stage 0.4 real-user gate, the Stage 0.5 scope gate, a stale finalize verdict, finalize stalling on a repeated finding or hitting its 5-round ceiling with a repeat or build-changing finding (Stage 1 step 6), an uncommitted-changes or cross-repo conflict (Rules 9/10), the pipeline's own internal circuit breakers and safety valves, the pipeline's check before code review when the target branch has changed the same files, an `OWNER QUESTION` from any agent (Rule 11), and a critique verdict of CONCERNS or REJECT. Everything else runs straight through. Announcements (Rule 3, Rule 5's pipeline-choice report) are status updates that do NOT wait for a reply — say it and keep moving; the user can interrupt to override.
+**THIS IS AUTOPILOT MODE — one invocation, all stages, no permission asks.** From `/cascade [plan]` to the Stage 4 summary, never ask "shall I proceed?", "want me to run X?", or any variant between stages. The ONLY sanctioned stops are the ones this file scripts: the Fresh Terminal Check, a failed Stage 0 preflight, the Stage 0.3 "what the plan says you said" check, the Stage 0.4 real-user gate, the Stage 0.5 scope gate, a stale finalize verdict, finalize stalling on a repeated finding or hitting its 5-round ceiling with a repeat or build-changing finding (Stage 1 step 6), an uncommitted-changes or cross-repo conflict (Rules 9/10), the pipeline's own internal circuit breakers and safety valves, the pipeline's check before code review when the target branch has changed the same files, an `OWNER QUESTION` from any agent (Rule 11), and a critique verdict of CONCERNS or REJECT. Everything else runs straight through. Announcements (Rule 3, Rule 5's pipeline-choice report) are status updates that do NOT wait for a reply — say it and keep moving; the user can interrupt to override.
 
 1. **You are an orchestrator.** You do NOT read code, write code, review plans, or make implementation decisions. You invoke skills and agents and pass results between them.
 
