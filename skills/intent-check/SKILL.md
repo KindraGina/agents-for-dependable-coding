@@ -39,7 +39,10 @@ Still report a SPECIFIC risk that a later check would have to catch. For example
 ## Process
 
 ### Step 1: List what was asked for (before reading any results)
-Go back through this conversation and write the **promise list**: every problem the owner described, every behavior they wanted, every decision made together, every "don't do X", and every user-facing detail (what a real person sees or does). Number each item. Quote the owner's words where possible. Write this list BEFORE reading the cascade's output, so the results don't shape what you remember.
+Go back through this conversation and write the **promise list**: every problem the owner described, every behavior she wanted, every "don't do X", and every user-facing detail (what a real person sees or does). Number each item. **Each item is her own typed words, quoted, with the date**, plus the owner rules in `~/Sites/CLAUDE.md` and `~/CLAUDE.md` for this area. Write this list BEFORE reading the cascade's output, so the results don't shape what you remember.
+
+Then write a second, separate list: **"My choices, not hers"**. Everything you or the plan decided that she did not say in her own words goes here: which case was built first, what was left for a later step, every refusal or limit, every sentence a buyer reads. A "yes" she gave to a long message of yours covers only the thing that message asked. Nothing on this list may appear in the promise list, and none of it is ever reported as "Done".
+**Why (2026-12-14, kindra PR #2168):** the first run of this check listed "only one membership is refused" as a promise kept. She had never said it. The planning terminal had narrowed "a membership with a free ticket" to one, and then graded its own narrowing as her request.
 
 ### Step 2: Read what was built
 - Plan file: the argument, or the plan written in this conversation. Read it in full as it is NOW.
@@ -57,6 +60,10 @@ For each numbered item, record:
 - **Status:** Done (built, plus automated tests where they apply) / Partly / Missing / Changed. Changed means it was built differently from what was discussed. Say how.
 
 ### Step 4: Look for where it falls short
+**First, answer the one question that matters: is her sentence true for a real person now?** Take her main sentence from the promise list and trace it from the screen a person uses to the code that runs. If no website or app screen sends the request, or the right behavior sits behind a switch nothing turns on, or the old wrong behavior still runs beside it, the verdict is "No, not yet", whatever the reviewers approved and however correct the built step is. "That is the multi-step plan working as intended" is not a pass.
+
+**Second, list every "no".** Grep the diff for every message that tells a person they cannot buy or do something, every limit, and every case quietly dropped. For each: her quoted words that ask for it, or "she never asked for this". Each "she never asked for this" is a shortfall to report near the top. Never excuse one with "nobody loses anything", "it is narrower than before" or "it is rare". Do the same for every comment in the diff that credits the owner: her exact words, or it is a shortfall.
+
 Beyond the promise list, look for:
 - **Built but not asked for:** extra scope, or behavior changes the owner never discussed.
 - **Meaning drift:** the plan solves a slightly different problem than the one described.
@@ -69,7 +76,10 @@ The owner is not technical. No jargon, no code in the summary, and no multiple-c
 
 ```
 ## Does it solve the problem?
-<Yes / Partly / No, plus one or two plain sentences on why>
+<Yes / No, not yet, plus one or two plain sentences on why. "Yes" only if her sentence is true for a real person once this is on staging. A correct step that changes nothing for people is "No, not yet", followed by exactly what is still missing.>
+
+## Limits and choices you did not ask for
+<every "no" a person can be told and every choice from the "My choices, not hers" list, one plain line each; leave out only if there are none>
 
 ## What we discussed vs. what was built
 <numbered promise list, one plain line each: Done / Partly / Missing / Changed, and what that means for a real user>

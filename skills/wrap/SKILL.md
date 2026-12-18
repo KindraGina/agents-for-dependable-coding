@@ -93,6 +93,17 @@ in the FIRST group below that fits. An item appears once.
    terminal's, including a question another repo's code has to answer.
 5. **Not finished in this terminal**: everything else that was started or promised here.
 
+**Before putting a question or a "Decide:" item under "Waiting on you", check whether she has
+already answered it**: read the owner rules in `~/Sites/CLAUDE.md` and `~/CLAUDE.md` and her
+words in this conversation. If she has, it is not a decision. Write it as a bug under "Not
+finished in this terminal" or "Needs work in another repo": "the code breaks her rule: <her
+words>", with the fix as the next step. Also list here, as not finished, anything this terminal
+built that is not yet true for a real person (the other repo's half, a switch nothing turns on),
+and every refusal or limit it added that she did not ask for in her own words.
+**Why (2026-12-14, kindra):** a card read "Decide: can a membership bought at ticket checkout
+still be refunded?" She had already said memberships are never refunded. Her reply: "so what is
+the question?"
+
 Before calling anything merged, look it up; never go from memory:
 
 ```bash

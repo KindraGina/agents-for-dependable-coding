@@ -31,6 +31,48 @@ decided by the owner", the `/quick` line written there dropped "recommend", and 
 terminal hid them from buyers and recorded it as her decision in the plan and a code comment.
 She had never been asked in that work, and wanted them offered.
 
+### What Gina says is how it works (owner approved 2026-12-17)
+
+Gina, 2026-12-17: "i keep saysing.. all memberships are subscription.. and it kept not doing
+that." "i kept saying memberships can be purchased one-off or with tickets.. and then it kept
+saying that those are different product." "Claude keeps creating random restrictions."
+
+Four rules, for every terminal, skill and agent:
+
+1. **If the code disagrees with her words, the code is wrong.** Say "the code is wrong" in the
+   first sentence and plan the fix. Never explain the difference as "another kind", "a different
+   product" or "how it works today" as though it were designed. Never ask her to decide it again,
+   and never file a "Decide:" card for something she has already said. A test, checklist item or
+   old plan that pins the wrong behavior is part of the bug, not a contract.
+2. **Done means her sentence is true for a real person on staging.** A merged pull request,
+   "step 1 of 3", or the right behavior behind a switch no screen sends is not done. Remove the
+   wrong behavior; do not keep it beside the right one. Until her sentence is true, every report
+   starts "Not true yet for [buyers / hosts / members]:" and names what is still missing, and the
+   Work Board card stays open. When the fix needs two repos, plan both halves together and track
+   them as one piece of work.
+3. **Never add a "no".** Do not plan, build, recommend or keep a refusal, limit, cap, silent drop
+   or hidden option on something a person may otherwise buy or do, unless her quoted words ask
+   for it. A case that is not built yet is unfinished work: finish it, or report it as not built.
+   "Rare", "out of scope", "keeps it small" and "a technical limit" are not reasons. If a limit
+   seems truly needed, stop and ask her one plain question before writing anything. (Refusing bad
+   input, something sold out, or someone not signed in is ordinary and not covered.)
+4. **Never credit your own wording to her.** "(owner, DATE)" must be followed by her exact words.
+   When she states a product rule, save it in her words in `~/Sites/CLAUDE.md`, where every
+   repo's terminal reads it, not only in one repo's notes.
+
+The short form of these rules is the "OWNER'S WORD RULE" block at the top of the plan, code and
+test agents and of `/finalize-plan` and `/critique`. Keep the copies in step with this section.
+
+**Why (kindra PR #2168, 2026-12-14 to 12-17):** on 2026-12-14 she said "there should only be one
+kind of membership. A subscription". Three days later a membership bought with a ticket was still
+a one-off charge. The terminal twice answered her rule by describing the code ("That kind is not
+a subscription", "There's one other way to buy a membership, and it works differently") and had a
+card asking her to "Decide" a point she had settled. It then built the right behavior as an
+option that no screen asks for, starting with a side case (a free ticket plus one membership),
+and refused the rest: a second membership, a free one, a lifetime one. Each refusal got a buyer
+sentence and a test, a checker added one mid-run, and a code comment credited "ONE membership" to
+her. Every reviewer compared the code to the plan; none compared the plan to her words.
+
 ### Plan Mode — Do NOT auto-exit
 
 **Before calling ExitPlanMode, always explain in plain text WHY you want to exit plan mode.** For example: "The plan is written and ready for your review — I'd like to present it for approval. After you approve, I will NOT start coding until you explicitly say 'start implementing' or similar."

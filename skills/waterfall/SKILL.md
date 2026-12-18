@@ -84,6 +84,7 @@ A plan stops at any of the cascade's sanctioned stops (finalize stuck or at its 
 ## Rules
 
 - **AUTOPILOT, like `/cascade`.** Between Step 2's one question and the final summary, the only stops are a failed preflight, the cascade's sanctioned stops for the plan that is running, and an uncommitted-file or cross-repo conflict. Never ask "shall I start the next plan?"
+- **No part adds a "no", and the waterfall is not done until her sentence is true.** Rule 11 of `skills/cascade/SKILL.md` applies to every part, and an agent's `OWNER QUESTION` pauses the waterfall like any other stop. Order the parts so the main case a real person uses comes before side cases. The final report's first line answers "is her sentence true for people now?" for the whole waterfall, not part by part.
 - **One branch, one folder, one plan at a time.** Never run two plans of the same waterfall at once: they share the folder, and later plans are checked against earlier plans' commits.
 - **Never push or open the pull request before Step 4, and never merge at all.** Step 4 pushes once and opens one pull request into the staging branch without asking.
 - **The status file is always current.** If you were interrupted, the status file alone must be enough to resume.

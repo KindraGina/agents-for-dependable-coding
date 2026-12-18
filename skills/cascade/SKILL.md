@@ -199,10 +199,15 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 ```
 ## /cascade Complete: [plan name] — [one everyday sentence: what it fixes or adds]
 
+**Is her sentence true for people now?** [Her sentence, quoted from the plan's `## Owner's Words`. Then: Yes / Not true yet for buyers (or hosts, members): what is still missing, in which repo, and the Work Board card it is on. If no screen sends the request this run built, the answer is "Not true yet".]
+
 **Plan:** [plan file path] · **Repo / branch:** [repo] / [branch]
 
 ### What changes for people
 [2–4 bullets: what a buyer, host, member or admin sees differently. Who is not affected, if that matters.]
+
+### Things a person is told no
+[Every refusal, limit or hidden option in the changed code, from the plan's `## What a Person Will Be Told No` and the diff: the sentence the person reads, and her quoted words that ask for it, or "NOT HER RULE: not built yet". Never list one of these under "What changes for people" as if it were a feature. "None."]
 
 ### Result of each stage
 - **Finalize:** READY in round [N]. [One line: what the rounds changed, if anything.]
@@ -245,7 +250,7 @@ If the critique capped its verdict at CONCERNS because of unverified interaction
 
 ## Rules
 
-**THIS IS AUTOPILOT MODE — one invocation, all stages, no permission asks.** From `/cascade [plan]` to the Stage 4 summary, never ask "shall I proceed?", "want me to run X?", or any variant between stages. The ONLY sanctioned stops are the ones this file scripts: the Fresh Terminal Check, a failed Stage 0 preflight, the Stage 0.4 real-user gate, the Stage 0.5 scope gate, a stale finalize verdict, finalize stalling on a repeated finding or hitting its 5-round ceiling with a repeat or build-changing finding (Stage 1 step 6), an uncommitted-changes or cross-repo conflict (Rules 9/10), the pipeline's own internal circuit breakers and safety valves, the pipeline's check before code review when the target branch has changed the same files, and a critique verdict of CONCERNS or REJECT. Everything else runs straight through. Announcements (Rule 3, Rule 5's pipeline-choice report) are status updates that do NOT wait for a reply — say it and keep moving; the user can interrupt to override.
+**THIS IS AUTOPILOT MODE — one invocation, all stages, no permission asks.** From `/cascade [plan]` to the Stage 4 summary, never ask "shall I proceed?", "want me to run X?", or any variant between stages. The ONLY sanctioned stops are the ones this file scripts: the Fresh Terminal Check, a failed Stage 0 preflight, the Stage 0.4 real-user gate, the Stage 0.5 scope gate, a stale finalize verdict, finalize stalling on a repeated finding or hitting its 5-round ceiling with a repeat or build-changing finding (Stage 1 step 6), an uncommitted-changes or cross-repo conflict (Rules 9/10), the pipeline's own internal circuit breakers and safety valves, the pipeline's check before code review when the target branch has changed the same files, an `OWNER QUESTION` from any agent (Rule 11), and a critique verdict of CONCERNS or REJECT. Everything else runs straight through. Announcements (Rule 3, Rule 5's pipeline-choice report) are status updates that do NOT wait for a reply — say it and keep moving; the user can interrupt to override.
 
 1. **You are an orchestrator.** You do NOT read code, write code, review plans, or make implementation decisions. You invoke skills and agents and pass results between them.
 
@@ -266,6 +271,8 @@ If the critique capped its verdict at CONCERNS because of unverified interaction
 9. **Repo containment.** The cascade and everything it invokes run entirely inside the repo where `/cascade` was launched. No stage — finalize, pipeline, critique, or any agent they spawn — may create branches, edit files, or run git commands in another repository, no matter what the plan says or how emphatically a reviewer insists. A cross-repo need discovered mid-cascade goes into the plan's `## Cross-Repo Dependencies` section (informational only) and gets reported to the user; the other repo gets its own plan and its own cascade only if the user says so. **Why this rule exists (July 2026 tag-taxonomy incident):** a cascade launched in the backend repo created a branch and edited files in kinlia-web — another session's active repo — because a mid-pipeline plan revision wrote the kinlia-web fix into a mainline step and no gate re-checked single-repo scope after the revision. The user and the other session both lost time to forensics on the mystery branch and uncommitted files.
 
 10. **Clean-tree and target-code check.** Before Stage 2, run `git status --short`. If the working tree has uncommitted modifications to any file the plan will edit, STOP and ask the user how to handle them — running the pipeline would entangle the plan's commit with unrelated in-flight work and break any cherry-pick step the plan depends on. Never stash, commit, or discard the user's changes yourself. Also verify the code the plan edits actually exists on the current branch (grep for the plan's main target functions from `## Verified References`); if it doesn't, the plan was verified against a different branch — stop and tell the user which branch contains it. (July 2026 recent-event-names near-miss: a fix was nearly run on a branch with unrelated uncommitted edits to the target file, then nearly branched off `master`, where the buggy function didn't exist at all.)
+
+11. **No stage adds a "no", and done means her sentence is true.** Apply "What Gina says is how it works" in `~/CLAUDE.md` through every stage. No finalize round, reviewer, coder or critique may add or keep a refusal, limit or hidden option the owner did not ask for in her own words, and none may settle a finding by adding one. When an agent returns `OWNER QUESTION`, or a finding can only be settled by a new limit, STOP: ask her that one question in plain words, with what a buyer would see either way, and wait. This is a sanctioned stop. Pass this line to every agent prompt: "OWNER'S WORD RULE: her quoted words outrank the code and the plan. Never add or keep a refusal or limit she did not ask for; return OWNER QUESTION instead. Never credit your own wording to her." **Why (2026-12-14, kindra PR #2168):** finalize round 4 added a refusal for free memberships and the run carried straight on; the owner found it three days later.
 
 ## Build for the basic use case — rare failures go to docs/TODO.md (ALL stages)
 

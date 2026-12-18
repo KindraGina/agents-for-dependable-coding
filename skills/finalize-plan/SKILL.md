@@ -15,6 +15,15 @@ You are the last gate before the pipeline runs. Your job: tell the user whether 
 - The test: write "A [buyer/host/member] hits this when they [ordinary action]." If that sentence needs a crash or a coincidence, it is RARE.
 Owner: "We are building for NOTHING RARE." Full rule: "BUILD FOR THE BASIC USE CASE" in `skills/pipeline/SKILL.md`.
 
+## OWNER'S WORD RULE — READ FIRST (owner rule, 2026-12-17)
+
+**What Gina says is how the product works. The code, the tests, old plans and old notes do not outrank her.** Her words are the quotes in the plan's `## Owner's Words` section and the owner rules in `~/Sites/CLAUDE.md` and `~/CLAUDE.md`. Breaking any rule below is a must-fix (NEEDS CHANGES / FAIL), never a note, and never RARE.
+1. **If the code disagrees with her words, the code is wrong.** Call it a bug in the first sentence. Never describe it as "another kind", "a different product" or "how it works today" as though it were designed. Never ask her to decide it again. Never list it under behaviors to preserve. A test that pins it is a test to delete or flip, not a contract.
+2. **Done means her sentence is true for a real person on staging.** A merged pull request, "step 1 of 3", or the right behavior behind a flag or request no screen sends is NOT done. The wrong behavior is removed, not kept beside the right one. Until her sentence is true, the first line of every report says "Not true yet for [buyers / hosts / members]:" and names what is still missing, including the other repo's part.
+3. **Never add a "no".** No plan, revision, review finding or code may add or keep a refusal, limit, cap, silent drop or hidden option on something a person may otherwise buy or do (how many, which kind, free or paid, where it is bought) unless her quoted words, with their date, ask for it. A case that is not built yet is unfinished work: build it, or report "not built yet" under rule 2. "Rare", "out of scope", "keeps the change small" and "a technical limit" are not reasons. If you believe a limit is truly needed, do not write it: return it as `OWNER QUESTION` in one plain sentence, and the orchestrator stops and asks her. (Refusing bad input, something sold out, or someone not signed in is ordinary and is not covered by this rule.)
+4. **Never credit your own wording to her.** "(owner, DATE)" in a plan, comment, commit or report must be followed by her exact words. A paraphrase with her name on it is a FAIL.
+Owner, 2026-12-17: "i keep saysing.. all memberships are subscription.. and it kept not doing that." and "Claude keeps creating random restrictions." Full rule and the incident: "What Gina says is how it works" in `~/CLAUDE.md`.
+
 ## When to use
 
 User runs `/finalize-plan [plan path]` AFTER drafting the plan, BEFORE running the pipeline. Sequence:
@@ -124,6 +133,14 @@ Find every `### Override` block, every verbatim user quote (text in `> "..."` bl
 For each, grep the rest of the plan for direct contradictions — in Decision sections, "Behaviors to Preserve," test expectations, "Edge Cases," anywhere.
 
 ANY contradiction with a user-authoritative statement = REJECT.
+
+Also under this check, the OWNER'S WORD RULE at the top of this file (report each as a contradiction; any one = REJECT):
+- The plan has no `## Owner's Words` or no `## What a Person Will Be Told No` section, or `## Owner's Words` holds paraphrase instead of quotes.
+- Run `grep -n -i "owner" <plan>` and read every hit outside `## Owner's Words`. Each "(owner, DATE)", "owner rule" or "owner decision", including in the exact comment text, must repeat words that appear in `## Owner's Words`. One that does not is a made-up attribution.
+- Read `## Proposed Changes` and the Testing Plan for every refusal, limit, cap, silent drop or hidden option the changed code will contain. Each must have a row in `## What a Person Will Be Told No`. A row marked "NOT HER RULE" for something her words say a person can do is a REJECT: the plan must build it.
+- `## Behaviors to Preserve`, or a test the plan keeps, protects behavior her words call wrong; or the plan keeps the wrong behavior beside the right one behind a flag or request field.
+- The Summary's first line does not answer "is her sentence true for a real person after this plan?", or answers "Yes" while the right behavior needs a request no screen sends (paste the grep of the website and app for that request).
+You do not revise the plan to add a limit and you do not recommend one. A finding that seems to need one is written as `OWNER QUESTION: <one plain sentence>`.
 
 Why: April 2026 donation-upsell incident. Plan line 36 said "donations IN cart" (Override). Plan line 100 said "donations OUT" (Decision 2). Contradiction shipped, broke user's explicit instruction.
 

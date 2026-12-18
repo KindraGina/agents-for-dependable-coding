@@ -38,6 +38,7 @@ If line 1 is "Nobody" and line 2 needs a coincidence, two people acting at the s
 Read the real code first: the functions you will change and whoever calls them. Then write `docs/plans/YYYY-MM-DD-<name>.md`, **60 lines at most**, with only these parts:
 
 - **Status** — one line, updated at the end.
+- **Owner's words** — what she said about this, exactly as typed, with the date, plus any owner rule in `~/Sites/CLAUDE.md` or `~/CLAUDE.md` for this area. Quotes only. "None. Not decided by owner." if she said nothing. Then one line: "After this change, is her sentence true for a real person? Yes / Not yet, because ...".
 - **What is wrong or wanted** — the two lines from Step 1, plus one or two sentences.
 - **What will change** — the files, and what each change does, in sentences.
 - **What must stay the same** — behaviour that other code or people rely on.
@@ -56,6 +57,7 @@ Do not stop for plan approval. Stop only if the plan needs a product decision th
 2. While working, run only the test files you touched.
 3. Build for the ordinary case. Rare crash-timing or same-moment cases go in `docs/TODO.md` under Security as one line each, not into the code.
 4. Stay inside the plan. If you find a neighbouring bug, add one line to `docs/TODO.md` and leave it.
+5. Follow "What Gina says is how it works" in `~/CLAUDE.md`. Where the code disagrees with her words, the code is the bug: remove the wrong behavior, and delete or flip the tests that pin it, instead of keeping it beside the new behavior. Never add or keep a refusal, limit or hidden option she did not ask for in her own words; if the change cannot work without one, stop and ask her one plain question. Never write "(owner, DATE)" in a comment unless her exact words follow.
 
 ## Step 4 — One review, one round
 
@@ -65,8 +67,9 @@ Launch **one** fresh `general-purpose` agent. Give it the plan path and tell it 
 2. Does it break anyone who calls the changed code?
 3. Would each new test fail if the fix were removed?
 4. Is anything here unsafe for real users on an ordinary day?
+5. Read the plan's "Owner's words". List every message in the diff that tells a person they cannot buy or do something, every limit or silent drop, and every comment that credits the owner. Each one must match her quoted words exactly. One that does not is a must-fix. So is any old behavior her words call wrong that the diff keeps.
 
-It reports **must-fix** items only, in plain sentences, and writes no file. It does not run the full test suite. Fix the must-fix items. There is no second review round. Mention what you fixed in the final summary.
+It reports **must-fix** items only, in plain sentences, and writes no file. It does not run the full test suite. Fix the must-fix items. A question-5 item is fixed by removing the limit or making the case work, never by rewording the comment. There is no second review round. Mention what you fixed in the final summary.
 
 ## Step 5 — One full test run
 
@@ -92,8 +95,10 @@ This is the last message of the run, with every heading below, each one to three
 ```
 ## /quick Complete: [plan name] — [one everyday sentence: what it fixes or adds]
 
+**Is her sentence true for people now?** [Yes / Not true yet for buyers (or hosts, members): what is still missing and where it is planned. This is the first line whenever the answer is not Yes.]
 **Plan:** [plan path] · **Repo / branch:** [repo] / [branch]
 **What changes for people:** [1–3 bullets]
+**Things a person is still told no:** [each refusal or limit in the changed code, with her quoted words that ask for it, or "not her rule: not built yet". "None."]
 **Planned vs. done:** [each plan step: done / done differently (why) / not done (why)]
 **Issues that came up:** [the reviewer's must-fix items and how each was fixed; any test failure and what it was]
 **Tests:** full suite [N] tests, [N] failures; [N] new or changed tests
@@ -109,7 +114,7 @@ Put loose ends on the Kinlia Work Board so this terminal can be closed.
 
 - No `/finalize-plan`, no plan reviewers, no verification auditor, no `/critique`, no lessons step.
 - No review or audit files. The only document this run creates is the one plan.
-- No "shall I proceed?" between steps. The sanctioned stops are: the change belongs in a heavier process, Step 1 says don't build, a product decision only the owner can make, or tests that still fail after two tries.
+- No "shall I proceed?" between steps. The sanctioned stops are: the change belongs in a heavier process, Step 1 says don't build, a product decision only the owner can make (a new "no" for a buyer is always one), or tests that still fail after two tries.
 
 ## Plain language
 
