@@ -38,7 +38,7 @@ If line 1 is "Nobody" and line 2 needs a coincidence, two people acting at the s
 Read the real code first: the functions you will change and whoever calls them. Then write `docs/plans/YYYY-MM-DD-<name>.md`, **60 lines at most**, with only these parts:
 
 - **Status** — one line, updated at the end.
-- **Owner's words** — what she said about this, exactly as typed, with the date, plus any owner rule in `~/Sites/CLAUDE.md` or `~/CLAUDE.md` for this area. Quotes only. "None. Not decided by owner." if she said nothing. Then one line: "After this change, is her sentence true for a real person? Yes / Not yet, because ...".
+- **The human's words** — what they said about this, exactly as typed, with the date, plus any owner rule in `~/Sites/CLAUDE.md` or `~/CLAUDE.md` for this area. Quotes only. "None. Not decided by owner." if they said nothing. Then one line: "After this change, is the human's sentence true for a real person? Yes / Not yet, because ...".
 - **What is wrong or wanted** — the two lines from Step 1, plus one or two sentences.
 - **What will change** — the files, and what each change does, in sentences.
 - **What must stay the same** — behaviour that other code or people rely on.
@@ -49,20 +49,20 @@ Read the real code first: the functions you will change and whoever calls them. 
 
 If you were given a path to a plan that already exists, use it as it is. Do not expand it.
 
-**Show her what you think she said, before building.** As soon as the plan is written, send one short message:
+**Show the human what you think they said, before building.** As soon as the plan is written, send one short message:
 
 ```
 This is what I understand you said:
-1. "[each quote from Owner's words, exactly as she typed it]" ([date])
+1. "[each quote from The human's words, exactly as they typed it]" ([date])
 
 What I will build: [one everyday sentence].
 After it, will that be true for a real buyer (or host, member)? [Yes / Not yet: what is still missing]
-What a person will still be told no: [each one, and whether she asked for it / "Nothing."]
+What a person will still be told no: [each one, and whether they asked for it / "Nothing."]
 
 Tell me if any of this is wrong. I'm carrying on.
 ```
 
-Copy her words character for character; do not tidy or combine them. If you cannot quote her because she never said it, write "You have not said this; it is my assumption:" in front of that line. Then carry on without waiting. If she corrects anything, stop, fix the plan and what is built, and show the list again. Put the same list at the top of the Final Report. **Why (owner, 2026-12-17: "it should show me what it thinks i said in the cascade or quick"):** no reviewer can tell her real words from a quote a terminal made up. She can, at a glance.
+Copy the human's words character for character; do not tidy or combine them. If you cannot quote them because they never said it, write "You have not said this; it is my assumption:" in front of that line. Then carry on without waiting. If they correct anything, stop, fix the plan and what is built, and show the list again. Put the same list at the top of the Final Report. **Why (owner, 2026-12-17: "it should show me what it thinks i said in the cascade or quick"):** no reviewer can tell their real words from a quote a terminal made up. They can, at a glance.
 
 Do not stop for plan approval. Stop only if the plan needs a product decision that only the owner can make. Ask it as one short question in plain text.
 
@@ -72,7 +72,7 @@ Do not stop for plan approval. Stop only if the plan needs a product decision th
 2. While working, run only the test files you touched.
 3. Build for the ordinary case. Rare crash-timing or same-moment cases go in `docs/TODO.md` under Security as one line each, not into the code.
 4. Stay inside the plan. If you find a neighbouring bug, add one line to `docs/TODO.md` and leave it.
-5. Follow "What Gina says is how it works" in `~/CLAUDE.md`. Where the code disagrees with her words, the code is the bug: remove the wrong behavior, and delete or flip the tests that pin it, instead of keeping it beside the new behavior. Never add or keep a refusal, limit or hidden option she did not ask for in her own words; if the change cannot work without one, stop and ask her one plain question. Never write "(owner, DATE)" in a comment unless her exact words follow.
+5. Follow "What the human says is how it works" in `~/CLAUDE.md`. Where the code disagrees with the human's words, the code is the bug: remove the wrong behavior, and delete or flip the tests that pin it, instead of keeping it beside the new behavior. Never add or keep a refusal, limit or hidden option they did not ask for in the human's own words; if the change cannot work without one, stop and ask them one plain question. Never write "(owner, DATE)" in a comment unless the human's exact words follow.
 
 ## Step 4 — One review, one round
 
@@ -82,7 +82,7 @@ Launch **one** fresh `general-purpose` agent. Give it the plan path and tell it 
 2. Does it break anyone who calls the changed code?
 3. Would each new test fail if the fix were removed?
 4. Is anything here unsafe for real users on an ordinary day?
-5. Read the plan's "Owner's words". List every message in the diff that tells a person they cannot buy or do something, every limit or silent drop, and every comment that credits the owner. Each one must match her quoted words exactly. One that does not is a must-fix. So is any old behavior her words call wrong that the diff keeps.
+5. Read the plan's "The human's words". List every message in the diff that tells a person they cannot buy or do something, every limit or silent drop, and every comment that credits the owner. Each one must match the human's quoted words exactly. One that does not is a must-fix. So is any old behavior the human's words call wrong that the diff keeps.
 
 It reports **must-fix** items only, in plain sentences, and writes no file. It does not run the full test suite. Fix the must-fix items. A question-5 item is fixed by removing the limit or making the case work, never by rewording the comment. There is no second review round. Mention what you fixed in the final summary.
 
@@ -110,11 +110,11 @@ This is the last message of the run, with every heading below, each one to three
 ```
 ## /quick Complete: [plan name] — [one everyday sentence: what it fixes or adds]
 
-**What I understood you said:** [her quotes, character for character, numbered; "my assumption" in front of anything she did not say]
-**Is her sentence true for people now?** [Yes / Not true yet for buyers (or hosts, members): what is still missing and where it is planned. This is the first line whenever the answer is not Yes.]
+**What I understood you said:** [their quotes, character for character, numbered; "my assumption" in front of anything they did not say]
+**Is the human's sentence true for people now?** [Yes / Not true yet for buyers (or hosts, members): what is still missing and where it is planned. This is the first line whenever the answer is not Yes.]
 **Plan:** [plan path] · **Repo / branch:** [repo] / [branch]
 **What changes for people:** [1–3 bullets]
-**Things a person is still told no:** [each refusal or limit in the changed code, with her quoted words that ask for it, or "not her rule: not built yet". "None."]
+**Things a person is still told no:** [each refusal or limit in the changed code, with the human's quoted words that ask for it, or "not the human's rule: not built yet". "None."]
 **Planned vs. done:** [each plan step: done / done differently (why) / not done (why)]
 **Issues that came up:** [the reviewer's must-fix items and how each was fixed; any test failure and what it was]
 **Tests:** full suite [N] tests, [N] failures; [N] new or changed tests

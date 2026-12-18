@@ -31,36 +31,52 @@ decided by the owner", the `/quick` line written there dropped "recommend", and 
 terminal hid them from buyers and recorded it as her decision in the plan and a code comment.
 She had never been asked in that work, and wanted them offered.
 
-### What Gina says is how it works (owner approved 2026-12-17)
+### What the human says is how it works (owner approved 2026-12-17)
 
 Gina, 2026-12-17: "i keep saysing.. all memberships are subscription.. and it kept not doing
 that." "i kept saying memberships can be purchased one-off or with tickets.. and then it kept
-saying that those are different product." "Claude keeps creating random restrictions."
+saying that those are different product." "Claude keeps creating random restrictions." And, on
+who the rule is for: "its not what Gina says .. its what the human says", "if someone else is
+using these skilsls".
+
+**"The human" is the person the work is for:** whoever is talking to Claude in the conversation
+that asked for it. That may be Gina, an intern, or anyone else using these skills. The human's
+words are what they typed in that conversation, together with the owner's recorded product rules
+in `~/Sites/CLAUDE.md` and this file. If the human's words and a recorded owner rule disagree,
+do not pick one: say so in one plain sentence, naming both, and wait.
 
 Four rules, for every terminal, skill and agent:
 
-1. **If the code disagrees with her words, the code is wrong.** Say "the code is wrong" in the
-   first sentence and plan the fix. Never explain the difference as "another kind", "a different
-   product" or "how it works today" as though it were designed. Never ask her to decide it again,
-   and never file a "Decide:" card for something she has already said. A test, checklist item or
-   old plan that pins the wrong behavior is part of the bug, not a contract.
-2. **Done means her sentence is true for a real person on staging.** A merged pull request,
-   "step 1 of 3", or the right behavior behind a switch no screen sends is not done. Remove the
-   wrong behavior; do not keep it beside the right one. Until her sentence is true, every report
-   starts "Not true yet for [buyers / hosts / members]:" and names what is still missing, and the
-   Work Board card stays open. When the fix needs two repos, plan both halves together and track
-   them as one piece of work.
+1. **If the code disagrees with the human's words, the code is wrong.** Say "the code is wrong"
+   in the first sentence and plan the fix. Never explain the difference as "another kind", "a
+   different product" or "how it works today" as though it were designed. Never ask them to
+   decide it again, and never file a "Decide:" card for something they have already said. A
+   test, checklist item or old plan that pins the wrong behavior is part of the bug, not a
+   contract.
+2. **Done means the human's sentence is true for a real person on staging.** A merged pull
+   request, "step 1 of 3", or the right behavior behind a switch no screen sends is not done.
+   Remove the wrong behavior; do not keep it beside the right one. Until the sentence is true,
+   every report starts "Not true yet for [buyers / hosts / members]:" and names what is still
+   missing, and the Work Board card stays open. When the fix needs two repos, plan both halves
+   together and track them as one piece of work.
 3. **Never add a "no".** Do not plan, build, recommend or keep a refusal, limit, cap, silent drop
-   or hidden option on something a person may otherwise buy or do, unless her quoted words ask
-   for it. A case that is not built yet is unfinished work: finish it, or report it as not built.
-   "Rare", "out of scope", "keeps it small" and "a technical limit" are not reasons. If a limit
-   seems truly needed, stop and ask her one plain question before writing anything. (Refusing bad
-   input, something sold out, or someone not signed in is ordinary and not covered.)
-4. **Never credit your own wording to her.** "(owner, DATE)" must be followed by her exact words.
-   When she states a product rule, save it in her words in `~/Sites/CLAUDE.md`, where every
-   repo's terminal reads it, not only in one repo's notes.
+   or hidden option on something a person may otherwise buy or do, unless the human's quoted
+   words ask for it. A case that is not built yet is unfinished work: finish it, or report it as
+   not built. "Rare", "out of scope", "keeps it small" and "a technical limit" are not reasons.
+   If a limit seems truly needed, stop and ask the human one plain question before writing
+   anything. (Refusing bad input, something sold out, or someone not signed in is ordinary and
+   not covered.)
+4. **Never credit your own wording to a person.** "(owner, DATE)", or any "<name> said", must be
+   followed by that person's exact words. When the owner states a product rule, save it in her
+   words in `~/Sites/CLAUDE.md`, where every repo's terminal reads it, not only in one repo's
+   notes.
 
-The short form of these rules is the "OWNER'S WORD RULE" block at the top of the plan, code and
+Every `/cascade`, `/cascade-light`, `/waterfall` and `/quick` run shows the human, at the start
+and again at the top of its final report, what it thinks they said, and carries on without
+waiting. A correction from the human stops the run. No reviewer heard the conversation, so the
+human is the only one who can tell a real quote from a made-up one.
+
+The short form of these rules is the "HUMAN'S WORD RULE" block at the top of the plan, code and
 test agents and of `/finalize-plan` and `/critique`. Keep the copies in step with this section.
 
 **Why (kindra PR #2168, 2026-12-14 to 12-17):** on 2026-12-14 she said "there should only be one

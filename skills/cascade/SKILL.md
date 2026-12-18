@@ -54,32 +54,32 @@ Thirty seconds of read-only shell checks that prevent hours of wasted agent roun
 
 ---
 
-## Stage 0.3 — Show Her What The Plan Says She Said
+## Stage 0.3 — Show The Human What The Plan Says They Said
 
-**Run this after Stage 0 passes and before any agent.** No checker in this run heard the owner's conversation, so none can tell a real quote from a made-up one. She can. Read the plan's `## Owner's Words`, `## What a Person Will Be Told No` and the first line of `## Summary`, and send this one message, in everyday words, with nothing else in it:
+**Run this after Stage 0 passes and before any agent.** No checker in this run heard the owner's conversation, so none can tell a real quote from a made-up one. They can. Read the plan's `## The Human's Words`, `## What a Person Will Be Told No` and the first line of `## Summary`, and send this one message, in everyday words, with nothing else in it:
 
 ```
 Before I start, this is what the plan says you said:
-1. "[each quote from Owner's Words, exactly as written there]" ([date])
+1. "[each quote from The Human's Words, exactly as written there]" ([date])
 2. ...
 
 What the plan will build: [one everyday sentence].
 After it, will that be true for a real buyer (or host, member)? [Yes / Not yet: what is still missing]
 
 What a person will still be told no:
-- [each row: the sentence they read, and "you asked for this: <her quote>" or "you did NOT ask for this; it is not built yet"]
+- [each row: the sentence they read, and "you asked for this: <their quote>" or "you did NOT ask for this; it is not built yet"]
 [or "Nothing."]
 
 Tell me if any of this is wrong. I'm carrying on.
 ```
 
 - Copy the quotes character for character. Do not tidy, shorten or combine them.
-- If the plan has no `## Owner's Words` section, or it holds paraphrase, say so in that message instead of the list: "The plan does not quote you. Everything below is the plan's own assumption, not your words."
+- If the plan has no `## The Human's Words` section, or it holds paraphrase, say so in that message instead of the list: "The plan does not quote you. Everything below is the plan's own assumption, not your words."
 - **Do not wait.** Send the message and go straight on to Stage 0.4. This is a status message, not a stop (owner, 2026-12-17: "cascade doesn't need to wait . i would prefer move forward but has that working so i can check it as it is running").
-- **If she corrects anything at any point in the run, stop at once**: finish no further stage, launch no further agent. The plan is built on something she did not say, so it goes back to the planning terminal with her correction quoted. Say which stage the run had reached and what, if anything, is already changed on disk.
+- **If they correct anything at any point in the run, stop at once**: finish no further stage, launch no further agent. The plan is built on something they did not say, so it goes back to the planning terminal with their correction quoted. Say which stage the run had reached and what, if anything, is already changed on disk.
 - Repeat the same list, unchanged, at the top of the Final Report.
 
-**Why (owner, 2026-12-17: "it should show me what it thinks i said in the cascade or quick"):** kindra PR #2168 ran five finalize rounds, three plan reviewers and a critique on a plan that credited "ONE membership can be added to a free ticket" to her. Every checker passed it, because each compared the plan only to itself. She would have caught it in one glance.
+**Why (owner, 2026-12-17: "it should show me what it thinks i said in the cascade or quick"):** kindra PR #2168 ran five finalize rounds, three plan reviewers and a critique on a plan that credited "ONE membership can be added to a free ticket" to them. Every checker passed it, because each compared the plan only to itself. They would have caught it in one glance.
 
 ---
 
@@ -228,9 +228,9 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 ```
 ## /cascade Complete: [plan name] — [one everyday sentence: what it fixes or adds]
 
-**What the plan says you said:** [every quote from the plan's `## Owner's Words`, character for character, numbered, as shown to her at Stage 0.3]
+**What the plan says you said:** [every quote from the plan's `## The Human's Words`, character for character, numbered, as shown to them at Stage 0.3]
 
-**Is her sentence true for people now?** [Her sentence, quoted from the plan's `## Owner's Words`. Then: Yes / Not true yet for buyers (or hosts, members): what is still missing, in which repo, and the Work Board card it is on. If no screen sends the request this run built, the answer is "Not true yet".]
+**Is the human's sentence true for people now?** [The human's sentence, quoted from the plan's `## The Human's Words`. Then: Yes / Not true yet for buyers (or hosts, members): what is still missing, in which repo, and the Work Board card it is on. If no screen sends the request this run built, the answer is "Not true yet".]
 
 **Plan:** [plan file path] · **Repo / branch:** [repo] / [branch]
 
@@ -238,7 +238,7 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 [2–4 bullets: what a buyer, host, member or admin sees differently. Who is not affected, if that matters.]
 
 ### Things a person is told no
-[Every refusal, limit or hidden option in the changed code, from the plan's `## What a Person Will Be Told No` and the diff: the sentence the person reads, and her quoted words that ask for it, or "NOT HER RULE: not built yet". Never list one of these under "What changes for people" as if it were a feature. "None."]
+[Every refusal, limit or hidden option in the changed code, from the plan's `## What a Person Will Be Told No` and the diff: the sentence the person reads, and the human's quoted words that ask for it, or "NOT THE HUMAN'S RULE: not built yet". Never list one of these under "What changes for people" as if it were a feature. "None."]
 
 ### Result of each stage
 - **Finalize:** READY in round [N]. [One line: what the rounds changed, if anything.]
@@ -281,7 +281,7 @@ If the critique capped its verdict at CONCERNS because of unverified interaction
 
 ## Rules
 
-**THIS IS AUTOPILOT MODE — one invocation, all stages, no permission asks.** From `/cascade [plan]` to the Stage 4 summary, never ask "shall I proceed?", "want me to run X?", or any variant between stages. The ONLY sanctioned stops are the ones this file scripts: the Fresh Terminal Check, a failed Stage 0 preflight, a correction from the owner to the Stage 0.3 "what the plan says you said" message (the message itself does not wait), the Stage 0.4 real-user gate, the Stage 0.5 scope gate, a stale finalize verdict, finalize stalling on a repeated finding or hitting its 5-round ceiling with a repeat or build-changing finding (Stage 1 step 6), an uncommitted-changes or cross-repo conflict (Rules 9/10), the pipeline's own internal circuit breakers and safety valves, the pipeline's check before code review when the target branch has changed the same files, an `OWNER QUESTION` from any agent (Rule 11), and a critique verdict of CONCERNS or REJECT. Everything else runs straight through. Announcements (Rule 3, Rule 5's pipeline-choice report) are status updates that do NOT wait for a reply — say it and keep moving; the user can interrupt to override.
+**THIS IS AUTOPILOT MODE — one invocation, all stages, no permission asks.** From `/cascade [plan]` to the Stage 4 summary, never ask "shall I proceed?", "want me to run X?", or any variant between stages. The ONLY sanctioned stops are the ones this file scripts: the Fresh Terminal Check, a failed Stage 0 preflight, a correction from the owner to the Stage 0.3 "what the plan says you said" message (the message itself does not wait), the Stage 0.4 real-user gate, the Stage 0.5 scope gate, a stale finalize verdict, finalize stalling on a repeated finding or hitting its 5-round ceiling with a repeat or build-changing finding (Stage 1 step 6), an uncommitted-changes or cross-repo conflict (Rules 9/10), the pipeline's own internal circuit breakers and safety valves, the pipeline's check before code review when the target branch has changed the same files, an `HUMAN QUESTION` from any agent (Rule 11), and a critique verdict of CONCERNS or REJECT. Everything else runs straight through. Announcements (Rule 3, Rule 5's pipeline-choice report) are status updates that do NOT wait for a reply — say it and keep moving; the user can interrupt to override.
 
 1. **You are an orchestrator.** You do NOT read code, write code, review plans, or make implementation decisions. You invoke skills and agents and pass results between them.
 
@@ -303,7 +303,7 @@ If the critique capped its verdict at CONCERNS because of unverified interaction
 
 10. **Clean-tree and target-code check.** Before Stage 2, run `git status --short`. If the working tree has uncommitted modifications to any file the plan will edit, STOP and ask the user how to handle them — running the pipeline would entangle the plan's commit with unrelated in-flight work and break any cherry-pick step the plan depends on. Never stash, commit, or discard the user's changes yourself. Also verify the code the plan edits actually exists on the current branch (grep for the plan's main target functions from `## Verified References`); if it doesn't, the plan was verified against a different branch — stop and tell the user which branch contains it. (July 2026 recent-event-names near-miss: a fix was nearly run on a branch with unrelated uncommitted edits to the target file, then nearly branched off `master`, where the buggy function didn't exist at all.)
 
-11. **No stage adds a "no", and done means her sentence is true.** Apply "What Gina says is how it works" in `~/CLAUDE.md` through every stage. No finalize round, reviewer, coder or critique may add or keep a refusal, limit or hidden option the owner did not ask for in her own words, and none may settle a finding by adding one. When an agent returns `OWNER QUESTION`, or a finding can only be settled by a new limit, STOP: ask her that one question in plain words, with what a buyer would see either way, and wait. This is a sanctioned stop. Pass this line to every agent prompt: "OWNER'S WORD RULE: her quoted words outrank the code and the plan. Never add or keep a refusal or limit she did not ask for; return OWNER QUESTION instead. Never credit your own wording to her." **Why (2026-12-14, kindra PR #2168):** finalize round 4 added a refusal for free memberships and the run carried straight on; the owner found it three days later.
+11. **No stage adds a "no", and done means the human's sentence is true.** Apply "What the human says is how it works" in `~/CLAUDE.md` through every stage. No finalize round, reviewer, coder or critique may add or keep a refusal, limit or hidden option the owner did not ask for in the human's own words, and none may settle a finding by adding one. When an agent returns `HUMAN QUESTION`, or a finding can only be settled by a new limit, STOP: ask them that one question in plain words, with what a buyer would see either way, and wait. This is a sanctioned stop. Pass this line to every agent prompt: "HUMAN'S WORD RULE: the human's quoted words outrank the code and the plan. Never add or keep a refusal or limit they did not ask for; return HUMAN QUESTION instead. Never credit your own wording to them." **Why (2026-12-14, kindra PR #2168):** finalize round 4 added a refusal for free memberships and the run carried straight on; the owner found it three days later.
 
 ## Build for the basic use case — rare failures go to docs/TODO.md (ALL stages)
 
