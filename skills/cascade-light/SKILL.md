@@ -50,6 +50,8 @@ Thirty seconds of read-only shell checks that prevent hours of wasted agent roun
 
 **Run this after Stage 0 passes and before any agent.** Do exactly what Stage 0.3 of `skills/cascade/SKILL.md` says: send the one message that lists every quote in the plan's `## The Human's Words` character for character, what the plan will build, whether it will be true for a real person afterwards, and everything a person will still be told no. Do not wait: send it and go straight on, so they can check it while the run works. If they correct anything at any point, stop at once and send the plan back to the planning terminal with their correction quoted. Repeat the list at the top of the Final Report. (Owner, 2026-12-17: "it should show me what it thinks i said in the cascade or quick"; "cascade doesn't need to wait . i would prefer move forward but has that working so i can check it as it is running".)
 
+**Late answers and wording-only rounds (owner approved 2026-12-17).** Rule 12 of `skills/cascade/SKILL.md` applies here exactly as written: once the plan-coder has started, a new answer or request from the human is not built in this run; it becomes a follow-up with a card and a line to paste. A post-build round whose findings are all wording-only is fixed on the spot with no new round, as `skills/pipeline/SKILL.md` describes under "WORDING-ONLY FINDINGS". Neither is a stop.
+
 ---
 
 ## Stage 0.4 — Real-User Gate: SHOULD THIS BE BUILT AT ALL?

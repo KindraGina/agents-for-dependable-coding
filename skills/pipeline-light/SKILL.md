@@ -215,6 +215,13 @@ Launch the `plan-coder` agent:
 
 After the agent returns, show a brief status update and **immediately proceed to Phase 3.5**. First run the Self Review count in `skills/pipeline/SKILL.md` Phase 3, and run it again before every later verification audit, including Phase 5.5.
 
+## Wording-only findings and late answers (owner approved 2026-12-17)
+
+Two rules from the full pipeline apply here exactly as written there:
+
+- **A round whose findings are all wording-only is fixed on the spot, with no new round.** Follow "WORDING-ONLY FINDINGS — FIX ON THE SPOT, NO NEW ROUND" in `skills/pipeline/SKILL.md` in Phase 3.5, 4, 5 and 5.5, including the sentence it adds to every auditor and reviewer prompt.
+- **Once the plan-coder has started, the plan is frozen.** A new answer or request from the human after that point is not built in this run. Follow Rule 12 in `skills/cascade/SKILL.md`.
+
 ## Phase 3.5: Post-Implementation Verification Gate
 
 **THIS IS A HARD GATE. Code review CANNOT start until this passes. This gate is the SAME as in full /pipeline — never skip it, even in light mode.**

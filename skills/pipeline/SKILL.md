@@ -280,6 +280,27 @@ After the agent returns, show a brief status update and **immediately proceed to
 **Count the Self Review yourself before every verification audit** (here, after every coder fix round, and before Phase 5.5). Run `awk '/^## Implementation Verification — Self Review/{on=1;next} on&&/^## /{on=0} on&&/^#### /{if(r)print ((c&&f)?"ok ":"MISSING ") r; r=$0;c=0;f=0;next} on&&/^Command:/{c=1} on&&/^```/{f=1} END{if(r)print ((c&&f)?"ok ":"MISSING ") r}' <plan>` and `grep -n 'Coder Self Review items with a pasted command + output block' <plan>`. If any row prints MISSING, or that line is missing or its N of M differs from the count, send plan-coder back with the MISSING rows and do not launch the auditor yet. This is a format check, not a judgment. End every plan-coder prompt (first build and every fix round) with: "As your last step, run your Self Review recheck script (plan-coder step 21) and end your reply with the path of its output file and the number of pasted blocks that did not match; a matching line count is not a match." If the reply has no path or reports any mismatch, send plan-coder back before launching the next reviewer or auditor. (2026-11-29, kindra reminders 3 of 3: the coder compared line counts once and skipped the recheck after the test-review fix; verification audit r1 and final audit r1 each needed another round for stale pastes alone.)
 **Why (2026-11-28, kindra shipping-addresses):** the coder's own count-by-script rule had been sharpened twice that month, yet its write-up had evidence for 1 of 23 rows (a verification round lost) and later claimed 67 of 67 when a script counted 66 (half of a failed final audit).
 
+## WORDING-ONLY FINDINGS — FIX ON THE SPOT, NO NEW ROUND (owner approved 2026-12-17)
+
+This applies to every loop after the build: Phase 3.5, Phase 4, Phase 5 and Phase 5.5.
+
+**A finding is wording-only** when fixing it changes nothing the code does for any person and cannot change whether any test passes: a code comment, a line in `docs/TODO.md` or another doc, text in the plan, a test's name or description, or the text of a log message that no test checks. A missing test, a missing check inside a test, or any change to what the code does is NOT wording-only.
+
+Add this sentence to every prompt you send to the verification-auditor, the code reviewers and the test reviewers: "Label each finding WORDING-ONLY or CHANGES BEHAVIOR. WORDING-ONLY means the fix touches only comments, docs, plan text, test names, or log text no test checks."
+
+**When a round comes back FAIL or NEEDS CHANGES and EVERY finding in it is labelled WORDING-ONLY, do not start a new round.** Instead:
+
+1. Launch the `plan-coder` once with all of that round's wording findings. Tell it: "Wording pass. Fix every listed item. Then search everything this run changed for the same kind of leftover (for example every other comment that mentions the same old button, or every other `(owner, DATE)` without the person's exact words) and fix those in this same pass. Copy each file you will edit to the scratchpad BEFORE your first edit and paste `diff <copy> <file>` for each in your fix notes. Change no behavior. Run only the test files that cover the files you edited."
+2. Send the pasted diffs back to the SAME agent that raised the findings (resume it with SendMessage; if it cannot be resumed, launch it again) with: "Confirm pass, not a new round. Read only these diffs. For each of your WORDING-ONLY findings, say fixed or not fixed. Say whether any line in the diffs changes behavior. Do not run the full suite. Do not look for new findings outside the diffs. Append a `## Wording confirm` section with your updated verdict to your round file."
+3. If it confirms, that agent's verdict for the round is now PASS / APPROVE, written by the agent itself in its own file. Do not re-run the other reviewer in the pair, do not re-run the full suite, and do not add one to the round number. Say so in one status line and carry on.
+4. If the confirm says a diff changes behavior, or a wording item is still not fixed after a second wording pass, go back to the ordinary loop for that phase.
+
+When a round mixes wording and behavior findings, the ordinary loop runs, and the coder's prompt includes the same "search for the same kind of leftover" sentence so the wording does not come back alone next round.
+
+This is not the orchestrator overriding a verdict: the agent that failed the round is the one that passes it. "Both reviewers approve in the same round" still holds, because a wording pass that the confirm calls wording-only has not changed the code the other reviewer approved.
+
+**Why (2026-12-17, kindra lifetime membership bought with a ticket):** the cascade ran about five and a half hours. All tests passed from the second build on. The post-build audit then took four rounds (about 75 minutes), three of them only for out-of-date comments and log text about a removed Refund button, each found one or two at a time. Code review took two full rounds of both reviewers (about 55 minutes) for comments that credited the owner without her exact words. Each wording fix restarted a round that re-ran the full suite. The owner: "how long have you been working on this cascade? 12 hours? 20 hours?"
+
 ## Phase 3.5: Post-Implementation Verification Gate
 
 **THIS IS A HARD GATE. Code review CANNOT start until this passes.**
@@ -303,6 +324,7 @@ Then loop as if the auditor returned FAIL.
 
 **GATE DECISION (only after the orchestrator cross-check passes):**
 - If **PASS** (and cross-check confirms) → show a brief status update and **immediately proceed to Phase 4**. Do NOT ask for permission.
+- If **FAIL** and every finding is labelled WORDING-ONLY → follow "WORDING-ONLY FINDINGS" above instead of the loop below.
 - If **FAIL** (auditor OR orchestrator cross-check) → you MUST:
   1. Launch the `plan-coder` agent to fix ALL failed items (NEVER fix them yourself):
      - Prompt: "You are the plan-coder agent in fix mode. The verification auditor found items that were NOT actually implemented. Read the audit at [verification-audit-path]. Fix ALL failed items. For each fix, run grep/read AND `ls -la` to verify your fix exists before marking it done. Follow your instructions in .claude/agents/plan-coder.md."
@@ -335,6 +357,7 @@ This loop repeats until BOTH code reviewers issue an APPROVE verdict **in the sa
 
 **Step 4: LOOP DECISION — this is critical, do not skip this logic:**
 - If BOTH APPROVE → **immediately proceed to Phase 5**. Do NOT ask for permission.
+- If every finding from the reviewer(s) asking for changes is labelled WORDING-ONLY → follow "WORDING-ONLY FINDINGS" above instead of a new round.
 - If EITHER says NEEDS CHANGES → you MUST:
   1. Launch `plan-coder` agent to fix the issues (NEVER fix the code yourself).
   2. **GO BACK TO STEP 1 with N incremented.** Run BOTH reviewers again, even if one approved last round.
@@ -465,7 +488,8 @@ Then show the rest:
 - **REPO BOUNDARY — THE PIPELINE NEVER LEAVES ITS LAUNCH REPO.** The `pwd` recorded at startup is the launch repo for the entire run. Neither you nor ANY agent you launch may create branches, edit files, run tests, or run git commands in any other repository — no matter what the plan says, and no matter how emphatically a reviewer or plan revision insists the change "cannot be silently dropped" or "must ship together." If a plan step, reviewer finding, or agent report calls for changes in another repo: do NOT execute it; ensure it lives only in the plan's `## Cross-Repo Dependencies` section (informational); and surface it to the user as a separate decision — the other repo gets its own plan and its own pipeline run if the user wants one.
   **Why this rule exists (July 2026 tag-taxonomy incident):** the backend tag-taxonomy plan passed finalize as single-repo; a Pipeline Round-2 revision then wrote the exact kinlia-web fix into mainline Step 9 ("specified here so it cannot be silently dropped"); nothing re-checked single-repo after the revision, and the run created a branch and edited files inside kinlia-web — a repo with its own active session — leaving unannounced uncommitted changes in that session's working tree. Every containment rule existed at the agent level; the orchestrator had none.
 - **ALL REVIEWER GROUPS MUST RUN SEQUENTIALLY.** Reviewer 1 first, wait for completion, THEN reviewer 2, wait, THEN reviewer 3 (for plan reviews). NEVER launch reviewers in parallel.
-- **ALL reviewers in a group must APPROVE in the SAME ROUND.** If one approved last round but the plan was revised, they must review again. No skipping reviewers because they approved a previous version.
+- **ALL reviewers in a group must APPROVE in the SAME ROUND.** If one approved last round but the plan was revised, they must review again. No skipping reviewers because they approved a previous version. The one exception after the build is a round whose findings are all wording-only: see "WORDING-ONLY FINDINGS — FIX ON THE SPOT, NO NEW ROUND" above, which also applies to both verification gates.
+- **ONCE THE PLAN-CODER HAS STARTED, THE PLAN IS FROZEN.** A new answer or request from the human after that point is not built in this run. Follow Rule 12 in `skills/cascade/SKILL.md` ("An answer that arrives after the build has started becomes a follow-up"), also when `/pipeline` was typed on its own.
 - NEVER skip a reviewer. All reviewers in each group must run every round.
 - **NEVER skip a verification gate.** Both gates (Phase 3.5 and Phase 5.5) are mandatory. Code review cannot start without passing Phase 3.5. The pipeline cannot complete without passing Phase 5.5.
 - **TEST RUNS MUST BE THE FULL SUITE, NOT JUST TOUCHED FILES.** Every reviewer that runs tests (code-quality-reviewer, code-quality-reviewer-2, test-reviewer, test-reviewer-2) must invoke `mix test` (kindra) / `yarn test` (kinlia-web) / `yarn test` (kindraapp) with NO file path argument. The April 2026 tier-upsell incident shipped to staging because reviewers ran a 126-test subset of a 2,175-test project, and the regression was in an untouched file. If any reviewer reports a test count far below the project's known total, treat it as an invalid review.
