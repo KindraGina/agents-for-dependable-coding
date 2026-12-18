@@ -62,6 +62,8 @@ If the user has authorized "the upgrade plan" or "the deployment" in conversatio
 
 Gina, 2026-12-17: "1) membership is subscription. 2) membership can be purchase on its own or part of a ticket check out but people are purchasing hte SAME THING whether they buy it on its own or part of ticket. THey are buying a subscription. 3) The subscription might be free or cost money. 4) the Subscription can be monthly, yearly or lifetime 4) Subscriptions can not be refunded. Mnthly and yearly can be cancelled. 5) Someone can purchase numerous membership alone or as part of a ticket purchase. They can purchas eone membership or five memberhipss. Claude keeps creating random restrictions."
 
+Gina, 2026-12-17, later the same day: "All memberships are subscription.. not MOST. ALL". Never write "most memberships are subscriptions" or describe a second, non-subscription kind of membership. Where the code makes one (a one-off line on a ticket order), call it a bug.
+
 Her earlier decisions that still stand:
 - A membership names who it is for (email and phone). It can be bought for someone else. Never take the member's details from the ticket holders. (2026-12-17)
 - A host cannot end a lifetime membership. (2026-12-15)
