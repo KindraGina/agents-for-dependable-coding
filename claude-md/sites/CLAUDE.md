@@ -58,6 +58,26 @@ If the user has authorized "the upgrade plan" or "the deployment" in conversatio
 
 ---
 
+## Kinlia membership rules (owner's words, 2026-12-17) — read before ANY membership work, in any repo
+
+Gina, 2026-12-17: "1) membership is subscription. 2) membership can be purchase on its own or part of a ticket check out but people are purchasing hte SAME THING whether they buy it on its own or part of ticket. THey are buying a subscription. 3) The subscription might be free or cost money. 4) the Subscription can be monthly, yearly or lifetime 4) Subscriptions can not be refunded. Mnthly and yearly can be cancelled. 5) Someone can purchase numerous membership alone or as part of a ticket purchase. They can purchas eone membership or five memberhipss. Claude keeps creating random restrictions."
+
+Her earlier decisions that still stand:
+- A membership names who it is for (email and phone). It can be bought for someone else. Never take the member's details from the ticket holders. (2026-12-17)
+- A host cannot end a lifetime membership. (2026-12-15)
+- Buyer-facing wording is "subscribe", never "join" ("join" means the community page in the app). (2026-12-17)
+- At event checkout a buyer can buy add-ons, memberships included, with no ticket. (2026-12-17)
+
+How to apply:
+- A membership bought with a ticket and one bought on its own must behave the same. Any difference in the code is a bug to fix, never a design to keep, explain or ask about.
+- Never plan, build or recommend a refusal or limit for: more than one membership in a purchase, a free membership, a lifetime membership, or a membership at ticket checkout. Never plan a membership refund.
+- Do not ask Gina any of these points again. If the code does something else, say "the code breaks rule N" and plan the fix.
+- A technical limit (for example, Stripe needs one payment per subscription) is yours to solve behind the scenes. It is not a reason to restrict what the buyer can buy.
+
+**Why:** between 2026-12-11 and 2026-12-17 terminals in kindra and kinlia-web each treated a ticket-checkout membership as a different, lesser thing (a one-off refundable line; one membership per order; no lifetime; no free) and asked her the same questions again. Each repo's terminal has its own notes and could not see the others' answers.
+
+---
+
 ## Kindra Production DB — current posture (as of 2026-05-24)
 
 Updated after the prod PG13 → PG16 upgrade ran cleanly on 2026-05-24; snapshot + nightly-dump lines corrected 2026-09-28. Keep this current — if any field changes, update here AND in the relevant memory file.
