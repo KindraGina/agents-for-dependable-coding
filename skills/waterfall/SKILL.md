@@ -90,5 +90,5 @@ A plan stops at any of the cascade's sanctioned stops (finalize stuck or at its 
 - **One branch, one folder, one plan at a time.** Never run two plans of the same waterfall at once: they share the folder, and later plans are checked against earlier plans' commits.
 - **Never push or open the pull request before Step 4, and never merge at all.** Step 4 pushes once and opens one pull request into the staging branch without asking.
 - **The status file is always current.** If you were interrupted, the status file alone must be enough to resume.
-- **Plain-language reporting**, exactly as in `skills/cascade/SKILL.md`.
+- **Plain-language reporting**, exactly as in `skills/cascade/SKILL.md`, including its no-shorthand rule: every message, and every section of the Final Report, must make sense to someone who remembers nothing from this terminal ("A message for the human stands on its own" in `~/CLAUDE.md`).
 - **Authorization covers only this waterfall.** The home CLAUDE.md exception for `/waterfall` covers the cascade stages for the plans in this run and the local commits between them. It also covers the one push and the one pull request into the staging branch at Step 4. It never covers merging, and nothing after the final summary.

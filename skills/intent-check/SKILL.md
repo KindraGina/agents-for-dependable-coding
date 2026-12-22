@@ -74,6 +74,8 @@ Beyond the promise list, look for:
 ### Step 5: Report in plain language
 The owner is not technical. No jargon, no code in the summary, and no multiple-choice questions.
 
+No shorthand either. Write every line in full sentences for someone who remembers nothing from this terminal, per "A message for the human stands on its own" in `~/CLAUDE.md`. "One plain line each" below means one point per line, not a clipped line: say what the thing is as a real person sees it on the screen, name who the people are the first time, and put pull request and file references last. For every shortfall and open decision, say what it is about, what a person would see, what the owner does about it, and whether it can wait. (Owner, 2026-12-22: "There should be no shorthand. Things need to be explained very simply and clearly.")
+
 ```
 ## Does it solve the problem?
 <Yes / No, not yet, plus one or two plain sentences on why. "Yes" only if the human's sentence is true for a real person once this is on staging. A correct step that changes nothing for people is "No, not yet", followed by exactly what is still missing.>

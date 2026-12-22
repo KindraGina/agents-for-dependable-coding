@@ -89,6 +89,43 @@ and refused the rest: a second membership, a free one, a lifetime one. Each refu
 sentence and a test, a checker added one mid-run, and a code comment credited "ONE membership" to
 her. Every reviewer compared the code to the plan; none compared the plan to her words.
 
+### A message for the human stands on its own (owner approved 2026-12-22)
+
+Gina, 2026-12-22: "i need to very clearly understand what is going on when i write /wrap or
+after a /cascade or /quick runs or /intent-check. When the skills are clearly writing messages
+for ME. There should be no shorthand. Things need to be explained very simply and clearly."
+
+**A message for the human must make sense to someone who remembers nothing from this terminal.**
+This covers every message written for the human to read or act on: `/wrap`, `/next`, the reports
+that end `/quick`, `/cascade`, `/cascade-light` and `/waterfall`, `/intent-check`, any question,
+and Work Board cards.
+
+- Write full sentences. No clipped labels such as "Blocked:".
+- Anything that asks the human to do something says, in this order:
+  - what this is about, as a real person would see it on the screen;
+  - why it is not done yet;
+  - exactly what they do, as steps;
+  - what Claude does after that;
+  - whether it can wait, and what happens if it does.
+- The first time a kind of person is named, say who that is ("someone added as a host on one
+  event who is not a leader of the community").
+- Pull request and checklist numbers go last, as a reference, and never carry the meaning.
+- Say plainly what you don't know.
+- Clear beats short. The test: could an intern who has never seen this terminal do it without
+  asking a question?
+
+Where a skill's own instructions ask for brevity ("one line", "keep it brief"), this rule wins
+for anything the human has to understand or act on.
+
+**Why (kinlia-web Orders refund work, 2026-12-22):** a `/wrap` item read: "Blocked: Chrome is
+signed in to staging as a leader, who is allowed to refund. You: sign Chrome in to staging as an
+event organizer of a TEST community who is not a leader, then reply "do 1"... (#304, check
+3.384)". Her reply: "i have no idae what this mean". It had no technical words; it assumed she
+remembered the whole conversation. The terminal's second try (what this is about, why it could
+not be checked, what is needed, what is not known, whether it can wait) was clear. `/wrap` had
+asked for "one short sentence of detail" and "Keep it brief", and its own sample answer was
+written the same clipped way.
+
 ### Plan Mode — Do NOT auto-exit
 
 **Before calling ExitPlanMode, always explain in plain text WHY you want to exit plan mode.** For example: "The plan is written and ready for your review — I'd like to present it for approval. After you approve, I will NOT start coding until you explicitly say 'start implementing' or similar."

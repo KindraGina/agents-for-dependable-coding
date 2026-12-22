@@ -170,43 +170,81 @@ Another terminal's work is left out unless it needs the owner. If it does, check
 requests on GitHub first (what that terminal was waiting for may already be done), then put it
 under "Waiting on you" with the exact reply to paste and which terminal to paste it in.
 
-How to write each item:
+How to write each item. **Write for someone who remembers nothing from this terminal**: the
+owner reads this days later, between other work, and the rule "A message for the human stands on
+its own" in `~/CLAUDE.md` applies to every item. Full sentences, no shorthand.
 
-- One job per item, and it OPENS with the action in bold: **who: verb + thing**. "Who" is
-  "You", "Claude" (a terminal can do it once told to) or a named person. Then one short sentence
-  of detail. A topic or a status ("Partial refund screen: built and on staging") is not an action.
+- One job per item, and it OPENS with the action in bold, as a full sentence: **who: verb +
+  thing**. "Who" is "You", "Claude" (a terminal can do it once told to) or a named person. A
+  topic or a status ("Partial refund screen: built and on staging") is not an action.
 - The action must be something a person could start right now without asking what it means. Not
   "follow up on", "look into" or "needs attention": say what to open, run, decide or send.
-- If Claude can do it from this terminal, end with: Reply "do 2" and I'll do it. If it belongs in
-  another repo, give the exact line to paste and which repo's terminal to paste it in.
+- Under the bold line, every item that needs the owner (to act, reply, paste or sign in) has
+  these parts, each a labelled line of full sentences, in this order:
+  - **What this is about:** the feature or problem as a real person sees it on the screen. Say
+    who the people are the first time ("someone added as a host on one event who is not a leader
+    of the community"), and quote the words they should see.
+  - **Why it is not done:** what was tried and what stood in the way. Never the label
+    "Blocked:". Say what it is waiting for.
+  - **What you do:** numbered steps: where, who to sign in as, what to click, what they should
+    see. If a step may not be possible (a login that may not exist), say so and give the easiest
+    way round it.
+  - **What I do then:** what Claude does once they reply, and what it will not do (for example
+    "close the window without refunding anything").
+  - **Can it wait:** yes or no, and what happens in the meantime.
+  - **What I don't know:** only when there is something.
+- An item Claude can do alone needs only the bold line, one or two sentences saying what it is
+  and why it is still open, and: Reply "do 2" and I'll do it.
+- If it belongs in another repo, say what the question or job is and why that repo has to answer
+  it, then give the exact line to paste and which repo's terminal to paste it in.
 - A test Claude can run itself (for example in Chrome on staging) is Claude's, offered the same
   way. Do not leave it for an intern or the owner. Give it to a person only when it needs one,
   such as a real inbox, a phone or a real card, and say why.
-- If it is blocked, open with **Blocked:**, then what it waits for, then the action that follows.
-- A test is written as steps: where, who to sign in as, what to do, and what they should see.
-  Check numbers and pull request numbers go in brackets as a reference, never as the
-  instruction. "Run check 3.384" alone is not allowed; open the checklist and say what the check
-  is. If you cannot find the steps, say so rather than inventing them.
+- Pull request and checklist numbers go on the item's last line as "(For reference: pull request
+  304, checklist line 3.384.)", never inside the instruction. "Run check 3.384" alone is not
+  allowed; open the checklist and say what the check is. If you cannot find the steps, say so
+  rather than inventing them.
+- Never point at something said earlier ("the longer note I gave you earlier", "as above"). Say
+  it again here.
 
 Example:
 
-> **Safe to close. 5 loose ends, all on the board.**
-> **You: 5 things to do: say "do 1" and "do 2", then numbers 3, 4 and 5.**
+> **Safe to close. 4 loose ends, all on the board.**
+> **You: 4 things to do: say "do 1", then numbers 2, 3 and 4.**
 >
 > **Not finished in this terminal**
-> 1. **Claude: open a docs-only pull request for the two partial refund plan notes.** Reply "do 1" and I'll do it.
+> 1. **Claude: put the two partial refund planning notes into a pull request.** While planning partial refunds (refunding one ticket out of several) I wrote two notes. They are saved on GitHub on their own branch, but nobody has been asked to merge them. They change no code. Reply "do 1" and I'll open the pull request for you to merge.
 >
 > **Merged, needs testing**
-> 2. **Claude: test the "You don't have permission" message.** On staging, signed in as an event organizer who isn't a leader, try a refund. The message should appear. (#304, check 3.384) Reply "do 2" and I'll run it.
-> 3. **You: refund the TEST Sticker order with a note typed in.** On staging, then open the buyer's email. The note should be in it. This needs you because I can't open that inbox.
+> 2. **You: sign Chrome in to staging as a host who is not a leader, so I can test the "no permission to refund" sentence.**
+>    - **What this is about:** some people can open the Orders page but are not allowed to refund: someone added as a host on one event who is not a leader of the community. When that person clicks Refund…, the site should now say "You don't have permission to refund this order." That sentence is new, and nobody has seen it on staging yet.
+>    - **Why it is not done:** Chrome on your Mac is signed in to staging as a leader of TEST Claude. A leader is allowed to refund, so the site showed the refund amount and the sentence had no reason to appear. I can't type passwords, so I can't sign in as someone else.
+>    - **What you do:** (1) In Chrome, sign out of staging. (2) Sign in as a person who hosts an event in a TEST community but is not one of its leaders. If you have no login like that, add one of your other test emails as a host on one TEST Claude event, without making it a leader, and sign in as that. (3) Reply "do 2".
+>    - **What I do then:** open a paid order, click Refund…, read what it says, and close the window without refunding anything.
+>    - **Can it wait:** yes. The refund itself is already refused for these people. This only checks that they see the right sentence.
+>    - **What I don't know:** whether a login like that already exists on staging.
+>    - (For reference: pull request 304, checklist line 3.384.)
+> 3. **You: refund the TEST Sticker order and type a note, then check the note reaches the buyer's email.**
+>    - **What this is about:** when a leader refunds an order they can type a note for the buyer. The refund email should include that note.
+>    - **Why it is not done:** it makes a real refund on staging and the email lands in the events inbox, which I can't open.
+>    - **What you do:** (1) Sign in to the staging portal as a leader and open TEST Claude. (2) Go to Orders & ticket holders, then Products, then the TEST Sticker order from Sam G, then Refund…. (3) Pick "The buyer asked for this refund". It should say "Sam G gets back $5.28". (4) Type a note and confirm. A green line starting "Refunded $" should show the same amount. (5) Open the events inbox. The refund email should include your note.
+>    - **Can it wait:** yes. Nothing is broken; this has just not been seen by a person yet.
+>    - (For reference: pull request 293, checklist line 3.337.)
 >
 > **Needs work in another repo**
-> 4. **Claude, in kindra: plan the backend part of hiding the Refund button from people who can't refund.** Paste in a kindra terminal: "Plan the backend part of hiding the Refund button from people who can't refund."
->
-> **Waiting on you**
-> 5. **Blocked:** waiting for the pull request from number 1 to merge. **You: then reply "yes, delete the two partial refund work folders".**
+> 4. **You: ask the kindra terminal whether the Refund button can be hidden from people who can't refund.**
+>    - **What this is about:** today a host who is not a leader still sees the Refund button and is only told no after clicking it. Hiding the button needs the server (the kindra repo) to tell the website, for each order, whether the signed-in person may refund it. This terminal works on the website and cannot change the server.
+>    - **What you do:** open a terminal in the kindra folder and paste: "Read-only, don't build yet: can the ticket and product order lists send a yes/no on each order saying whether the signed-in person may refund it, using the same permission check as the real refund?"
+>    - **Can it wait:** yes. Until then the button shows and the refund is refused with a clear sentence.
 
-Keep it brief: the verdict, the "You:" line, the groups and the one line about cards. Nothing else.
+Do not shorten an item to keep the message brief. The verdict and the "You:" line stay one line
+each; the items take the room they need. After the groups, one line about cards. Nothing else:
+no recap of the work, no praise, no extra sections.
+
+**Why the full sentences (owner, 2026-12-22: "There should be no shorthand. Things need to be
+explained very simply and clearly."):** this section used to say "one short sentence of detail"
+and "Keep it brief", and its sample answer was clipped the same way. A real item written from it
+got the reply "i have no idae what this mean".
 
 **Why the groups (owner asked 2026-12-17):** one flat list mixed work still in progress with
 testing owed on work already merged, and single bullets held several jobs, so the owner could

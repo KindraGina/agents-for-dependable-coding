@@ -105,7 +105,7 @@ Do not merge. Merging is the owner's call, because merging is what deploys stagi
 
 ## Step 7 — The Final Report (short form)
 
-This is the last message of the run, with every heading below, each one to three lines. Use "None." rather than dropping a heading. If a stop came after Step 6 started (a merge clash, a question), send the full report once that is answered and the pull request is open, never a short "it's done" note. It is the short form of the Final Report in Stage 4 of `skills/cascade/SKILL.md`. **Why (2026-12-11, owner request):** runs had stopped ending with a clear overview, and the owner had to ask for the conclusion.
+This is the last message of the run, with every heading below. Use "None." rather than dropping a heading. Write each heading's content in full sentences for someone who remembers nothing from this terminal, per "A message for the human stands on its own" in `~/CLAUDE.md`: no fragments, no shorthand, and as many lines as it takes to be clear. Anything under "Recommendations and decisions for you" or "Staging checks" that needs the human says what it is about, why it is open, the steps, and whether it can wait. Technical details the human does not act on (the commit id, the branch name) stay on the **Plan** and **Saved** lines only. If a stop came after Step 6 started (a merge clash, a question), send the full report once that is answered and the pull request is open, never a short "it's done" note. It is the short form of the Final Report in Stage 4 of `skills/cascade/SKILL.md`. **Why (2026-12-11, owner request):** runs had stopped ending with a clear overview, and the owner had to ask for the conclusion.
 
 ```
 ## /quick Complete: [plan name] — [one everyday sentence: what it fixes or adds]
@@ -134,4 +134,4 @@ Put loose ends on the Kinlia Work Board so this terminal can be closed.
 
 ## Plain language
 
-Every message to the owner is in everyday words: no check numbers, no internal labels, no code unless she asks.
+Every message to the owner is in everyday words and full sentences: no check numbers, no internal labels, no shorthand, no code unless she asks. Each message must make sense to someone who remembers nothing from this terminal; follow "A message for the human stands on its own" in `~/CLAUDE.md`. (Owner, 2026-12-22: "There should be no shorthand. Things need to be explained very simply and clearly.")
