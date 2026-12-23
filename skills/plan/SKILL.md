@@ -37,13 +37,20 @@ Use the Agent tool to launch the `plan-creator` agent:
 ## After the Agent Returns
 
 1. Read the plan file the agent created.
-2. Show the user:
+2. **Run one finalize check before calling the plan ready.** Launch one fresh agent to run `/finalize-plan [plan path]`. This is the rule "A plan is checked before it is handed over" in `~/CLAUDE.md` (owner approved 2026-12-23), and asking for the plan is the permission for this one check.
+   - **NEEDS WORK:** tell the user in plain words what the check found, launch the `plan-creator` again with the findings, and check again. Ask the user about any finding that needs their decision now, while they are here. Every message until the verdict is READY starts "The plan is not ready yet:" and says what is still missing.
+   - **READY:** go on to step 3.
+   - If the user later changes or adds a decision that changes what gets built, the `plan-creator` revises the plan and this check runs again before you hand anything over.
+3. Show the user:
    - Plan file path
    - The `## Summary` section
    - The `## Verified References` section (so the user can see what was verified)
    - Number of files to change
    - Whether tests are included
-3. Ask: "Want to review this plan, run it through the pipeline, or make changes?"
+   - That one finalize check passed, and in which round
+4. Say what you recommend next, in one sentence, and give the one line to paste into a fresh terminal (`/cascade <absolute plan path>`, `/cascade-light <absolute plan path>`, or `/quick ...` for a small change that moves no money). Do not start that run from this terminal.
+
+**Why (2026-12-22, kindra membership-one-subscription):** a planning terminal wrote a plan itself after seven minutes of reading and called it ready. The cascade's first finalize check found 11 mistakes that changed what would be built, and the run spent five and a half hours on the plan before any code was written.
 
 ## Plain-Language Reporting (MANDATORY)
 

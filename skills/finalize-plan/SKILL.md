@@ -41,6 +41,7 @@ Explicit invocation = ONE of:
 - User typed `/finalize-plan` in their current message.
 - User typed "finalize the plan" / "check if the plan is ready" / similar specific phrase.
 - User approved a prior proposal by saying "yes /finalize-plan" — naming the action.
+- A planning terminal is running the check that must pass before it hands a plan over ("A plan is checked before it is handed over" in `~/CLAUDE.md`, owner approved 2026-12-23). The user asking that terminal for a cascade plan is the invocation, for that plan only.
 
 NOT explicit invocation: "continue", "yes", "go ahead", "proceed", "do it" — ambiguous, do not count.
 

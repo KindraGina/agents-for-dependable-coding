@@ -249,6 +249,20 @@ If you proposed running a pipeline and the user replied ambiguously, you must AS
 
 **The terminal that wrote the plan never runs it (2026-12-01):** a conversation that drafted, wrote or edited a plan may not start `/cascade`, `/cascade-light` or `/waterfall` on that plan, even when the owner names the skill ("let's run it in a /waterfall"). It says what it decided, then prints the one line for the owner to paste into a fresh terminal, and stays available for `/intent-check`. `/quick` is the exception: it plans and builds in one terminal by design. **Why:** on 2026-11-29 a planning terminal started a waterfall on a plan it had just rewritten. The reviewers stay independent either way, but the coordinator should not be the plan's author, and the long run condenses the planning conversation that `/intent-check` needs.
 
+**A plan is checked before it is handed over (owner approved 2026-12-23):** Gina, 2026-12-23: "please make this fix", said of this proposal, which is Claude's wording and not hers: "a planning terminal may not say "the plan is ready" or hand you the /cascade line until the plan-creator has written the plan and one finalize check has passed there."
+
+Before a planning terminal says "the plan is ready", or prints a `/cascade`, `/cascade-light` or `/waterfall` line for the human to paste, all of this has happened in that same terminal:
+
+1. **The `plan-creator` agent wrote the plan.** The terminal does not write a cascade plan itself. If it already drafted one, the `plan-creator` rewrites it from the real code. The `plan-creator` hears none of the conversation, so the terminal gives it every decision the human made, in the human's exact words with the date.
+2. **One finalize check has come back READY.** The terminal launches one fresh agent to run `/finalize-plan` on the plan. If the verdict is NEEDS WORK, the terminal tells the human in plain words what was found, has the `plan-creator` fix it, and checks again. A finding that needs the human's decision is asked right there, while the human is in the conversation.
+3. **Nothing that changes what gets built was decided after that READY.** If the human changes or adds such a decision afterwards, the `plan-creator` revises the plan and the finalize check runs again before any line is handed over. (This point is Claude's addition, taken from the incident below.)
+
+Until all three are true, every message about the plan starts "The plan is not ready yet:" and says what is still missing.
+
+Asking a planning terminal for a plan that will go to a cascade is the permission for these two launches (the `plan-creator` and the finalize check) for that plan only. They need no separate "yes /finalize-plan". It is not permission to start the cascade: "The terminal that wrote the plan never runs it" above is unchanged. `/quick` is the exception here too: it plans and builds in one terminal and has no finalize check.
+
+**Why (kindra membership-one-subscription cascade, 2026-12-22):** the planning terminal read the code for seven minutes, wrote the whole plan itself in one save, and told the owner "the plan is ready" four minutes later. The `plan-creator` never ran. The owner then chose a different payment design, the terminal changed the plan with eight edits in about thirty seconds, and the cascade started two minutes after that. The cascade's first finalize check failed 9 of its 12 basic items and found 11 mistakes that changed what would be built; the next five checks found 8, 5, 3, 1 and 1 more. Each round was a full check and a full rewrite by agents that had never heard the conversation. Five and a half hours after the cascade started, no code had been written.
+
 ## Pipeline Agents — Source of Truth
 
 **THE RULE — every custom agent and skill lives in the repo. No exceptions, no list to consult.**
