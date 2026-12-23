@@ -66,6 +66,9 @@ Gina, 2026-12-17, later the same day: "All memberships are subscription.. not MO
 
 Her earlier decisions that still stand:
 - A membership names who it is for (email and phone). It can be bought for someone else. Never take the member's details from the ticket holders. (2026-12-17)
+- Gina, 2026-12-22: "if someone is buying a membership for someone else, they need to provide names , email, phone."
+- Gina, 2026-12-22: "a lifetime membership is a one time payment". Saying so to a host is correct wording, not a break of "all memberships are subscription".
+- Gina, 2026-12-22: "no only Ana can controll the payment". Asked whether Ben, whose monthly membership Ana paid for, may turn it back on after it was cancelled, so that Ana's card is charged again. (Claude's reading, not her words: only the person whose card is charged can undo a cancellation; both can still cancel; on a free one both can undo.)
 - A host cannot end a lifetime membership. (2026-12-15)
 - Buyer-facing wording is "subscribe", never "join" ("join" means the community page in the app). (2026-12-17)
 - At event checkout a buyer can buy add-ons, memberships included, with no ticket. (2026-12-17)
