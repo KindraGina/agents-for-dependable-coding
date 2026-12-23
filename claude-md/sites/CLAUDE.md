@@ -95,6 +95,10 @@ Where the code stood on 2026-12-22 (staging, community 2765): the ticket lists a
 
 Not decided by owner: whether an event organizer sees products, bookings, memberships or donations bought with no ticket at all.
 
+Gina, 2026-12-22, later the same day: "event organizers have email and phone numbers for everyone attending their events.. not everyone in the community."
+
+Where the code stood on 2026-12-22 (kindra `develop` after PR #2185): the code is wrong. An event organizer who is not a leader of the community is still sent every member's email and phone number by the community Members list, and can download paying members' emails and phone numbers. `KindraWeb.OrganizerAuth.authorize_community_access/2`, added that day, lets event organizers into those actions because the plan kept what they could already do. Do not ask her this again; plan the fix (Work Board card `kindra:note:organizer-sees-all-member-contacts`).
+
 ---
 
 ## Kindra Production DB — current posture (as of 2026-05-24)
