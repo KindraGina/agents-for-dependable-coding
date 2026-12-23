@@ -103,6 +103,10 @@ Gina, 2026-12-22, on who sees the contact details of the people running an event
 
 Where the code stood on 2026-12-22 (kindra `develop` after PR #2185, per that day's intent check, which ran the request): the code is wrong. Any signed-in person can fetch another community's event and receive its hosts' emails and its assistants' names, emails and phone numbers. Do not ask her this again; plan the fix (Work Board card `kindra:note:event-team-contacts-open-to-anyone`). Not decided by owner: whether Kinlia staff keep seeing these details.
 
+Gina, 2026-12-23, on whether an event organizer may edit the community's products: "event organizer who is not a community leader should NOT be able to edit the community's products."
+
+Where the code stood on 2026-12-22 (staging, community 2765, seen in the portal): the code is wrong. Signed in as an event organizer of TEST Claude who is not a leader, the portal's products page opened TEST Mug, saved a change, and the change showed on the public community page. Do not ask her this again; plan the fix (Work Board card `kindra:note:organizer-can-edit-products`).
+
 ---
 
 ## Kindra Production DB — current posture (as of 2026-05-24)
