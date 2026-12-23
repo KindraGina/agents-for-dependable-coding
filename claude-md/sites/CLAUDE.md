@@ -105,6 +105,10 @@ Where the code stood on 2026-12-22 (kindra `develop` after PR #2185, per that da
 
 Gina, 2026-12-23, asked "should Kinlia staff still be able to open every community and see these contact details?": "yes they still can." Kinlia staff keep opening every community and keep seeing members', hosts' and assistants' contact details; neither privacy fix above takes that away. Do not ask her this again.
 
+Gina, 2026-12-23, asked "Should a person who is not Kinlia staff, not a leader of the event's community, and not working on the event be stopped from changing that event?": "Yes. Stop anyone who is not Kinlia staff, not a leader of the event's community and not working on the event from changing it."
+
+Where the code stood that day (kindra `develop` after PR #2185): the code is wrong. A leader of any community can change an event in a community they have no part in (`Events.Policy` `:update_event` asks only "does this person lead any community?"; the 2026-12-22 probe changed another community's host and it saved). Do not ask her this again; the fix is planned in kindra `docs/plans/2026-12-23-event-team-contacts-only-for-leaders-and-same-event.md`. (Claude's reading, not her words: this only stops people outside those three groups; it gives nobody inside them anything they could not already do.)
+
 Gina, 2026-12-23, on whether an event organizer may edit the community's products: "event organizer who is not a community leader should NOT be able to edit the community's products."
 
 Where the code stood on 2026-12-22 (staging, community 2765, seen in the portal): the code is wrong. Signed in as an event organizer of TEST Claude who is not a leader, the portal's products page opened TEST Mug, saved a change, and the change showed on the public community page. Do not ask her this again; plan the fix (Work Board card `kindra:note:organizer-can-edit-products`).
