@@ -109,6 +109,12 @@ Gina, 2026-12-23, on whether an event organizer may edit the community's product
 
 Where the code stood on 2026-12-22 (staging, community 2765, seen in the portal): the code is wrong. Signed in as an event organizer of TEST Claude who is not a leader, the portal's products page opened TEST Mug, saved a change, and the change showed on the public community page. Do not ask her this again; plan the fix (Work Board card `kindra:note:organizer-can-edit-products`).
 
+Gina, 2026-12-23, asked "Ben is the host of an event that Ana created. Does Ben get the email and phone of the people who bought tickets to it?" (Ben is an event organizer who is not a leader; Ana is a leader): "yes". Where the code stood that day (kindra `develop`): the code is wrong. An event counts as an organizer's own only if they created it, so a host of someone else's event sees neither its ticket orders nor its buyers' contact details. Do not ask her this again; plan the fix.
+
+Gina, 2026-12-23, on what an event organizer who is not a leader sees of the community's members: "like any member , ben can see on the mobile app all teh community members, and he could see them int ehw ebsite but he can't see their emails and phone numbers. only the email and phone numbers of the people who went to his events." (Her 2026-12-22 sentences above still give him the contact details of the community's leaders and of the others working on the same event.)
+
+Gina, 2026-12-23: "if an organizer has no email, if they try to do things that require an email, they should get a pop-up that tells them they need to update their email." (Some accounts were made with only a phone number.)
+
 Gina, 2026-12-23: "people only sell tickets and products on a community have have claimed." Do not raise unclaimed communities (where buyer replies go to support@, or any other difference) as a gap or a wording problem in anything about selling; TEST Claude being unclaimed is a staging quirk, not a real case.
 
 ---
