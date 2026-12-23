@@ -99,6 +99,10 @@ Gina, 2026-12-22, later the same day: "event organizers have email and phone num
 
 Where the code stood on 2026-12-22 (kindra `develop` after PR #2185): the code is wrong. An event organizer who is not a leader of the community is still sent every member's email and phone number by the community Members list, and can download paying members' emails and phone numbers. `KindraWeb.OrganizerAuth.authorize_community_access/2`, added that day, lets event organizers into those actions because the plan kept what they could already do. Do not ask her this again; plan the fix (Work Board card `kindra:note:organizer-sees-all-member-contacts`).
 
+Gina, 2026-12-22, on who sees the contact details of the people running an event: "The people who can see the email and phone number of event's hosts and assistance are teh community leaders. The event hosts/organizers can see other event organizers and assistance at the same event, same as event assistants.. others working on the same event. Event hosts and organizer and assitance can see contact infor for community leaders so they can contact them."
+
+Where the code stood on 2026-12-22 (kindra `develop` after PR #2185, per that day's intent check, which ran the request): the code is wrong. Any signed-in person can fetch another community's event and receive its hosts' emails and its assistants' names, emails and phone numbers. Do not ask her this again; plan the fix (Work Board card `kindra:note:event-team-contacts-open-to-anyone`). Not decided by owner: whether Kinlia staff keep seeing these details.
+
 ---
 
 ## Kindra Production DB — current posture (as of 2026-05-24)
