@@ -107,6 +107,8 @@ Gina, 2026-12-23, on whether an event organizer may edit the community's product
 
 Where the code stood on 2026-12-22 (staging, community 2765, seen in the portal): the code is wrong. Signed in as an event organizer of TEST Claude who is not a leader, the portal's products page opened TEST Mug, saved a change, and the change showed on the public community page. Do not ask her this again; plan the fix (Work Board card `kindra:note:organizer-can-edit-products`).
 
+Gina, 2026-12-23: "people only sell tickets and products on a community have have claimed." Do not raise unclaimed communities (where buyer replies go to support@, or any other difference) as a gap or a wording problem in anything about selling; TEST Claude being unclaimed is a staging quirk, not a real case.
+
 ---
 
 ## Kindra Production DB — current posture (as of 2026-05-24)
