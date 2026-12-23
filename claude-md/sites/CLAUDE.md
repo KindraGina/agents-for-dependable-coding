@@ -83,6 +83,20 @@ How to apply:
 
 ---
 
+## Kinlia event organizer rules (owner's words, 2026-12-22) — read before any Orders or refund work, in any repo
+
+Gina, 2026-12-22: "event organizer ONLY see ticket orders for their own events"
+
+Gina, 2026-12-22: "if i have the event organizer for an event, i MUST be able to refund tickets."
+
+What this means (Claude's reading, not her words): on the organizer portal's Orders page, a person who is an event organizer and not a leader of the community sees ticket orders only for their own events, and can refund tickets for those events. Anything paid for together with a ticket for someone else's event (an add-on, a membership) belongs to that hidden order and must not show up for them as a row of its own.
+
+Where the code stood on 2026-12-22 (staging, community 2765): the ticket lists already follow the first sentence. The community product order list does not, so the code is wrong there (Work Board card `kindra:note:organizer-sees-other-events-addons`).
+
+Not decided by owner: whether an event organizer sees products, bookings, memberships or donations bought with no ticket at all.
+
+---
+
 ## Kindra Production DB — current posture (as of 2026-05-24)
 
 Updated after the prod PG13 → PG16 upgrade ran cleanly on 2026-05-24; snapshot + nightly-dump lines corrected 2026-09-28. Keep this current — if any field changes, update here AND in the relevant memory file.
