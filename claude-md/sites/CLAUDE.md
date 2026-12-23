@@ -119,6 +119,10 @@ Gina, 2026-12-23, on what an event organizer who is not a leader sees of the com
 
 Gina, 2026-12-23: "if an organizer has no email, if they try to do things that require an email, they should get a pop-up that tells them they need to update their email." (Some accounts were made with only a phone number.)
 
+Gina, 2026-12-23, on adding someone to an event's team: "yes let the organizer add a team member by email or phone number, and ignore capital letters in the email". And: "i thought we already have the bility to add by phone or email."
+
+Where the code stood that day (kindra `develop` at `2906b4e7`, read not run): the code is wrong. Adding a community leader or event host (`LeaderInviteController`) already takes an email or a phone number and ignores capitals. Adding a person to ONE EVENT's team (`new_assistants_have_accounts/1` and `nested_params_ids/1` in the admin `event_controller.ex`) looks them up by exact email only, so someone who signed up with only a phone number can never be added and the organizer is told "No Kinlia account uses X". Do not ask her this again; plan the fix (backend, website and app Team screens together).
+
 Gina, 2026-12-23: "people only sell tickets and products on a community have have claimed." Do not raise unclaimed communities (where buyer replies go to support@, or any other difference) as a gap or a wording problem in anything about selling; TEST Claude being unclaimed is a staging quirk, not a real case.
 
 ---
