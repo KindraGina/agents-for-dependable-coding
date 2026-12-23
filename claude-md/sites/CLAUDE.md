@@ -113,6 +113,18 @@ Gina, 2026-12-23: "people only sell tickets and products on a community have hav
 
 ---
 
+## Kinlia community claim rules (owner's words, 2026-12-22 and 2026-12-23) — read before any claim or "who leads this community" work, in any repo
+
+Gina, 2026-12-22: "Tehre is a difference between someone claiming a community that we set up... so has as a placeholder ginarlevy@gmail.com or bravokim888@gmail.com as the leader.. those are placeholders.. and this is correct. Is someone other than me or her is listed, then that means there already is a leader adn so the response should be different. We can still ask, is this your community? If yes, then say, “This community already has a leader. Are you also part of the leadership team? The leader is _____ . Please ask them to invite you as another leader.”"
+
+Gina, 2026-12-23, asked "Is gina@kindra.life also a placeholder, the same as ginarlevy@gmail.com?": "yes gina@kindra.life is also a placeholder."
+
+Gina, 2026-12-23: "all leaders have names". And: "a community must have a leader". Do not build or ask about a leader with no name or a community with no leader.
+
+What this means (Claude's reading, not her words): a community led only by the three placeholder accounts can be claimed. One a real person leads cannot; the host is told who leads it and to ask for an invite. The list lives in kindra `CommunityClaim` (`@placeholder_leader_emails`); never write a second list. gina@kindra.life is also the account that stands in as creator while a real leader's Stripe is broken (the real leader is then in `original_creator_id`); that community has a real leader.
+
+---
+
 ## Kindra Production DB — current posture (as of 2026-05-24)
 
 Updated after the prod PG13 → PG16 upgrade ran cleanly on 2026-05-24; snapshot + nightly-dump lines corrected 2026-09-28. Keep this current — if any field changes, update here AND in the relevant memory file.
