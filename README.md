@@ -148,7 +148,7 @@ The rules in this system weren't designed theoretically — each one exists beca
 ## Skills (`skills/`)
 
 <!-- BEGIN GENERATED skills -->
-28 skills. This list is built from the skill files on every commit; do not edit it by hand.
+29 skills. This list is built from the skill files on every commit; do not edit it by hand.
 
 ### Build a change, start to finish
 
@@ -210,6 +210,7 @@ The rules in this system weren't designed theoretically — each one exists beca
 |-------|---------------|--------------|
 | [`/explain`](skills/explain/SKILL.md) | `/explain` | Explain what code does line by line so you can understand and learn from it. |
 | [`/my-dna`](skills/my-dna/SKILL.md) | `/my-dna` | Set up your personal DNA - how you like to work and communicate with Claude. |
+| [`/overview`](skills/overview/SKILL.md) | `/overview` | An overview of the work done in this terminal, in plain words - what was asked for, what was done, where each piece stands now, and what is still open. Read-only; changes nothing. |
 | [`/styleguide`](skills/styleguide/SKILL.md) | `/styleguide` | Generate a complete HTML/React styleguide page for your project based on your design preferences. |
 | [`/terminal-color`](skills/terminal-color/SKILL.md) | `/terminal-color <color>` | Change the current macOS Terminal.app window's background color so you can visually distinguish terminals working on different repos / branches / topics. |
 <!-- END GENERATED skills -->
