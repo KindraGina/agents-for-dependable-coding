@@ -101,7 +101,9 @@ Where the code stood on 2026-12-22 (kindra `develop` after PR #2185): the code i
 
 Gina, 2026-12-22, on who sees the contact details of the people running an event: "The people who can see the email and phone number of event's hosts and assistance are teh community leaders. The event hosts/organizers can see other event organizers and assistance at the same event, same as event assistants.. others working on the same event. Event hosts and organizer and assitance can see contact infor for community leaders so they can contact them."
 
-Where the code stood on 2026-12-22 (kindra `develop` after PR #2185, per that day's intent check, which ran the request): the code is wrong. Any signed-in person can fetch another community's event and receive its hosts' emails and its assistants' names, emails and phone numbers. Do not ask her this again; plan the fix (Work Board card `kindra:note:event-team-contacts-open-to-anyone`). Not decided by owner: whether Kinlia staff keep seeing these details.
+Where the code stood on 2026-12-22 (kindra `develop` after PR #2185, per that day's intent check, which ran the request): the code is wrong. Any signed-in person can fetch another community's event and receive its hosts' emails and its assistants' names, emails and phone numbers. Do not ask her this again; plan the fix (Work Board card `kindra:note:event-team-contacts-open-to-anyone`).
+
+Gina, 2026-12-23, asked "should Kinlia staff still be able to open every community and see these contact details?": "yes they still can." Kinlia staff keep opening every community and keep seeing members', hosts' and assistants' contact details; neither privacy fix above takes that away. Do not ask her this again.
 
 Gina, 2026-12-23, on whether an event organizer may edit the community's products: "event organizer who is not a community leader should NOT be able to edit the community's products."
 
