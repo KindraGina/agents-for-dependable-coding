@@ -126,6 +126,32 @@ not be checked, what is needed, what is not known, whether it can wait) was clea
 asked for "one short sentence of detail" and "Keep it brief", and its own sample answer was
 written the same clipped way.
 
+### One piece of work, all its repos, one terminal (owner decided 2026-12-22; NOT BUILT YET)
+
+Gina, 2026-12-22: "I want to stop pasting thing. I want to move to working on three repos at
+once." And: "Now let's move toward doing everything together and not in separate repo." Asked
+whether the paste that starts a run in a fresh terminal should go too: "we can keep the
+/intent-check pasting."
+
+What this means (Claude's reading, not her words): a piece of work that needs the backend
+(kindra), the website (kinlia-web) and the app (KindraApp) is to be planned once and built by
+one run, instead of one plan and one run per repo with her carrying notes between terminals. The
+rule "The terminal that wrote the plan never runs it" (2026-12-01) stays.
+
+**Not built yet.** The plan, build and review skills and agents still enforce one repo per plan
+and per run, and until they are changed a run still stays inside its launch repo. The change is
+planned in `~/claude-pipeline-agents/docs/plans/2026-12-22-cross-repo-plans.md`. Until it ships:
+do not describe one-repo-at-a-time as the intended design or as a limit of the model, and do not
+ask her again whether she wants cross-repo work. When a piece of work needs two repos, say "the
+skills cannot build both halves in one run yet" and plan both halves together, as rule 2 of
+"What the human says is how it works" already requires.
+
+**Why:** notes carried between terminals lost her words (kinlia-web PR #311, 2026-12-15 to
+12-16), and a backend half shipped with no screen using it (kindra PR #2168, 2026-12-14 to
+12-17). The one-repo rule dates from the July 2026 tag-taxonomy incident, where a run edited a
+folder another terminal was using; the fix for that is a private working copy per repo, not one
+repo per run.
+
 ### Plan Mode — Do NOT auto-exit
 
 **Before calling ExitPlanMode, always explain in plain text WHY you want to exit plan mode.** For example: "The plan is written and ready for your review — I'd like to present it for approval. After you approve, I will NOT start coding until you explicitly say 'start implementing' or similar."
