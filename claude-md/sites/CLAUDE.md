@@ -69,6 +69,7 @@ Her earlier decisions that still stand:
 - Gina, 2026-12-22: "if someone is buying a membership for someone else, they need to provide names , email, phone."
 - Gina, 2026-12-22: "a lifetime membership is a one time payment". Saying so to a host is correct wording, not a break of "all memberships are subscription".
 - Gina, 2026-12-22: "no only Ana can controll the payment". Asked whether Ben, whose monthly membership Ana paid for, may turn it back on after it was cancelled, so that Ana's card is charged again. (Claude's reading, not her words: only the person whose card is charged can undo a cancellation; both can still cancel; on a free one both can undo.)
+- Gina, 2026-12-23, on a membership bought with a ticket: "i don't think it is fair for kinlia to keep the extra 30 cents do you? shouldn't the charge be less if they buy it with a ticket?" Then, asked "should I remove that extra, so the buyer pays $65.57 instead of $65.94?" (a $50 ticket and a $10 monthly membership): "yes remove the extra 30 cents". (Claude's reading, not her words: the card's fixed fee is in the price once per payment, for monthly, yearly and lifetime; the first payment with a ticket is therefore a little less than a renewal, and the page shows both amounts; the host still gets the full listed price.)
 - A host cannot end a lifetime membership. (2026-12-15)
 - Buyer-facing wording is "subscribe", never "join" ("join" means the community page in the app). (2026-12-17)
 - At event checkout a buyer can buy add-ons, memberships included, with no ticket. (2026-12-17)
