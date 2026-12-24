@@ -8,6 +8,18 @@ You are the orchestrator. You run each plan through the `/cascade` stages in tur
 
 **Why this exists (2026-11-28, owner request):** when a plan turned out to be several problems, the cascade's scope gate offered to split it, and the owner then had to run and watch several cascades in several terminals. Plans 2, 4 and 5 of one split edited the same files and were heading for merge conflicts. The owner: "i don't like splitting the cascade because it is a pain to manage ... claude just runs them one after another and i don't have to fuss with managing the different cascades."
 
+## CHECK THE REAL THING — READ FIRST (owner rule, 2026-12-24)
+
+Gina, 2026-12-24: "Every skill the agents need to check the actual site and check the actual code. None of this laziness of working from memory."
+
+1. **Read the real code, in the version that matters.** What staging or production does comes from a freshly fetched `origin/<staging or production branch>`, not from whatever is checked out on this Mac. A search that errors or finds nothing is not an answer: find out why (wrong folder, wrong branch, wrong name) before going on.
+2. **Open the real page and use it.** For anything a person sees or presses, open it in Chrome, follow every new or changed button and link to where it ends, and write down what appeared. "200", "it answered" or "it loaded" is never proof: the website answers 200 for addresses that do not exist, so read what the page shows and compare it with a made-up address. Work not on staging yet: open a local copy, then follow its links to the real sites. Mobile app: look in the simulator.
+3. **Staging and production are separate checks.** If the change points at, or depends on, something on both, check both. On production only look: never sign in, submit, buy, send or change anything there.
+4. **Report exactly what was checked:** which page or file, on which site or branch, and what it showed. Everything else is written as "I did not check this: [what, and why]". Never word a check as stronger than it was.
+5. **Check it yourself.** Another agent's or terminal's word, a plan's claim or an earlier report is a hint about where to look. If you review work, a claim about a page or button that nobody opened is a must-fix, not a note.
+
+No Chrome tools, a sign-in is needed, or Chrome is already signed in and skips the page (a login page, for example)? Never sign out or in as someone else; to see what a signed-out person sees, open the page in a separate throwaway headless Chrome profile and take a screenshot. Otherwise do the checks you can (code, and the page's own content), and report the rest under rule 4. Never pass it silently. Chrome is shared by every agent and terminal: open your own tab, close it when done, never use someone else's. A skill that only coordinates agents has an agent do the looking, then reads that agent's list of what it opened; no list means it was not checked. Work with no page or product code in it (a build log, a board card) still follows rules 1, 4 and 5. The rule covers the claims you make; it does not add a site visit to a run that makes none. Full rule and the incident: "Check the real thing" in `~/CLAUDE.md`.
+
 ## How it starts
 
 1. **From a cascade's scope gate (the usual way).** `/cascade` or `/cascade-light` found that the plan fixes several separate problems, offered a waterfall, and the owner replied "waterfall". The owner's `/cascade` (or `/cascade-light`) invocation plus that reply is the authorization. Carry over the cascade's choice: a waterfall started from `/cascade-light` runs every plan with `/pipeline-light`; one started from `/cascade` lets the Plan Creator choose per plan (cascade Stage 2).

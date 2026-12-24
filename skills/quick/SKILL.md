@@ -8,6 +8,18 @@ You do this work yourself, in this terminal, from start to finish. The only agen
 
 **Why this exists (2026-11-29 process review):** over five weeks, a typical fix was 20 to 700 lines of app code, but it travelled with a 1,300 to 6,000 line plan, 25 to 60 agent runs, and 4 to 10 hours of machine work spread over days. An 18-line fix took 27 agent runs. The heavy process stays available for risky work. This is the lane for everything else.
 
+## CHECK THE REAL THING — READ FIRST (owner rule, 2026-12-24)
+
+Gina, 2026-12-24: "Every skill the agents need to check the actual site and check the actual code. None of this laziness of working from memory."
+
+1. **Read the real code, in the version that matters.** What staging or production does comes from a freshly fetched `origin/<staging or production branch>`, not from whatever is checked out on this Mac. A search that errors or finds nothing is not an answer: find out why (wrong folder, wrong branch, wrong name) before going on.
+2. **Open the real page and use it.** For anything a person sees or presses, open it in Chrome, follow every new or changed button and link to where it ends, and write down what appeared. "200", "it answered" or "it loaded" is never proof: the website answers 200 for addresses that do not exist, so read what the page shows and compare it with a made-up address. Work not on staging yet: open a local copy, then follow its links to the real sites. Mobile app: look in the simulator.
+3. **Staging and production are separate checks.** If the change points at, or depends on, something on both, check both. On production only look: never sign in, submit, buy, send or change anything there.
+4. **Report exactly what was checked:** which page or file, on which site or branch, and what it showed. Everything else is written as "I did not check this: [what, and why]". Never word a check as stronger than it was.
+5. **Check it yourself.** Another agent's or terminal's word, a plan's claim or an earlier report is a hint about where to look. If you review work, a claim about a page or button that nobody opened is a must-fix, not a note.
+
+No Chrome tools, a sign-in is needed, or Chrome is already signed in and skips the page (a login page, for example)? Never sign out or in as someone else; to see what a signed-out person sees, open the page in a separate throwaway headless Chrome profile and take a screenshot. Otherwise do the checks you can (code, and the page's own content), and report the rest under rule 4. Never pass it silently. Chrome is shared by every agent and terminal: open your own tab, close it when done, never use someone else's. A skill that only coordinates agents has an agent do the looking, then reads that agent's list of what it opened; no list means it was not checked. Work with no page or product code in it (a build log, a board card) still follows rules 1, 4 and 5. The rule covers the claims you make; it does not add a site visit to a run that makes none. Full rule and the incident: "Check the real thing" in `~/CLAUDE.md`.
+
 ## When NOT to use it — say so and stop
 
 Stop before writing anything and recommend `/cascade-light` or `/cascade` if the change:
@@ -35,7 +47,7 @@ If line 1 is "Nobody" and line 2 needs a coincidence, two people acting at the s
 
 ## Step 2 — One-page plan
 
-Read the real code first: the functions you will change and whoever calls them. Then write `docs/plans/YYYY-MM-DD-<name>.md`, **60 lines at most**, with only these parts:
+Read the real code first: the functions you will change and whoever calls them. Open the real page this is about, as it is on staging today, and every page a new button or link will lead to, on staging and on production. If the change sends a person to another page, read that page's code too: which step it opens on, and whether it already has an address that opens the right one. Then write `docs/plans/YYYY-MM-DD-<name>.md`, **60 lines at most**, with only these parts:
 
 - **Status** — one line, updated at the end.
 - **The human's words** — what they said about this, exactly as typed, with the date, plus any owner rule in `~/Sites/CLAUDE.md` or `~/CLAUDE.md` for this area. Quotes only. "None. Not decided by owner." if they said nothing. Then one line: "After this change, is the human's sentence true for a real person? Yes / Not yet, because ...".
@@ -74,17 +86,22 @@ Do not stop for plan approval. Stop only if the plan needs a product decision th
 4. Stay inside the plan. If you find a neighbouring bug, add one line to `docs/TODO.md` and leave it.
 5. Follow "What the human says is how it works" in `~/CLAUDE.md`. Where the code disagrees with the human's words, the code is the bug: remove the wrong behavior, and delete or flip the tests that pin it, instead of keeping it beside the new behavior. Never add or keep a refusal, limit or hidden option they did not ask for in the human's own words; if the change cannot work without one, stop and ask them one plain question. Never write "(owner, DATE)" in a comment unless the human's exact words follow.
 
+## Step 3b — Use what you built, before the review
+
+If a person can see or press the change, open it in Chrome from this branch. Follow every new or changed button and link to its end on staging and on production, and ask whether the person who just did the step before would want to land there. Add a **What I opened** list to the plan, one line each: the address, which site, and what it showed. A line that only says it answered or loaded does not count. Anything you could not open goes in the list as "I did not check this", with the reason. If a later fix changes a screen, look at it again.
+
 ## Step 4 — One review, one round
 
-Launch **one** fresh `general-purpose` agent. Give it the plan path and tell it to read `git diff` against the staging branch and answer four questions, with a file and line for each finding:
+Launch **one** fresh `general-purpose` agent. Give it the plan path and tell it to read `git diff` against the staging branch and answer six questions, with a file and line (or the address opened) for each finding:
 
 1. Does the code do what the plan says, and nothing more?
 2. Does it break anyone who calls the changed code?
 3. Would each new test fail if the fix were removed?
 4. Is anything here unsafe for real users on an ordinary day?
 5. Read the plan's "The human's words". List every message in the diff that tells a person they cannot buy or do something, every limit or silent drop, and every comment that credits the owner. Each one must match the human's quoted words exactly. One that does not is a must-fix. So is any old behavior the human's words call wrong that the diff keeps.
+6. Is each line of the plan's "What I opened" list true? Open those pages yourself, press the new or changed buttons, and read the code of the page each one leads to on the staging and production branches. A button that ends on a missing, generic or wrong page, a claim that does not hold, or a page nobody opened is a must-fix. End with the list of what you opened and what it showed.
 
-It reports **must-fix** items only, in plain sentences, and writes no file. It does not run the full test suite. Fix the must-fix items. A question-5 item is fixed by removing the limit or making the case work, never by rewording the comment. There is no second review round. Mention what you fixed in the final summary.
+It reports **must-fix** items only, plus that list, in plain sentences, and writes no file. It does not run the full test suite. Fix the must-fix items. A question-5 item is fixed by removing the limit or making the case work, never by rewording the comment. There is no second review round. Mention what you fixed in the final summary.
 
 ## Step 5 — One full test run
 
@@ -118,6 +135,7 @@ This is the last message of the run, with every heading below. Use "None." rathe
 **Planned vs. done:** [each plan step: done / done differently (why) / not done (why)]
 **Issues that came up:** [the reviewer's must-fix items and how each was fixed; any test failure and what it was]
 **Tests:** full suite [N] tests, [N] failures; [N] new or changed tests
+**What was opened and checked:** [each page and button: which site, what it showed, and whether the reviewer opened it too. Then everything not checked, as "I did not check this: ..., because ..."]
 **Recommendations and decisions for you:** [numbered, each with my recommendation; leftovers and the Work Board card each went to]
 **Staging checks for the interns:** [steps]
 **Lessons:** none, because /quick has no lessons step. [If something in this run should become a lesson, say it in one line and suggest it.]

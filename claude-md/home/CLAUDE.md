@@ -89,6 +89,42 @@ and refused the rest: a second membership, a free one, a lifetime one. Each refu
 sentence and a test, a checker added one mid-run, and a code comment credited "ONE membership" to
 her. Every reviewer compared the code to the plan; none compared the plan to her words.
 
+### Check the real thing (owner approved 2026-12-24)
+
+Gina, 2026-12-24: "Every skill the agents need to check the actual site and check the actual
+code. None of this laziness of working from memory." The five points below are Claude's wording;
+she answered "yes" to a summary of them the same day.
+
+This applies to every terminal, skill and agent that plans, builds, reviews or reports on work:
+
+1. **Read the real code, in the version that matters.** What staging or production does comes
+   from a freshly fetched `origin/<branch>`, not from the copy on this Mac. A search that errors
+   or finds nothing is not an answer: find out why before going on.
+2. **Open the real page and use it.** Follow every new or changed button and link to where it
+   ends, and write down what appeared. "It answered 200" or "it loaded" is never proof: the
+   website answers 200 for addresses that do not exist. For work not on staging yet, open a
+   local copy, then follow its links to the real sites. For the mobile app, use the simulator.
+3. **Staging and production are separate checks.** On production only look: never sign in,
+   submit, buy, send or change anything.
+4. **Report exactly what was checked**: which page or file, on which site or branch, and what it
+   showed. Everything else is written as "I did not check this", with the reason. Never word a
+   check as stronger than it was.
+5. **Check it yourself.** Another agent's word, a plan's claim or an earlier report is only a
+   hint about where to look. A page or button nobody opened is a must-fix for a reviewer.
+
+The short form is the "CHECK THE REAL THING" block near the top of every skill and agent except
+`my-dna`, `styleguide` and `terminal-color`. Keep the copies identical and in step with this
+section.
+
+**Why (kindra PR #2193, 2026-12-23 to 12-24):** a `/quick` run added a "Log in to the organizer
+portal" button. It asked both website addresses for an answer, got 200 twice, and told her "Both
+website addresses loaded when I opened them." The production website has no organizer pages and
+gives the same generic page for a made-up address. On staging the button opened the phone-number
+step, for someone who had just set an email password, though `?method=email` opens the email form.
+The search for the login page's code had failed in the wrong folder and was never followed up. The
+pull request truthfully said "Seen in a browser": the page was looked at, and the button's
+destination never was. The one reviewer found no must-fix items.
+
 ### A message for the human stands on its own (owner approved 2026-12-22)
 
 Gina, 2026-12-22: "i need to very clearly understand what is going on when i write /wrap or
@@ -221,9 +257,11 @@ any terminal that adds work to a branch by hand.
    parts, merges the staging branch into its own branch at the start of each part (in its own
    worktree, never a shared checkout), so the reviewers see the code as it will be on
    staging. A clash is a stop: say which files and wait.
-5. **Look at it in a browser once.** When the change alters what a person sees, the run
-   opens the changed screen once (local dev server against the staging API, with the Chrome
-   tools) before calling the pull request ready, and says in the summary what it looked at.
+5. **Look at it in a browser, and use it.** When the change alters what a person sees, the run
+   opens the changed screen (local dev server against the staging API, with the Chrome
+   tools) before calling the pull request ready, follows every new or changed button and link
+   to where it ends on staging and on production ("Check the real thing" above), and says in
+   the summary what it opened and what each one showed.
    If it could not look, the pull request's first line and the summary both say "Not seen in
    a browser yet", and the report does not call the pull request ready.
 
