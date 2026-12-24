@@ -162,6 +162,16 @@ What this means (Claude's reading, not her words): a community led only by the t
 
 ---
 
+## Kinlia "host has no Stripe" rules (owner's words, 2026-12-14 to 2026-12-23) — read before any Stripe-account or "switch to Kinlia" work, in any repo
+
+Gina, 2026-12-14: "If the host has no stripe, it defaults to kinlia, liek with tickets". 2026-12-17, asked whether products, services and community-page memberships should also move to Kinlia's Stripe account when a host's account is broken: "yes agree with this" (not built yet; Work Board card `kindra:note:products-switch-to-kinlia-stripe`).
+
+Gina, 2026-12-23, asked "should the switch to Kinlia's Stripe account for hosts without Stripe also happen for events where every ticket is free?": "no to this". Do not ask her this again.
+
+Where the code stood that day (kindra, `WebsiteTicketing.ensure_stripe_connected/1`, read that day): the code is wrong. Opening the ticket page of any event in a community with no working Stripe, a free one included, emails the leaders and makes gina@kindra.life the community's creator; nothing checks whether the event has anything to pay for. Plan the fix (Work Board card `kindra:note:free-event-no-stripe-switch`). Not decided by owner: a free event that also offers a paid add-on (a paid membership, for example), where money does move.
+
+---
+
 ## Kindra Production DB — current posture (as of 2026-05-24)
 
 Updated after the prod PG13 → PG16 upgrade ran cleanly on 2026-05-24; snapshot + nightly-dump lines corrected 2026-09-28. Keep this current — if any field changes, update here AND in the relevant memory file.
