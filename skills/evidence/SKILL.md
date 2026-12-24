@@ -1,5 +1,5 @@
 ---
-description: Audit the most recent cause claim in this conversation. Every "the reason is / because / it happened when" sentence must be backed by checkable evidence or rewritten as a hypothesis or "I don't know yet". Also checks whether the session asked the user what they did before the bug, and whether any fix was started before approval. Fires automatically on bug-report prompts via the UserPromptSubmit hook; run /evidence manually when a cause is stated later in a conversation.
+description: Audit the most recent cause claim in this conversation. Every "the reason is / because / it happened when" sentence must be backed by checkable evidence or rewritten as a hypothesis or "I don't know yet". Also checks whether the session asked the user what they did before the bug, and whether any fix was started before approval. Nothing triggers it automatically: the session follows it whenever it is about to explain why something went wrong, and the user can type /evidence at any time.
 ---
 
 # Evidence — No Cause Without Proof
@@ -10,29 +10,31 @@ can check.
 
 ## When this runs
 
-- **Automatically, after asking (since 2026-12-24):** when a prompt looks like a bug report
-  ("what happened to", "why is", "missing", "not showing", "broken", "disappeared",
-  "doesn't work", "stopped working"), the `evidence-trigger.sh` UserPromptSubmit hook does
-  not assume it is one. It tells the session to answer what was asked and then ask the
-  user, in full words, **"Are you reporting a bug? Please answer yes or no."** Only a yes
-  injects this skill. A no, or any other reply, drops it.
+- **By the session's own judgment:** whenever you are about to tell the user why something
+  went wrong (a screen, a build, a test, a run that stopped), follow the steps below first.
+  The rule that requires this is `~/Sites/CLAUDE.md`, Bug Investigation Checklist item 8,
+  which every terminal reads when it starts. You decide whether the user is describing a
+  problem by reading what they wrote. A pasted report, a question about progress ("why is
+  it taking so long?") or a command such as `/intent-check` is not a bug report.
 - **Manually:** the user types `/evidence` at any point after a cause has been stated.
-- **Enforced:** from the moment the question is due until the user answers, and after a yes
-  until their next message, `hooks/evidence-edit-guard.sh` (PreToolUse Edit|Write) denies
-  edits to app code (`src/`, `lib/`, `app/`, `components/`, `pages/`, `config/`, `test/`)
-  made by the **main conversation**. Docs, plans and memory stay editable.
-- **A running build is never frozen.** Edits made by background agents (a plan-coder in a
-  cascade, for example) are not denied, in either state. When the question is due during a
-  run, ask it and keep the run going; never tell the user the run is paused for it.
-- Limits: Bash edits are not covered, and nothing stops a main conversation handing a
-  guessed fix to an agent. Do not do either.
-- Test: `bash ~/claude-pipeline-agents/tests/evidence-hooks-test.sh`
+- **Never ask the user "Are you reporting a bug?"**, and never hold up or pause any work
+  to find out. If you truly cannot tell what they are asking, answer the question they
+  asked.
+- **No fix before approval.** Nothing blocks the edit any more, so this is on you: do not
+  write, commit, push or open a pull request for a fix, and do not hand a fix to an agent,
+  until the cause is Verified below and the user has approved the approach.
 
-**Why it asks first (2026-12-23, kindra membership cascade):** the owner typed "why is it
-taking so long?" during a build. The word list read it as a bug report, the plan-coder's
-edit was refused, and the run sat about three hours; "omg.. why did you stop working?"
-then set it off again. It was the third stall of this kind (2026-11-09, 2026-12-10). Owner,
-2026-12-24: "It sahould ask me.. is there a bug or something. to confirm a bug report."
+**Why there is no automatic check (removed 2026-12-24):** from 2026-10-07 a script scanned
+every message for wording that often means a bug ("why is", "missing", "broken") and
+refused code edits until the user's next message. It could not tell a bug report from an
+ordinary question. It stalled builds three times (2026-11-09; 2026-12-10; and 2026-12-23,
+when "why is it taking so long?" left a kindra cascade idle about three hours). It was
+changed on 2026-12-24 to ask "Are you reporting a bug?" first, and the same day it asked
+that twice in a row in a terminal doing an intent check: once about a pasted report and
+once about "why did you ask that question?". Owner, 2026-12-24: "Please remove this bug
+checker. it is just wasting time and causing false alarms." Do not rebuild a word-list
+check. `hooks/evidence-trigger.sh` and `hooks/evidence-edit-guard.sh` are empty scripts
+kept only so terminals that still call them see no error.
 
 ## Instructions
 

@@ -236,7 +236,7 @@ This repo is the **one official copy** of these tools. Never copy `skills/`, `ag
    ```bash
    bash ~/claude-pipeline-agents/scripts/setup.sh
    ```
-   It links each skill and agent into `~/.claude/`, links the shared rules to `~/Sites/CLAUDE.md`, and adds the evidence hooks to `~/.claude/settings.json`. Anything already in the way is moved to `~/.claude/setup-backup-<time>/`, never deleted. It is safe to run again.
+   It links each skill and agent into `~/.claude/`, links the shared rules to `~/Sites/CLAUDE.md`, and takes the retired bug-question hooks out of `~/.claude/settings.json` if an earlier setup added them. Anything already in the way is moved to `~/.claude/setup-backup-<time>/`, never deleted. It is safe to run again.
 4. Open a new Claude Code session and type `/` — you should see `/quick`, `/cascade`, `/wrap` and the rest.
 
 **Getting the latest changes** — every few days, and before starting new work:

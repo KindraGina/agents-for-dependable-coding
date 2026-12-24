@@ -85,10 +85,23 @@ path, repo = sys.argv[1], sys.argv[2]
 with open(path) as f:
     s = json.load(f)
 hooks = s.setdefault("hooks", {})
-wanted = [
-    ("UserPromptSubmit", None, f"{repo}/hooks/evidence-trigger.sh", "Evidence check..."),
-    ("PreToolUse", "Edit|Write", f"{repo}/hooks/evidence-edit-guard.sh", "Evidence gate..."),
-]
+# The automatic "Are you reporting a bug?" check was removed on 2026-12-24 (owner: "it is
+# just wasting time and causing false alarms"). Take its two hooks out of a settings file
+# that an earlier run of this script put them in.
+retired = ("/hooks/evidence-trigger.sh", "/hooks/evidence-edit-guard.sh")
+for event in list(hooks):
+    kept_groups = []
+    for g in hooks[event]:
+        before = g.get("hooks", [])
+        after = [h for h in before if not str(h.get("command", "")).endswith(retired)]
+        if len(after) != len(before):
+            print(f"  {event}: removed the retired bug-question check")
+        if after or not before:
+            g["hooks"] = after
+            kept_groups.append(g)
+    hooks[event] = kept_groups
+# No hooks are installed by this script today. Add (event, matcher, command, message) here.
+wanted = []
 for event, matcher, cmd, msg in wanted:
     groups = hooks.setdefault(event, [])
     if any(h.get("command") == cmd for g in groups for h in g.get("hooks", [])):
