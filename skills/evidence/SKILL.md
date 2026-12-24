@@ -10,14 +10,29 @@ can check.
 
 ## When this runs
 
-- **Automatically:** the `evidence-trigger.sh` UserPromptSubmit hook injects this skill
-  when a prompt looks like a bug report ("what happened to", "why is", "missing",
-  "not showing", "broken", "disappeared", "doesn't work", "stopped working").
+- **Automatically, after asking (since 2026-12-24):** when a prompt looks like a bug report
+  ("what happened to", "why is", "missing", "not showing", "broken", "disappeared",
+  "doesn't work", "stopped working"), the `evidence-trigger.sh` UserPromptSubmit hook does
+  not assume it is one. It tells the session to answer what was asked and then ask the
+  user, in full words, **"Are you reporting a bug? Please answer yes or no."** Only a yes
+  injects this skill. A no, or any other reply, drops it.
 - **Manually:** the user types `/evidence` at any point after a cause has been stated.
-- **Enforced:** the same trigger sets a per-session flag; while it is set (until the user's
-  next message), `hooks/evidence-edit-guard.sh` (PreToolUse Edit|Write) denies edits to
-  app code (`src/`, `lib/`, `app/`, `components/`, `pages/`, `config/`, `test/`). Docs,
-  plans and memory stay editable. Limit: Bash edits are not covered.
+- **Enforced:** from the moment the question is due until the user answers, and after a yes
+  until their next message, `hooks/evidence-edit-guard.sh` (PreToolUse Edit|Write) denies
+  edits to app code (`src/`, `lib/`, `app/`, `components/`, `pages/`, `config/`, `test/`)
+  made by the **main conversation**. Docs, plans and memory stay editable.
+- **A running build is never frozen.** Edits made by background agents (a plan-coder in a
+  cascade, for example) are not denied, in either state. When the question is due during a
+  run, ask it and keep the run going; never tell the user the run is paused for it.
+- Limits: Bash edits are not covered, and nothing stops a main conversation handing a
+  guessed fix to an agent. Do not do either.
+- Test: `bash ~/claude-pipeline-agents/tests/evidence-hooks-test.sh`
+
+**Why it asks first (2026-12-23, kindra membership cascade):** the owner typed "why is it
+taking so long?" during a build. The word list read it as a bug report, the plan-coder's
+edit was refused, and the run sat about three hours; "omg.. why did you stop working?"
+then set it off again. It was the third stall of this kind (2026-11-09, 2026-12-10). Owner,
+2026-12-24: "It sahould ask me.. is there a bug or something. to confirm a bug report."
 
 ## Instructions
 
