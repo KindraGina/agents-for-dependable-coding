@@ -169,7 +169,7 @@ The rules in this system weren't designed theoretically — each one exists beca
 | [`/plan`](skills/plan/SKILL.md) | `/plan` | Create an implementation plan using the plan-creator agent with strict verified references. Use when you want a formal plan that will go through the pipeline. |
 | [`/finalize-plan`](skills/finalize-plan/SKILL.md) | `/finalize-plan [path to plan file]` | Pre-pipeline gate. Run this AFTER drafting a plan but BEFORE running /pipeline or /pipeline-light. Verifies the plan is comprehensive, every code reference has pasted grep/read evidence, no internal contradictions, no cross-repo bleed, and tests are specific. |
 | [`/review-plan`](skills/review-plan/SKILL.md) | `/review-plan` | Run iterative review loops on an existing plan with the human in the loop. Reviews the plan, shows you the feedback, and you decide what to change before each next round. |
-| [`/intent-check`](skills/intent-check/SKILL.md) | `/intent-check [path to plan file]` | Run in the ORIGINAL planning terminal after /cascade or /cascade-light finishes in another terminal. Checks the finished work against everything said in this planning conversation. Does it actually solve the problem we discussed? |
+| [`/intent-check`](skills/intent-check/SKILL.md) | `/intent-check [path to plan file]` | Run in the terminal that WROTE the plan, after /cascade, /cascade-light, /waterfall or /quick has built it, whether that ran in another terminal or (for /quick) in this same one. Checks the finished work against everything said in this planning conversation. |
 
 ### Code review and checking
 

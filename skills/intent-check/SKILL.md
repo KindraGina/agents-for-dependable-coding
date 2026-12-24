@@ -1,6 +1,6 @@
 ---
 name: intent-check
-description: Run in the ORIGINAL planning terminal after /cascade or /cascade-light finishes in another terminal. Checks the finished work against everything said in this planning conversation. Does it actually solve the problem we discussed? Is anything we talked about missing from the plan or the code? It does not defend the plan; it looks for where the work falls short. Read-only. Usage - /intent-check [path to plan file]
+description: Run in the terminal that WROTE the plan, after /cascade, /cascade-light, /waterfall or /quick has built it, whether that ran in another terminal or (for /quick) in this same one. Checks the finished work against everything said in this planning conversation. Does it actually solve the problem we discussed? Is anything we talked about missing from the plan or the code? It does not defend the plan; it looks for where the work falls short. Read-only. Usage - /intent-check [path to plan file]
 ---
 
 # /intent-check: Does the finished work solve what we discussed?
@@ -9,8 +9,12 @@ description: Run in the ORIGINAL planning terminal after /cascade or /cascade-li
 
 The owner's workflow:
 1. Discuss an issue and write a plan in one terminal (the planning session).
-2. Run `/cascade` or `/cascade-light` on that plan in a second terminal.
+2. Run `/cascade`, `/cascade-light`, `/waterfall` or `/quick` on that plan in a second terminal.
 3. Come back to the planning session and run `/intent-check`.
+
+**A `/quick` that planned and built in this same terminal gets this check too.** (Gina, 2026-12-24: "if that terminal wrote the /quick plan and it is run in the same terminal, i should still run /intent-check.. because it finds things it missed.") You then wrote both the plan and the code, so the cardinal rule below covers your code as well: read the diff again from the files, not from memory of writing it.
+
+**What each run leaves behind:** below, "the cascade" means whichever of the four ran. `/waterfall` has a `-waterfall.md` status file listing several plans; check every plan in it. `/quick` leaves only its one-page plan, the code and its Final Report (in the terminal that ran it), so a missing critique or audit file is normal there, not a finding. If its test counts are not in this conversation or on the pull request, say so.
 
 Every reviewer inside the cascade starts fresh and sees only the plan file and the code. **This session is the only one that heard the whole conversation.** Your job is to use that knowledge to check the result against what the owner actually asked for, not just against what got written down.
 

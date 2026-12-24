@@ -124,7 +124,7 @@ This is the last message of the run, with every heading below. Use "None." rathe
 **Saved:** [committed as <sha>, pushed, pull request <link> into <staging branch>, NOT merged / not saved, because ...]
 ```
 
-Put loose ends on the Kinlia Work Board so this terminal can be closed.
+Put loose ends on the Kinlia Work Board. Then end the report by telling the human the one check left before closing: `/intent-check <absolute plan path>`, typed in the terminal that wrote the plan (this one, unless you were given a plan another terminal wrote). Do not run it yourself.
 
 ## What this skill never does
 

@@ -77,7 +77,48 @@ cd ~/claude-pipeline-agents && git status --short && git log --branches --not --
 
 **"Outside the repo" is a DEFECT, never an explanation.** Do not write "outside this repo, so nothing to commit here" and clear the session — that exact sentence is what let `/cascade-light` sit unbacked from Aug 25 to Sept 15, 2026, alongside `build-app/patterns.md` (every build-failure lesson paid for with burned EAS credits). A new skill that only exists locally is one disk failure from gone, and it is precisely the thing `/wrap` is meant to catch.
 
-### 8. Sort every loose end into one group
+### 8. Is an /intent-check still owed on a plan written here?
+
+Look back through this conversation for every plan this terminal wrote or rewrote that was meant
+to be built with `/cascade`, `/cascade-light`, `/waterfall` or `/quick`. If the conversation was
+summarized, look for plan paths in the summary too. Check each plan on its own.
+
+This includes a `/quick` that planned and built the work in this same terminal: it still needs an
+`/intent-check` here, because the check finds things the build missed. A terminal that only RAN a
+plan another terminal wrote owes nothing; that check belongs to the terminal that wrote the plan.
+
+The check is **done** only if `/intent-check` ran in this conversation after the work was built. A
+`[plan-name]-intent-check.md` file next to the plan helps confirm it. If more was built for that
+plan after the check (a fix for something it found, for example), it is owed again. A plain merge
+of the staging branch does not count as more being built.
+
+The check is **not owed** if the human said they are dropping the plan. Never decide that for them.
+
+If it is owed, find out where the plan stands by looking, not from memory: read the plan's Status
+line, look for its `-critique.md` or `-waterfall.md` file, find its branch with
+`git worktree list`, and look up its pull request with `gh pr list --state all --head <branch>`.
+Then write one item per plan, using the matching "What you do":
+
+- **Not built yet:** give the exact line to paste into a fresh terminal and the folder to open it
+  in, then say to come back to this terminal when it finishes and type
+  `/intent-check <absolute plan path>`. If the plan has not passed its finalize check, the item
+  starts "The plan is not ready yet:" and says what is missing, instead of giving a line to paste.
+- **Being built now:** leave this terminal open, and type `/intent-check <absolute plan path>` here
+  when the other terminal finishes.
+- **Built (merged or not):** type `/intent-check <absolute plan path>` here now.
+- **Cannot tell:** say so, and say what to look for in the other terminal.
+
+This always makes the verdict "Don't close yet", even when everything else is saved and on the
+board. The item goes first under "Not finished in this terminal", and a Work Board card never
+clears it: this terminal is the only place that heard the conversation, and a card cannot hold it.
+
+**Why (Gina, 2026-12-24):** "if it wrote a plan for a cascade or light-cascade or quick or
+waterfall, and it has not been asked yet to do the intent-check on that plan, that that shows up
+when i run /wrap and it says the termianl needs to stay open so it can run the /intent-check."
+And: "if that terminal wrote the /quick plan and it is run in the same terminal, i should still
+run /intent-check.. because it finds things it missed."
+
+### 9. Sort every loose end into one group
 
 First split anything that holds more than one job: a docs pull request, a staging test and a
 folder cleanup are three items, even when they come from the same feature. Then put each item
@@ -112,8 +153,9 @@ gh pr view <number> --repo <owner>/<repo> --json state,mergedAt,baseRefName,url
 
 If the lookup fails, write "merge not confirmed" on that item.
 
-### 9. Put every loose end on the board
+### 10. Put every loose end on the board
 
+An `/intent-check` still owed (check 8) gets no card of its own: it can only be done here.
 For each outstanding thing found in checks 1 to 7, except the "Not from this terminal" group,
 look for its card on the Kinlia Work
 Board by Key (`<repo>:pr:<n>`, `<repo>:branch:<branch>` or `<repo>:note:<slug>`; the full
@@ -143,7 +185,8 @@ The first line is the verdict, and it answers only "can I close this terminal?":
 - **Don't close yet. X thing(s) to deal with first.**
 
 Only these make it "Don't close yet": this terminal's own unsaved, stashed or unpushed work,
-something it started that is still running, or a skill or agent that is not backed up. Testing
+something it started that is still running, a skill or agent that is not backed up, or an
+`/intent-check` still owed on a plan written here (check 8). Testing
 still owed, another repo's work and things waiting on the owner never do. If a board write
 failed, name the items that did not get a card instead of saying "all on the board".
 
@@ -236,6 +279,19 @@ Example:
 >    - **What this is about:** today a host who is not a leader still sees the Refund button and is only told no after clicking it. Hiding the button needs the server (the kindra repo) to tell the website, for each order, whether the signed-in person may refund it. This terminal works on the website and cannot change the server.
 >    - **What you do:** open a terminal in the kindra folder and paste: "Read-only, don't build yet: can the ticket and product order lists send a yes/no on each order saying whether the signed-in person may refund it, using the same permission check as the real refund?"
 >    - **Can it wait:** yes. Until then the button shows and the refund is refused with a clear sentence.
+
+Example of an `/intent-check` still owed:
+
+> **Don't close yet. 1 thing to deal with first.**
+> **You: 1 thing to do: number 1 below.**
+>
+> **Not finished in this terminal**
+> 1. **Don't close yet: You: type the /intent-check line below in this terminal.**
+>    - **What this is about:** in this terminal we planned how a leader refunds one ticket out of several. Another terminal has now built it. `/intent-check` compares what was built with everything you said here.
+>    - **Why it is not done:** the other terminal has finished, but the check has not been run here yet. This is the only terminal that heard our conversation, so if you close it, nobody can do this check.
+>    - **What you do:** type this line here: `/intent-check /Users/you/Sites/kindra/docs/plans/2026-12-20-partial-refunds.md`
+>    - **What I do then:** read what was built and tell you in plain words what matches, what is missing, and what was added that you did not ask for. I won't change any code.
+>    - **Can it wait:** yes, as long as this terminal stays open. It is best done before you merge the pull request.
 
 Do not shorten an item to keep the message brief. The verdict and the "You:" line stay one line
 each; the items take the room they need. After the groups, one line about cards. Nothing else:
