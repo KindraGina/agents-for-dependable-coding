@@ -166,6 +166,21 @@ What this means (Claude's reading, not her words): a community led only by place
 
 ---
 
+## Kinlia announcement rules (owner's words, 2026-12-22 to 2026-12-24) — read before any "Message my community", texting-notice or email-formatting work, in any repo
+
+Settled: do not ask her any of these again. "Claude's reading" is not her words.
+
+- Gina, 2026-12-22, on who a community message can go to: "let's include those in the drop down . So 1) anyone who has ever purchased from this community 2) Active Subscribers (but only if this community has subscribers) 3) People who have joined hte community on the mobile app 4) People who have attended events . Maybe be able to select more than one?" And: "add everyone. Don't add people invited. That is spamming."
+- Gina, 2026-12-22, asked whether "attended" means ticket holders of past events (leaving out refunded tickets) or only people checked in: "Yes agree, ticket holders because many organizers don't do checkins." 2026-12-23: "Correction.. event couns as already happened when the event END time has passed."
+- Gina, 2026-12-23, on people suspended in the app, even if they also bought something: "yes left out of every group."
+- Gina, 2026-12-23, on subscribers who cancelled but have paid time left, and those whose last payment failed and are in the grace period: "are they active, yes or no? sound like these count as active."
+- Gina, 2026-12-23, on who can send: "Announcements? yes just community leaders."
+- Gina, 2026-12-22, on texts: "Where do we ask them about receiving texts? I don't think we do. People can say STOP, yes". 2026-12-23, on a sentence about texts on the invite-link page: "yes i meant yes". On people who bought before that sentence existed: "no one bought already. irrelevant." (Claude's reading: a plain notice under phone boxes, no tick box. The wording is Claude's draft; a lawyer should read it.)
+- Gina, 2026-12-24, asked about two people sharing a phone number or email: "WE ARE NOT CODING AND PLANNING FOR RARE THING. WHEN DO TWO PEOPLE USE THE SAME PHONE NUMBER AND THE SAME EMAIL????????" (Claude's reading: the same email or the same phone is one person, messaged once.)
+- Gina, 2026-12-22, on formatting: "when sending emails through messaging and reminders.. hosts should be able to format the emails. I suggest that if email and text are being sent, then they can format it but the text won't have the formatting and it should note that." (Not planned or built on 2026-12-25; Work Board card `kinlia-web:note:email-formatting`.)
+
+---
+
 ## Kinlia "host has no Stripe" rules (owner's words, 2026-12-14 to 2026-12-23) — read before any Stripe-account or "switch to Kinlia" work, in any repo
 
 Gina, 2026-12-14: "If the host has no stripe, it defaults to kinlia, liek with tickets". 2026-12-17, asked whether products, services and community-page memberships should also move to Kinlia's Stripe account when a host's account is broken: "yes agree with this" (not built yet; Work Board card `kindra:note:products-switch-to-kinlia-stripe`).
