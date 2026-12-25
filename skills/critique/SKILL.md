@@ -91,7 +91,7 @@ In the same directory as the plan, list every file matching:
 - `[plan-name]-verification-audit-r*.md` (post-impl gate)
 - `[plan-name]-final-audit.md` (final audit)
 
-Read each one. Note in working memory:
+Read each one. Read each to its last line: a `## Wording confirm` section added at the end replaces the verdict above it and closes every finding it calls fixed, so report only what is still open at the end of the file (2026-12-24, kinlia-web event visibility section: a critique read 50 of the final audit's 281 lines and reported seven fixed items as open). Note in working memory:
 - What issues each reviewer raised and what severity.
 - What issues escalated across rounds.
 - What issues were dismissed or marked "non-blocking" / "non-issue" / "verified as resolved."
