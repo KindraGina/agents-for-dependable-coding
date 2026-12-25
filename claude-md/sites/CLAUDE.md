@@ -141,6 +141,10 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 21. Tickets and products are only sold on claimed communities. Do not raise unclaimed communities as a gap in anything about selling; TEST Claude being unclaimed is a staging quirk.
 22. Marking an event as "priority" is a Kinlia staff tool for putting events in emails, not something community event organizers or event hosts do. Leave it out of their work (2026-12-25).
 
+**Wanted by Gina on 2026-12-25, not built and not planned (her words are in the owner-words file; read them before planning any of it):** a second kind of event host who is shown on the event page to help with marketing and does not manage the event, with no limit on how many; a "show on event page" tick box for each event host; an "Invite" section on each event, where any kind of event host or a community leader pastes or uploads a list of people to invite by email or text; adding an event host by phone number as well as email, with no account needed first. Not settled by her: the name of the second kind ("Special host" or "Featured Host" were her ideas), and whether the event's creator chooses which event hosts can manage the event.
+
+**Two of her sentences disagree and she has not said which holds:** "The creator on kinlia also always has full access  Can never be removed." (2026-12-25) and rule 5 above (2026-12-23). Do not pick one.
+
 **Not decided by owner:** who may remove an assistant, beyond "an assitant can't remove another assistant" (until she says, the people who may change the event keep removing event assistants, as the code does).
 
 Her newest words, 2026-12-25, answering the three points the first summary listed as open (also saved in the owner-words file):
