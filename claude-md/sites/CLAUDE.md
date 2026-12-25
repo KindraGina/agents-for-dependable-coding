@@ -97,7 +97,7 @@ Every numbered rule is settled. Do not ask her any of them again. If the code do
 Words: an event's "host" and its "event organizer" are the same thing. A person's "own events" are the ones they created or are a host of. "Leaders" are the community's creator and moderators (Claude's reading of "community admins" and "community leaders"); a leader can also be an event's creator.
 
 **Ticket orders**
-1. An event organizer sees ticket orders only for their own events. Something paid for together with a ticket to someone else's event (an add-on, a membership) is part of that hidden order and never shows up for them as a row of its own.
+1. An event organizer sees only the orders for their own events, and that means everything in those orders. They see anything bought along with a ticket to their own event (a T-shirt, a membership). They see nothing from an order for someone else's event: not the tickets, and not the add-ons or memberships bought with them, which must never appear as rows of their own. (Gina answered "okay" to this wording on 2026-12-25.)
 2. They can refund, resend, check in and mark add-ons as shipped or picked up for their own events, and are stopped from doing any of these for anyone else's event.
 3. An event organizer who is not a leader does not see the rows for products, bookings, memberships or donations bought with no ticket. If they click that area they get a pop-up: "Only community leaders manage this. Please ask a community leader to add you as a community leader." (2026-12-25; the pop-up was not built on that day.)
 
