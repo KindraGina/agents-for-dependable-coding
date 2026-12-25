@@ -96,7 +96,7 @@ What this means (Claude's reading, not her words): on the organizer portal's Ord
 
 Where the code stood on 2026-12-22 (staging, community 2765): the ticket lists already follow the first sentence. The community product order list does not, so the code is wrong there (Work Board card `kindra:note:organizer-sees-other-events-addons`).
 
-Not decided by owner: whether an event organizer sees products, bookings, memberships or donations bought with no ticket at all.
+Not decided by owner: whether an event organizer sees the ROWS for products, bookings, memberships or donations bought with no ticket at all. The buyers' and donors' email and phone are settled: not sent (Gina, 2026-12-24, below).
 
 Gina, 2026-12-22, later the same day: "event organizers have email and phone numbers for everyone attending their events.. not everyone in the community."
 
@@ -153,6 +153,14 @@ Where the code stood on 2026-12-22 (staging, community 2765, seen in the portal)
 Gina, 2026-12-23, asked "Ben is the host of an event that Ana created. Does Ben get the email and phone of the people who bought tickets to it?" (Ben is an event organizer who is not a leader; Ana is a leader): "yes". Where the code stood that day (kindra `develop`): the code is wrong. An event counts as an organizer's own only if they created it, so a host of someone else's event sees neither its ticket orders nor its buyers' contact details. Do not ask her this again; plan the fix.
 
 Gina, 2026-12-23, on what an event organizer who is not a leader sees of the community's members: "like any member , ben can see on the mobile app all teh community members, and he could see them int ehw ebsite but he can't see their emails and phone numbers. only the email and phone numbers of the people who went to his events." (Her 2026-12-22 sentences above still give him the contact details of the community's leaders and of the others working on the same event.)
+
+Gina, 2026-12-24, asked "On the Members page, should Ben see the email and phone of his own ticket buyers, as built, or should that page show him no contact details at all? He would still see his buyers' details on the Orders page." (Ben is an event organizer who is not a leader): "ben shouldn't see details of people on members page.. he can access what he needs from the order page." This replaces, for the Members page only, "only the email and phone numbers of the people who went to his events." above. Do not ask her this again. (Claude's reading, not her words: no email or phone on Members for anyone, the leaders and the event team included; their contact details stay on the event's Team screen and Community Basics.)
+
+Gina, 2026-12-24, on the list of invited people: "so Ana invites 50 friends to the community or to an event? If it is an event then ben would see it. if it is the communnity , no." So an event organizer who is not a leader is not sent the email or phone of people invited to the community. Do not ask her this again.
+
+Gina, 2026-12-24, on people who bought a product or donated with no ticket to his events: "so Ben doesn't get that list.. but he should be able to invite the entrie community.. but he can do that via email or text without him actually ahving access to teh actual emails and phon enumber." And, asked "Should Ben be stopped from getting Cara's and Dan's contact details?": "ben shoudl be able to invite them but not have access to their contact details.. what do i mean? Sending an email or text about an event. how is that done? Throught announcements.. but right now only community leaders have access to announcements. I thin that is fine. the community elader can send the invitation or can maek ben a community leader." Do not ask her this again. (Claude's reading, not her words: messaging the whole community stays with leaders; an organizer's messages to the ticket holders of their own events are not changed by this.)
+
+Where the code stood on 2026-12-24 (kindra `develop` at `bc12a0d3`, read not run): the code is wrong on all three. Members and join requests still fill in email and phone for the organizer's ticket buyers, event team and leaders (`kept_contact_emails/2`); the invitations list sends every invited person's email and phone; product lines and donations, and their downloads, send every buyer's and donor's. Plan the fix (Work Board cards `kindra:note:organizer-members-page-no-contacts`, `kindra:note:organizer-sees-invited-peoples-contacts`, `kindra:note:organizer-sees-product-buyers-and-donors-contacts`).
 
 Gina, 2026-12-23: "if an organizer has no email, if they try to do things that require an email, they should get a pop-up that tells them they need to update their email." (Some accounts were made with only a phone number.)
 
