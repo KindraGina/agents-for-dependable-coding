@@ -133,6 +133,7 @@ Words: an event's "host" and its "event organizer" are the same thing. A person'
 19. An event organizer who is not a leader cannot edit the community's products. Messaging the whole community (announcements) stays with leaders; a leader can send the invitation or make the organizer a leader.
 20. An organizer whose account has no email gets a pop-up when they do something that needs one, saying an email is required. The email they give is saved to their account and they are told it is being saved. This needs the server and the website together.
 21. Tickets and products are only sold on claimed communities. Do not raise unclaimed communities as a gap in anything about selling; TEST Claude being unclaimed is a staging quirk.
+22. Marking an event as "priority" is a Kinlia staff tool for putting events in emails, not something organizers do. Leave it out of organizer work (2026-12-25).
 
 **Not decided by owner:** who may remove an assistant, beyond "an assitant can't remove another assistant" (until she says, the people who may change the event keep removing assistants, as the code does).
 
