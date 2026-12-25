@@ -94,48 +94,54 @@ Where the code stood on the day each rule was said is in `~/claude-pipeline-agen
 
 Every numbered rule is settled. Do not ask her any of them again. If the code does something else, the code is wrong: plan the fix. (Gina saw the first version of this summary on 2026-12-25, answered its three open points, and asked Claude to check it against her words for anything missing; she has not confirmed it line by line.)
 
-Words: an event's "host" and its "event organizer" are the same thing. A person's "own events" are the ones they created or are a host of. "Leaders" are the community's creator and moderators (Claude's reading of "community admins" and "community leaders"); a leader can also be an event's creator.
+**The four names (Gina, 2026-12-25: "there are community leader, community event organizers and event hosts and event assistants"). Use exactly these in plans, reports, cards and questions. Never write "community organizer", a bare "organizer" or a bare "host".** What each name means is from her words the same day, in the owner-words file:
+- **Community leader**: leads the community (its creator and moderators, Claude's reading of "community admins").
+- **Community event organizer**: on the community's list of event organizers. Can create events. Manages the events they created.
+- **Event host**: a person added to one single event. Manages that event fully. Cannot create events.
+- **Event assistant**: added to an event to check people in.
+
+In her words dated before 2026-12-25, "event organizer", "host" and "organizer" are used for both of the middle two, and "Event organizers and hosts are the same thing" (2026-12-23) is about what they can do on an event; read each quote by what it describes. In other sections of this file "host" still means the person who runs a community and is Kinlia's customer. The code and the screens still use the old words; renaming them is not planned or built. Below, "their own events" means the events a person created or was added to as an event host, and "the event's creator" is the community event organizer or community leader who created it.
 
 **Ticket orders**
-1. An event organizer sees only the orders for their own events, and that means everything in those orders. They see anything bought along with a ticket to their own event (a T-shirt, a membership). They see nothing from an order for someone else's event: not the tickets, and not the add-ons or memberships bought with them, which must never appear as rows of their own. (Gina answered "okay" to this wording on 2026-12-25.)
+1. A community event organizer or event host sees only the orders for their own events, and that means everything in those orders. They see anything bought along with a ticket to their own event (a T-shirt, a membership). They see nothing from an order for someone else's event: not the tickets, and not the add-ons or memberships bought with them, which must never appear as rows of their own. (Gina, 2026-12-25, to this wording with the older name "event organizer": "okay" and "that rule works".)
 2. They can refund, resend, check in and mark add-ons as shipped or picked up for their own events, and are stopped from doing any of these for anyone else's event.
-3. An event organizer who is not a leader does not see the rows for products, bookings, memberships or donations bought with no ticket. If they click that area they get a pop-up: "Only community leaders manage this. Please ask a community leader to add you as a community leader." (2026-12-25; the pop-up was not built on that day.)
+3. A community event organizer or event host who is not a community leader does not see the rows for products, bookings, memberships or donations bought with no ticket. If they click that area they get a pop-up: "Only community leaders manage this. Please ask a community leader to add you as a community leader." (2026-12-25; the pop-up was not built on that day.)
 
 **Changing an event**
 
-4. Kinlia staff (including a person with the "event admin" staff setting, who can change anything in an event), the community's leaders, the event's creator and its hosts can change an event, including its reminders and text messages. Assistants, event organizers of the same community who do not work on that event, and everyone else cannot.
-5. A creator who is taken off the community's list of event organizers loses all access to the event, unless they are a leader or Kinlia staff. A host who is removed from an event loses access to it.
+4. Kinlia staff (including a person with the "event admin" staff setting, who can change anything in an event), the community's leaders, the event's creator and its event hosts can change an event, including its reminders and text messages. Event assistants, community event organizers who do not work on that event, and everyone else cannot.
+5. A creator who is taken off the community's list of event organizers loses all access to the event, unless they are a community leader or Kinlia staff. An event host who is removed from an event loses access to it.
 
 **The event's team**
 
-6. Only the event's creator, the community's leaders and Kinlia staff can add or remove a host. A host who was added cannot.
-7. Anyone working on an event, assistants included, can add an assistant to it. An organizer cannot add an assistant to an event that is not theirs. An assistant cannot remove another assistant.
+6. Only the event's creator, the community's leaders and Kinlia staff can add or remove an event host. An event host cannot.
+7. Anyone working on an event, event assistants included, can add an event assistant to it. Nobody can add one to an event that is not their own. An event assistant cannot remove another event assistant.
 8. Team members can be added by email or by phone number, ignoring capital letters in the email.
-9. There are two different things, on purpose. An event organizer for the whole community is on the community's list and can create events, and still sees and manages only their own events. A host named on one event manages that event fully but cannot create events. Never put a named host on the community's list, and never treat the two records being separate as a bug.
-10. A person named as a host gets an email saying they were added and need to create an account to log in with their phone number. This must work whether they were added by email or by phone.
-11. In the organizer portal a host of one event can use only: the event section for their event, the ticket and order section for their event, and the product and service section if that event's tickets also sold products or services handed out at the event. The other sections are grayed out, as in the old admin panel at app.kinlia.life.
+9. Community event organizer and event host are two different things, on purpose. A community event organizer can also be added as an event host of someone else's event, and then manages that one too. Never put an event host on the community's list of event organizers, and never treat the two records being separate as a bug.
+10. A person added as an event host gets an email saying they were added and need to create an account to log in with their phone number. This must work whether they were added by email or by phone.
+11. In the organizer portal an event host can use only: the event section for their event, the ticket and order section for their event, and the product and service section if that event's tickets also sold products or services handed out at the event. The other sections are grayed out, as in the old admin panel at app.kinlia.life.
 
-**Assistants**
+**Event assistants**
 
-12. Assistants are there to check people in. They see the tickets and ticket orders of every event they assist, with the buyer's email, phone and payment, whatever else they are in the community. They can download the ticket spreadsheet, for checking people in by hand with no internet (2026-12-25). They should be able to mark add-ons such as a T-shirt as handed out (not built; never treat that refusal as the intended rule).
-13. Assistants cannot change the event, cannot refund, and do not see the overall money collected or earned.
+12. Event assistants are there to check people in. They see the tickets and ticket orders of every event they assist, with the buyer's email, phone and payment, whatever else they are in the community. They can download the ticket spreadsheet, for checking people in by hand with no internet (2026-12-25). They should be able to mark add-ons such as a T-shirt as handed out (not built; never treat that refusal as the intended rule).
+13. Event assistants cannot change the event, cannot refund, and do not see the overall money collected or earned.
 
 **Contact details (email and phone)**
 
-14. Only the community's leaders and Kinlia staff see every member's email and phone. Kinlia staff can open every community and see members', hosts' and assistants' contact details (2026-12-25 settled that her "the only people" sentence includes Kinlia staff).
-15. An event organizer who is not a leader sees the community's members like any member does, in the app and on the website, without their email or phone. They get the email and phone of the ticket buyers of their own events, a host of someone else's event included, on the Orders page only.
-16. That organizer gets no email or phone on the Members page, none for people invited to the community (people invited to their own event they do see), and none for people who bought a product or donated with no ticket.
-17. Leaders see the contact details of every event's hosts and assistants. Organizers and assistants in the same community see each other's, and see the leaders'.
+14. Only the community's leaders and Kinlia staff see every member's email and phone. Kinlia staff can open every community and see members', event hosts' and event assistants' contact details (2026-12-25 settled that her "the only people" sentence includes Kinlia staff).
+15. A community event organizer or event host who is not a community leader sees the community's members like any member does, in the app and on the website, without their email or phone. They get the email and phone of the ticket buyers of their own events, on the Orders page only.
+16. That person gets no email or phone on the Members page, none for people invited to the community (people invited to their own event they do see), and none for people who bought a product or donated with no ticket.
+17. Community leaders see the contact details of every event's creator, event hosts and event assistants. Community event organizers, event hosts and event assistants in the same community see each other's, and see the community leaders'.
 18. An event's private details are seen only by people who help run that event or lead its community (and Kinlia staff, Claude's reading).
 
 **Other**
 
-19. An event organizer who is not a leader cannot edit the community's products. Messaging the whole community (announcements) stays with leaders; a leader can send the invitation or make the organizer a leader.
-20. An organizer whose account has no email gets a pop-up when they do something that needs one, saying an email is required. The email they give is saved to their account and they are told it is being saved. This needs the server and the website together.
+19. A community event organizer or event host who is not a community leader cannot edit the community's products. Messaging the whole community (announcements) stays with community leaders; a leader can send the invitation or make that person a community leader.
+20. A community event organizer or event host whose account has no email gets a pop-up when they do something that needs one, saying an email is required. The email they give is saved to their account and they are told it is being saved. This needs the server and the website together.
 21. Tickets and products are only sold on claimed communities. Do not raise unclaimed communities as a gap in anything about selling; TEST Claude being unclaimed is a staging quirk.
-22. Marking an event as "priority" is a Kinlia staff tool for putting events in emails, not something organizers do. Leave it out of organizer work (2026-12-25).
+22. Marking an event as "priority" is a Kinlia staff tool for putting events in emails, not something community event organizers or event hosts do. Leave it out of their work (2026-12-25).
 
-**Not decided by owner:** who may remove an assistant, beyond "an assitant can't remove another assistant" (until she says, the people who may change the event keep removing assistants, as the code does).
+**Not decided by owner:** who may remove an assistant, beyond "an assitant can't remove another assistant" (until she says, the people who may change the event keep removing event assistants, as the code does).
 
 Her newest words, 2026-12-25, answering the three points the first summary listed as open (also saved in the owner-words file):
 - On whether an organizer sees rows for products, bookings, memberships or donations bought with no ticket: "The answer is no. If they try to click on it, they should get a pop-up that says "Only communiy leaders manage this. pleaes ask a community leader to add you as a community leader." (we probabaly need to code this)"
