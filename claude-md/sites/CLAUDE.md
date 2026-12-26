@@ -58,31 +58,28 @@ If the user has authorized "the upgrade plan" or "the deployment" in conversatio
 
 ---
 
-## Kinlia membership rules (owner's words, 2026-12-17) — read before ANY membership work, in any repo
+## How to read the Kinlia product rules
 
-Gina, 2026-12-17: "1) membership is subscription. 2) membership can be purchase on its own or part of a ticket check out but people are purchasing hte SAME THING whether they buy it on its own or part of ticket. THey are buying a subscription. 3) The subscription might be free or cost money. 4) the Subscription can be monthly, yearly or lifetime 4) Subscriptions can not be refunded. Mnthly and yearly can be cancelled. 5) Someone can purchase numerous membership alone or as part of a ticket purchase. They can purchas eone membership or five memberhipss. Claude keeps creating random restrictions."
+Each Kinlia rules section below is Claude's short summary of what Gina decided. Her exact words, with dates, are in that section's owner-words file in `~/claude-pipeline-agents/claude-md/sites/`. **Read that file in full before planning, building or reviewing anything in its area, and quote her from it, never from the summary.** This applies to every agent as well as the main session. If a summary and her words disagree, her words win: fix the summary. A new decision from her goes into the owner-words file in her exact words with the date, and into the summary as one line. Every numbered rule is settled: do not ask her again. If the code does something else, the code is wrong: plan the fix.
 
-Gina, 2026-12-17, later the same day: "All memberships are subscription.. not MOST. ALL". Never write "most memberships are subscriptions" or describe a second, non-subscription kind of membership. Where the code makes one (a one-off line on a ticket order), call it a bug.
+---
 
-Her earlier decisions that still stand:
-- A membership names who it is for (email and phone). It can be bought for someone else. Never take the member's details from the ticket holders. (2026-12-17)
-- Gina, 2026-12-22: "if someone is buying a membership for someone else, they need to provide names , email, phone."
-- Gina, 2026-12-22: "a lifetime membership is a one time payment". Saying so to a host is correct wording, not a break of "all memberships are subscription".
-- Gina, 2026-12-22: "no only Ana can controll the payment". Asked whether Ben, whose monthly membership Ana paid for, may turn it back on after it was cancelled, so that Ana's card is charged again. (Claude's reading, not her words: only the person whose card is charged can undo a cancellation; both can still cancel; on a free one both can undo.)
-- Gina, 2026-12-23, on a membership bought with a ticket: "i don't think it is fair for kinlia to keep the extra 30 cents do you? shouldn't the charge be less if they buy it with a ticket?" Then, asked "should I remove that extra, so the buyer pays $65.57 instead of $65.94?" (a $50 ticket and a $10 monthly membership): "yes remove the extra 30 cents". (Claude's reading, not her words: the card's fixed fee is in the price once per payment, for monthly, yearly and lifetime; the first payment with a ticket is therefore a little less than a renewal, and the page shows both amounts; the host still gets the full listed price.)
-- Gina, 2026-12-24: ".7% is confirmed." Said after being told a card was open asking her to confirm that membership renewal prices use Stripe's 0.7% Billing rate instead of 0.5% (a $10 monthly membership renews at $11.27 instead of $11.25). Do not ask her this again. (Claude's reading, not her words: the rate is `@stripe_billing_rate_permille` in kindra `price_calculator.ex`. Not confirmed by Stripe: whether it also takes the fee on the first payment of a membership bought with a ticket; Work Board card `kindra:note:first-payment-billing-fee-check`.)
-- Gina, 2026-12-24, asked again to look up the rate in Stripe: "I alredy checked stripe and confirmed the .7% . you shoud have that saved." Kinlia's Stripe rate is settled. Never ask her to check it again, and never write that it is unconfirmed. (She had sent a screenshot of Stripe's dashboard assistant on 2026-12-23 saying "Pay as you go: 0.7% of Billing volume, with no recurring fees.")
-- A host cannot end a lifetime membership. (2026-12-15)
-- Buyer-facing wording is "subscribe", never "join" ("join" means the community page in the app). (2026-12-17)
-- At event checkout a buyer can buy add-ons, memberships included, with no ticket. (2026-12-17)
+## Kinlia membership rules (owner decisions, 2026-12-15 to 2026-12-24) — read before ANY membership work, in any repo
 
-How to apply:
-- A membership bought with a ticket and one bought on its own must behave the same. Any difference in the code is a bug to fix, never a design to keep, explain or ask about.
-- Never plan, build or recommend a refusal or limit for: more than one membership in a purchase, a free membership, a lifetime membership, or a membership at ticket checkout. Never plan a membership refund.
-- Do not ask Gina any of these points again. If the code does something else, say "the code breaks rule N" and plan the fix.
-- A technical limit (for example, Stripe needs one payment per subscription) is yours to solve behind the scenes. It is not a reason to restrict what the buyer can buy.
+Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-membership-rules-owner-words.md`. Read that file in full before any membership work (see "How to read the Kinlia product rules" above).
 
-**Why:** between 2026-12-11 and 2026-12-17 terminals in kindra and kinlia-web each treated a ticket-checkout membership as a different, lesser thing (a one-off refundable line; one membership per order; no lifetime; no free) and asked her the same questions again. Each repo's terminal has its own notes and could not see the others' answers.
+1. Every membership is a subscription. All of them, never "most". There is no second kind; a one-off line on a ticket order is a bug.
+2. A membership bought on its own and one bought at ticket checkout are the same thing and must behave the same. Any difference in the code is a bug, never a design to keep, explain or ask about.
+3. It can be free or paid, and monthly, yearly or lifetime. A lifetime membership is a one-time payment, and saying so to a host is correct.
+4. Memberships are never refunded. Monthly and yearly ones can be cancelled. A host cannot end a lifetime membership.
+5. A buyer can buy any number of memberships in one purchase, alone or with a ticket. At event checkout a buyer can buy add-ons, memberships included, with no ticket.
+6. A membership names who it is for. It can be bought for someone else, and then the buyer gives that person's name, email and phone. Never take the member's details from the ticket holders.
+7. Only the person whose card is charged can turn a cancelled paid membership back on. (Claude's reading: both people can cancel; on a free one both can undo.)
+8. When a membership is bought with a ticket, the card's fixed fee is charged once for the payment, not once per item. (Claude's reading: the first payment is a little less than a renewal, the page shows both amounts, and the host still gets the full listed price.)
+9. Renewal prices use Stripe's 0.7% Billing rate. She confirmed it twice. Never ask her to check it again and never write that it is unconfirmed.
+10. Buyer-facing wording is "subscribe", never "join".
+
+Never plan, build or recommend a refusal or limit for: more than one membership in a purchase, a free membership, a lifetime membership, or a membership at ticket checkout. Never plan a membership refund. A technical limit (for example, Stripe needs one payment per subscription) is yours to solve behind the scenes.
 
 ---
 
@@ -151,51 +148,41 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 
 **Not decided by owner:** who may remove an assistant, beyond "an assitant can't remove another assistant" (until she says, the people who may change the event keep removing event assistants, as the code does).
 
-Her newest words, 2026-12-25, answering the three points the first summary listed as open (also saved in the owner-words file):
-- On whether an organizer sees rows for products, bookings, memberships or donations bought with no ticket: "The answer is no. If they try to click on it, they should get a pop-up that says "Only communiy leaders manage this. pleaes ask a community leader to add you as a community leader." (we probabaly need to code this)"
-- On whether an assistant may download the ticket spreadsheet: "an assitant can downlaod a ticket spreadsheet (ie in case there is no internet and need to check in by hand)"
-- On whether "the only people who should see every member's email and phone number are the community admins" leaves out Kinlia staff: "yes correct this to include kinlia staff."
+---
+
+## Kinlia community claim rules (owner decisions, 2026-12-22 to 2026-12-24) — read before any claim or "who leads this community" work, in any repo
+
+Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-claim-rules-owner-words.md`. Read that file in full before any claim work (see "How to read the Kinlia product rules" above).
+
+1. A community led only by placeholder (stand-in) accounts can be claimed. When the claim is approved, the new person replaces the stand-in and the stand-in is removed.
+2. A community a real person leads cannot be claimed. The site still asks "is this your community?", then says it already has a leader, names the leader, and tells the person to ask for an invitation as another leader.
+3. Which accounts are placeholders is listed in one place only, kindra `CommunityClaim` (`@placeholder_leader_emails`); her words name them. Never write a second list. One of them also stands in as creator while a real leader's Stripe is broken (the real leader is then in `original_creator_id`); that community has a real leader.
+4. Every leader has a name and every community has a leader. Do not build or ask about a leader with no name or a community with no leader.
 
 ---
 
-## Kinlia community claim rules (owner's words, 2026-12-22 and 2026-12-23) — read before any claim or "who leads this community" work, in any repo
+## Kinlia announcement rules (owner decisions, 2026-12-22 to 2026-12-24) — read before any "Message my community", texting-notice or email-formatting work, in any repo
 
-Gina, 2026-12-22: "Tehre is a difference between someone claiming a community that we set up... so has as a placeholder ginarlevy@gmail.com or bravokim888@gmail.com as the leader.. those are placeholders.. and this is correct. Is someone other than me or her is listed, then that means there already is a leader adn so the response should be different. We can still ask, is this your community? If yes, then say, “This community already has a leader. Are you also part of the leadership team? The leader is _____ . Please ask them to invite you as another leader.”"
+Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-announcement-rules-owner-words.md`. Read that file in full before any announcement work (see "How to read the Kinlia product rules" above).
 
-Gina, 2026-12-23, asked "Is gina@kindra.life also a placeholder, the same as ginarlevy@gmail.com?": "yes gina@kindra.life is also a placeholder."
-
-Gina, 2026-12-23: "all leaders have names". And: "a community must have a leader". Do not build or ask about a leader with no name or a community with no leader.
-
-Gina, 2026-12-23: "treat jon@kinlia.com and gina@kinlia.com and gina@kindra.life as not real hosts". The same day she named twelve outside accounts as "stand in people (not real leaders/hosts)" and "yes all these people are not real hosts." (their emails are only in the kindra list named below). And: "yes. jon@kinlia.com is NOT a real host."
-
-Gina, 2026-12-24, on what happens when a claim is approved: "for every placeholder/stand-in, when a new person claims it , they should repalce the stand-in and the stand-in should be removed." Do not ask her this again. (Built in kindra pull request 2184, not merged on 2026-12-24.)
-
-What this means (Claude's reading, not her words): a community led only by placeholder (stand-in) accounts can be claimed. One a real person leads cannot; the host is told who leads it and to ask for an invite. The list lives in kindra `CommunityClaim` (`@placeholder_leader_emails`); never write a second list. gina@kindra.life is also the account that stands in as creator while a real leader's Stripe is broken (the real leader is then in `original_creator_id`); that community has a real leader.
-
----
-
-## Kinlia announcement rules (owner's words, 2026-12-22 to 2026-12-24) — read before any "Message my community", texting-notice or email-formatting work, in any repo
-
-Settled: do not ask her any of these again. "Claude's reading" is not her words.
-
-- Gina, 2026-12-22, on who a community message can go to: "let's include those in the drop down . So 1) anyone who has ever purchased from this community 2) Active Subscribers (but only if this community has subscribers) 3) People who have joined hte community on the mobile app 4) People who have attended events . Maybe be able to select more than one?" And: "add everyone. Don't add people invited. That is spamming."
-- Gina, 2026-12-22, asked whether "attended" means ticket holders of past events (leaving out refunded tickets) or only people checked in: "Yes agree, ticket holders because many organizers don't do checkins." 2026-12-23: "Correction.. event couns as already happened when the event END time has passed."
-- Gina, 2026-12-23, on people suspended in the app, even if they also bought something: "yes left out of every group."
-- Gina, 2026-12-23, on subscribers who cancelled but have paid time left, and those whose last payment failed and are in the grace period: "are they active, yes or no? sound like these count as active."
-- Gina, 2026-12-23, on who can send: "Announcements? yes just community leaders."
-- Gina, 2026-12-22, on texts: "Where do we ask them about receiving texts? I don't think we do. People can say STOP, yes". 2026-12-23, on a sentence about texts on the invite-link page: "yes i meant yes". On people who bought before that sentence existed: "no one bought already. irrelevant." (Claude's reading: a plain notice under phone boxes, no tick box. The wording is Claude's draft; a lawyer should read it.)
-- Gina, 2026-12-24, asked about two people sharing a phone number or email: "WE ARE NOT CODING AND PLANNING FOR RARE THING. WHEN DO TWO PEOPLE USE THE SAME PHONE NUMBER AND THE SAME EMAIL????????" (Claude's reading: the same email or the same phone is one person, messaged once.)
-- Gina, 2026-12-22, on formatting: "when sending emails through messaging and reminders.. hosts should be able to format the emails. I suggest that if email and text are being sent, then they can format it but the text won't have the formatting and it should note that." (Not planned or built on 2026-12-25; Work Board card `kinlia-web:note:email-formatting`.)
+1. Only community leaders send announcements.
+2. The sender picks who gets it, and can pick more than one group: anyone who has ever purchased from the community; active subscribers (offered only if the community has subscribers); people who joined the community on the mobile app; people who attended events; or everyone. People who were only invited are never included ("That is spamming").
+3. "Attended" means ticket holders of events whose END time has passed, leaving out refunded tickets. It does not depend on check-in.
+4. People suspended in the app are left out of every group.
+5. Subscribers who cancelled but have paid time left, and those in the grace period after a failed payment, count as active.
+6. Texts: a plain notice under phone boxes, no tick box, and people can reply STOP. (The notice's wording is Claude's draft; a lawyer should read it.) Nobody bought before the notice existed.
+7. The same email or the same phone number is one person, messaged once. Do not plan for two people sharing them.
+8. Wanted, not planned or built on 2026-12-25: hosts can format the emails sent through messaging and reminders; when a text also goes out it has no formatting, and the screen says so (Work Board card `kinlia-web:note:email-formatting`).
 
 ---
 
-## Kinlia "host has no Stripe" rules (owner's words, 2026-12-14 to 2026-12-23) — read before any Stripe-account or "switch to Kinlia" work, in any repo
+## Kinlia "host has no Stripe" rules (owner decisions, 2026-12-14 to 2026-12-23) — read before any Stripe-account or "switch to Kinlia" work, in any repo
 
-Gina, 2026-12-14: "If the host has no stripe, it defaults to kinlia, liek with tickets". 2026-12-17, asked whether products, services and community-page memberships should also move to Kinlia's Stripe account when a host's account is broken: "yes agree with this" (not built yet; Work Board card `kindra:note:products-switch-to-kinlia-stripe`).
+Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-stripe-fallback-rules-owner-words.md`. Read that file in full before any Stripe-account work (see "How to read the Kinlia product rules" above).
 
-Gina, 2026-12-23, on when that fallback applies: "fall back to kinlia stripe is when they ahve already set up stripe and there is problem. It is not at teh begining.. jsut a fall back later." This is the newer, more exact rule: read the 2026-12-14 sentence through it. (Claude's reading, not her words: a host who has never set up Stripe is rightly told "Connect to Stripe before activating offerings." when switching on a PAID offering, so never report that sentence as a bug, as "not built yet" or as a limit she did not ask for. A FREE offering needs no Stripe; that is separate.) Do not ask her this again.
-
-Gina, 2026-12-23, asked "should the switch to Kinlia's Stripe account for hosts without Stripe also happen for events where every ticket is free?": "no to this". Do not ask her this again. (Work Board card `kindra:note:free-event-no-stripe-switch`.)
+1. When a host who has already set up Stripe has a problem with their account, sales fall back to Kinlia's Stripe account, as tickets do. Products, services and community-page memberships should fall back too (agreed 2026-12-17, not built; Work Board card `kindra:note:products-switch-to-kinlia-stripe`).
+2. The fallback is for later trouble, not for the beginning. A host who has never set up Stripe is rightly told "Connect to Stripe before activating offerings." when switching on a PAID offering; never report that sentence as a bug, as "not built yet" or as a limit she did not ask for. A FREE offering needs no Stripe.
+3. There is no switch to Kinlia's Stripe for an event where every ticket is free.
 
 ---
 
@@ -206,6 +193,8 @@ The production and staging database facts (engine version, instance names, endpo
 ---
 
 # Collaboration
+
+The full story behind a shortened **Why** line in the sections below is in `~/claude-pipeline-agents/claude-md/sites/why-these-rules-exist.md`. Read it when a rule's reason matters to a decision.
 
 ## Instructions
 
@@ -221,7 +210,7 @@ The production and staging database facts (engine version, instance names, endpo
   - **BAD what-ifs (do NOT raise these):** scenarios about things we are NOT building, may never build, and have no plan to build. "What if a future admin form allows bypassing this validation?" Mythical futures — speculation about possible changes nobody has committed to - Wastes time.
   - **RARE TIMING FAILURES ARE BAD WHAT-IFS TOO (owner rule, 2026-11-28).** A crash, timeout or restart partway through a step, two people acting in the same moment (a host edits something in the second a buyer orders), or an outside service dying mid-request: do NOT plan, code, test, or ask the owner about it. Add a one-line entry to the Security section of the repo's `docs/TODO.md` and move on. We build the basic use case and ship. Owner: "We are building for NOTHING RARE."
   - **The test:** can this scenario happen with what is in the repo today and what is planned to ship in the current scope? If yes → real what-if, raise it. 
-  - **"Does it exist?" is a fact to check, not a judgment.** Before building a cutoff, compatibility branch, backfill or refusal only for records already stored (old orders, legacy rows), ask "production, correct?" and paste one read-only count; zero means no guard, plus a release-day recount if the old code can still create them. Equally, "it can't happen" / "we don't build that" is never a reason to defer a test or fix without the pasted code or count that proves it. The same holds for a kind of outside input (a web page format, a partner payload, a webhook shape): before building, testing or warning about it, name one real source that sends it today; code in the repo that parses it is not that proof. Code on the other side that produces it is proof only when this client's real request reaches that code: paste the condition in front of it (a request flag, parameter, env check or feature switch) and the client line that satisfies it, or say no client sends it. (2026-11-19, kindra partial refunds: two refund cutoffs took about seven review rounds; one count showed zero such payments ever, and a "not built today" deferral was false.) (2026-11-28, kindra event time zones: a reviewer took the scraper's UTC-time reader as proof that UTC pages exist; the guard built for them mislabelled real Denver, Arizona and Hawaii imports, the owner knew of no such page, and removing it cost a full review cycle.) (2026-12-10, kinlia-web ticket checkout errors: a plan said kindra sends three membership refusals to the ticket page; the code existed, but only behind a `subscribe_memberships: true` request flag no website or app request sends. Seven finalize rounds and an owner decision rested on it before plan review checked the flag.)
+  - **"Does it exist?" is a fact to check, not a judgment.** Before building a cutoff, compatibility branch, backfill or refusal only for records already stored (old orders, legacy rows), ask "production, correct?" and paste one read-only count; zero means no guard, plus a release-day recount if the old code can still create them. Equally, "it can't happen" / "we don't build that" is never a reason to defer a test or fix without the pasted code or count that proves it. The same holds for a kind of outside input (a web page format, a partner payload, a webhook shape): before building, testing or warning about it, name one real source that sends it today; code in the repo that parses it is not that proof. Code on the other side that produces it is proof only when this client's real request reaches that code: paste the condition in front of it (a request flag, parameter, env check or feature switch) and the client line that satisfies it, or say no client sends it.
   - Do NOT add code, plan items, dependencies, defensive branches, abstractions, or extra dep-array items for mythical-future protection. 
   - Reminder incident (2026-05-18): flagged "what if the backend ever paginates host_offerings" — not planned, not in scope. User: "Plan and code for the best performance today. No planning or coding for hypothetical futures. Realistic what-ifs are good. Hypothetical what-ifs about things we're not building, not good."
 - **NO MULTIPLE-CHOICE QUESTIONS. EVER.** This is the rule the user has had to repeat the most. Every time it happens it costs trust. Do NOT use `AskUserQuestion` to present 2/3/4-option pick-lists. Instead: (a) make the call yourself when you have enough context, (b) ask ONE short open-ended question in plain text when you genuinely need input ("Where are you testing this against?"), or (c) state your recommendation in one sentence and proceed unless told otherwise. The ONLY exception is when the user explicitly types "give me options" in the current turn. 
@@ -262,13 +251,13 @@ Before marking any bug as understood or planning a fix:
    - If the thing used to work, find the commit that broke it: `git log --follow -- <file>`, `git log -S'<token>'`, `git blame`, or `git bisect` — and PASTE the output. Reasoning about what "probably changed" is forbidden; the PR #435 plan reasoned its way to an origin story and it was wrong.
    - State the MECHANISM in one sentence: what that commit changed and why it produces this symptom. The fix must address the mechanism, not the symptom.
    - Ask what ELSE the introducing commit broke the same way (every call site, every sibling screen, every other library in the same batch). One symptom is usually the first-noticed instance, not the only one.
-   - If it never worked, say "never worked" and name the commit that added the feature. Code that never ran has never been checked either: if the fix makes it run, paste what it actually produces (payload, return value, link target) and how each consumer uses that, before choosing it as the fix. The same holds when a fix makes a stored field carry a kind of value it never carried on that path: grep every reader of the field (templates, emails, views, logs) and paste what each one now shows, not just the reader the fix was for (2026-11-23, kindra refund emails: passing the updated order put a bcrypt hash into the field two emails print as "Payment ID", for buyers and for leaders; it took two plan-review rounds to find both). (2026-11-16, kindra manual-event Branch link: the plan revived a never-run `generate_from_url/1` call that mints a link the app cannot route and the website cannot open; three finalize rounds passed it, plan review caught it.)
+   - If it never worked, say "never worked" and name the commit that added the feature. Code that never ran has never been checked either: if the fix makes it run, paste what it actually produces (payload, return value, link target) and how each consumer uses that, before choosing it as the fix. The same holds when a fix makes a stored field carry a kind of value it never carried on that path: grep every reader of the field (templates, emails, views, logs) and paste what each one now shows, not just the reader the fix was for.
    - A library's behavior is everything it does, not just what it does with the props you pass in — origin tracing is how a dropped default gets found (see Dependency Health → Rule 2 addendum).
-   **Why (2026-10-01, KindraApp PR #435, "Forgot Password?" off-center):** the label had been centered until the 2026-07-13 library swap (`8931025c`) replaced `react-native-button` with a hand-written component that dropped the library's default `textAlign: 'center'`, `fontSize: 17`, `fontWeight: '500'`. One `git log` on the file would have found that in a minute. The plan instead reasoned from the current code alone, invented a prop-contract story that fit the symptom, and shipped a wrapper that moved zero pixels — and never asked the real question, which was that fourteen other screens had changed the same day. Tracing the origin is what turns one symptom into the actual defect.
+   **Why:** in October 2026 a plan reasoned its way to the wrong cause of an off-center label. One `git log` would have shown a library swap that changed fourteen other screens the same day (KindraApp PR #435).
 
 8. **State the cause only with evidence; otherwise say "I don't know yet."** A cause must point at code read this session, a log, a live request, or the user's own words — "it works on my fresh load" is one data point, not a diagnosis. Follow `~/.claude/skills/evidence/SKILL.md` before explaining, and write no fix (and hand none to an agent) until the user approves the approach. Nothing checks this for you: you decide from what the human wrote whether they are describing a problem, and you never ask them "Are you reporting a bug?" or pause work to find out.
-   **Why (2026-10-07, kinlia-web Leaders & hosts card):** the session told the owner "your screenshot caught the page before the data loaded" with no evidence, AND had already coded, committed, pushed and opened PR #214 on that guess before she pushed back. The real cause (leaders load only on page mount) took three minutes once she did. Full procedure: `~/.claude/skills/evidence/SKILL.md`.
-   **Why this is a written rule and not an automatic check (2026-12-24):** a script used to scan every message for wording such as "why is" or "missing" and hold code edits until the owner answered. It stalled three builds and questioned her about pasted reports and ordinary questions. Gina, 2026-12-24: "Please remove this bug checker. it is just wasting time and causing false alarms." Do not rebuild it.
+   **Why:** on 2026-10-07 a session told the owner a cause with no evidence, and had already pushed a fix built on that guess. Full procedure: `~/.claude/skills/evidence/SKILL.md`.
+   **Why this is a written rule and not an automatic check:** a script that scanned messages for problem words stalled three builds with false alarms. Gina, 2026-12-24: "Please remove this bug checker. it is just wasting time and causing false alarms." Do not rebuild it.
 
 ## Working Style
 
@@ -284,15 +273,12 @@ Before marking any bug as understood or planning a fix:
 - When debugging, investigate thoroughly rather than trying quick fixes.
 - Prefer reading more context over making assumptions.
 - **In shell commands, write `${VAR}` with braces whenever anything follows the variable — especially a colon.** zsh silently reads `$VAR:r`, `:h`, `:t`, `:e`, `:a`, `:l`, `:u`, `:q` and others as modifiers, with no error: `"$T:ro"` becomes a different path and `"$B:hotfix"` becomes `.otfix`. Write `"${T}:ro"`, `"${B}:hotfix"`.
-  Why (2026-10-10, kindra prospect-show-drop-app-accesses run): two auditors mounted a deliberately broken file with `$T:ro`, Docker mounted it at the wrong path, and both "broken" runs silently tested the unbroken file; the same trap mangled branch names in a plain `git` command.
-- **Every full test run has a time limit, and a run you would wait on gets checked first.** Applies to the main session and every agent.
-  - **Time limit:** wrap every full-suite command in `timeout -k 30s 45m` (inside a kindra Docker run: `bash -lc "timeout -k 30s 45m mix test ..."`; on the Mac, `timeout` is installed). `-k 30s` sends a hard kill 30 seconds after the limit, because a frozen test run can ignore the first stop signal (2026-12-07, kindra come-back emails: `timeout 45m` fired, the test program kept running, and the reviewer had to stop its container by hand and re-run the suite). If it hits the limit, report "the full suite froze after 45 minutes" with the saved log. Do not quietly retry or wait longer. Stay with the run until it ends: a suite that may pass the Bash tool's 10-minute limit can be started in the background, but keep checking its log in the same turn until it prints its summary or the 45-minute limit stops it, and never end your turn while it is still running — an agent that does has returned without its review (2026-11-28, kindra reminders 2 of 3: a test reviewer ended its turn "waiting on background", the run sat about 3 hours at 0.5% CPU, and the review was written only after the orchestrator stopped the containers and redirected it). A single-file run on code broken on purpose needs a limit too, because the break itself can hang the runner: use the same `timeout -k` form with about three times that file's normal run time, and send the output to a log; exit 124 or 137 counts as "the test caught it" only if the log names the failed test, otherwise it is no result, so break the behavior another way (2026-12-24, kinlia-web PR #342: one broken Vitest run hung with no limit, then hung again under a 40-second limit after its test had failed; cause not known).
-  - **Before skipping or waiting because another run is going:** check that the other run is actually working. (1) `docker stats --no-stream <name>`: a working run shows high CPU, a frozen one sits near zero. (2) `docker exec kindra-db-1 psql -U postgres -Atc "select client_addr, max(query_start) from pg_stat_activity where datname='kindra_test' and client_addr is not null group by 1"`: a working run's connections ran a query in the last minute. If the other run has been idle for 10+ minutes, it is frozen. Say so plainly in your report, naming the container and the folder it runs from (`docker inspect -f '{{range .Mounts}}{{.Source}} {{end}}' <name>`), and give the owner the exact `docker stop <name>` command. Never treat a frozen run as a reason to skip your own suite silently. Stop only containers you started yourself: give them a run-specific `--name` and `docker stop` only those names; never stop every container of a shared image such as `kindra-app`, because other sessions on this Mac run their own (2026-12-07, kindra come-back emails: the plan-coder, clearing its own stuck run, stopped every running `kindra-app` container without checking whose they were).
-  Why (2026-11-28): a full `mix test` from the event-reminders worktree froze about 3 minutes in and sat for 9 hours (9 minutes of CPU time, no database query since it started). Every other cascade saw "a full run is in progress" and skipped its own full suite, so the clear-purchase-errors work finished a whole day without one.
+  Why: in October 2026 `$T:ro` silently mounted a test file at the wrong path, so two "broken" runs tested the unbroken file.
+- **Every full test run has a time limit, and a run you would wait on gets checked first.** This applies to the main session and every agent. The exact commands and the incidents are in `~/claude-pipeline-agents/claude-md/sites/test-run-rules.md`: read it before any full test run. In short: wrap every full-suite command in `timeout -k 30s 45m`; if it hits the limit, report that the suite froze, with the saved log, and do not quietly retry or wait longer. Stay with a run until it prints its summary, and never end your turn while it is still running. A single-file run on code broken on purpose needs a limit too. Before skipping or waiting because another run is going, check that it is actually working; one that has been idle for 10 minutes or more is frozen: say so plainly and give the owner the exact `docker stop <name>` command. Stop only containers you started yourself.
 - **Keep shell commands simple enough for Claude Code to check, or it stops the run to ask Gina, even in bypass mode.** This applies to the main session and every agent:
   - A script that deletes anything (`rm`), defines a shell function, loops, or runs more than a few steps: write it to a `.sh` file in the scratchpad with the Write tool, then run `bash <that file>`. Don't pack it into one long line.
   - To write or append to a plan, audit or any other file, use the Write or Edit tool, not a heredoc or Python fed through the shell.
-  Why (2026-11-28, kindra event-reminders and clear-purchase-errors cascades): a verification auditor's one-line mutant runner (a shell function with `rm -rf` of scratch copies) and an implementer's Python-heredoc append to a plan both stopped the cascade with "could not be checked" / "can't rule out a dangerous removal." Both were harmless, and each cost Gina a manual approval mid-run.
+  Why: in November 2026 two harmless one-line scripts each stopped a cascade until Gina approved them by hand.
 
 ## Debugging Rules
 
