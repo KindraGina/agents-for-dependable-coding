@@ -165,7 +165,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-announcement-rules-owner-words.md`. Read that file in full before any announcement work (see "How to read the Kinlia product rules" above).
 
-1. Only community leaders send announcements.
+1. Only community leaders send announcements. Anyone else who tries is told so, and to ask a community leader to send it or to add them as a community leader (2026-12-25; not built on that day).
 2. The sender picks who gets it, and can pick more than one group: anyone who has ever purchased from the community; active subscribers (offered only if the community has subscribers); people who joined the community on the mobile app; people who attended events; or everyone. People who were only invited are never included ("That is spamming").
 3. "Attended" means ticket holders of events whose END time has passed, leaving out refunded tickets. It does not depend on check-in.
 4. People suspended in the app are left out of every group.
@@ -173,7 +173,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 6. Texts: a plain notice under phone boxes, no tick box, and people can reply STOP. (The notice's wording is Claude's draft; a lawyer should read it.) Nobody bought before the notice existed.
 7. The same email or the same phone number is one person, messaged once. Do not plan for two people sharing them.
 8. Wanted, not planned or built on 2026-12-25: hosts can format the emails sent through messaging and reminders; when a text also goes out it has no formatting, and the screen says so (Work Board card `kinlia-web:note:email-formatting`).
-9. The "Unsubscribe" link in a community email stops emails only, never texts: that one community's messages by email. The unsubscribe message must say clearly that it is that community, not all of Kinlia. Tickets, receipts, refunds and password emails still arrive. Event reminder emails get their own separate link; every buyer must be able to opt out of reminder texts and emails. (Decided 2026-12-09 and 2026-12-25; not built on 2026-12-25.)
+9. The "Unsubscribe" link in a community email stops emails only, never texts: that one community's messages by email. The unsubscribe message must say clearly that it is that community, not all of Kinlia. Tickets, receipts, refunds, password emails and messages to an event's ticket holders still arrive (those ticket-holder messages lose their dead "Unsubscribe" link). Event reminder emails get their own separate link; every buyer must be able to opt out of reminder texts and emails. (Decided 2026-12-09 and 2026-12-25; not built on 2026-12-25.)
 10. The Sent list shows one row for every announcement, text-only included, with texts sent, texts failed and emails sent (as event reminders do) and the groups. "Text + Email" sends one message per person, and a sentence under it says each person gets a text, or an email if we can't text them. (Decided 2026-12-25; not built on that day.)
 
 ---
