@@ -199,23 +199,9 @@ Gina, 2026-12-23, asked "should the switch to Kinlia's Stripe account for hosts 
 
 ---
 
-## Kindra Production DB — current posture (as of 2026-05-24)
+## Kindra Production DB — current posture
 
-Updated after the prod PG13 → PG16 upgrade ran cleanly on 2026-05-24; snapshot + nightly-dump lines corrected 2026-09-28. Keep this current — if any field changes, update here AND in the relevant memory file.
-
-- **Engine:** PostgreSQL 16.13 (was 13.20 prior to 2026-05-24 upgrade)
-- **Instance identifier:** `kindra-dating-db-prod-02`
-- **Endpoint:** `kindra-dating-db-prod-02.cunx1gykbiqd.us-west-1.rds.amazonaws.com:5432`
-- **Master user (RDS-level):** `kindraadmin01` on PROD. Note: staging RDS uses a DIFFERENT master (`postgres`) — see staging mirror line below. App-side, both envs connect AS `kindraadmin01` via `DATA_DB_USER` in the EC2 `.env` (verified live 2026-05-24).
-- **DB name:** `kindra_prod`
-- **Parameter group:** `kindra-prod-pg16-no-force-ssl` (custom — `rds.force_ssl=0`). Known temporary divergence from AWS default `default.postgres16` (which has `rds.force_ssl=1`). The eventual TLS fix flips both staging and prod back to default param groups; until then, `force_ssl=0` is required for the app to connect.
-- **Deletion protection:** ON (enabled 2026-05-24)
-- **CA cert:** `rds-ca-rsa2048-g1` (valid until 2027-05-11)
-- **Manual snapshots:** NONE exist as of 2026-09-27 (`aws rds describe-db-snapshots --snapshot-type manual` returns empty; the pre-upgrade `kindra-prod-pre-pg16-20260523` is gone). Only the 7-day automated window covers prod. The last pre-PG16 copy anywhere is a PG13-era `pg_dump` archived on the prod box at `/home/ubuntu/backups-archive/20260524_020001/` — getting it off the box is an open owner decision.
-- **Server-side nightly dump:** `/home/ubuntu/kindra_backup.sh` (cron `0 2 * * *` UTC) silently produced 0-byte dumps from 2026-05-25 to 2026-09-27 because its v14 `pg_dump` refused PG16; repaired 2026-09-28 (PG16 client, cleanup-first, dump validation). Runbook: kindra `docs/plans/2026-09-27-prod-disk-and-nightly-backup-repair-runbook.md`. Lesson: after a DB major-version upgrade, check every client tool on every box, not just the app.
-- **Staging mirror:** RDS instance `kindra-dating-staging-2`, custom param group `kindra-staging-pg16-no-force-ssl` (same `force_ssl=0` divergence). **RDS master is `postgres`** (not `kindraadmin01` — staging was created with a different master at instance birth; doesn't affect the app, which uses `DATA_DB_USER=kindraadmin01` in `.env`).
-
-**Open follow-up:** TLS in Phoenix + flip both envs back to default param groups. Tracked at `docs/plans/2026-05-11-postgres-ssl-fix.md` on the `chore/postgres-ssl` worktree. Nothing is "done" until that ships.
+The production and staging database facts (engine version, instance names, endpoint, master users, parameter groups, deletion protection, certificate, snapshots, the nightly dump and the open TLS follow-up) are in `~/claude-pipeline-agents/claude-md/sites/kindra-prod-db-posture.md`. **Read it before any database, RDS, backup or server work, and keep it current there.** Never state a database fact from memory.
 
 ---
 
@@ -476,77 +462,17 @@ This rule exists because multiple pipeline runs have caught wrong field names, w
 
 ## Plan Verification — Hard Rules
 
-**Exception — `/quick` plans (added 2026-11-29).** A plan written by `/quick` is one page, has no `## Verified References` section, and pastes no command output. The principle still holds: read the real code before writing the plan. The pasting rules below do not apply to it, and neither does step 4 of "NEVER WRITE PLAN CODE FROM MEMORY" above. **Why:** the pasting rules protect a hand-off from a plan writer to a separate coder. In `/quick` the same session reads the code, writes the plan and writes the code minutes later, so there is no hand-off. The 2026-11-29 process review found pasted evidence was the main reason plans reached 1,300 to 6,000 lines for changes of 20 to 700 lines of app code. Plans headed for `/cascade`, `/cascade-light` or `/pipeline` still follow every rule below.
+The full text of these nine rules, with the exact format each one requires and the incident behind it, is in `~/claude-pipeline-agents/claude-md/sites/plan-verification-rules.md`. **Read that file in full before writing, revising, finalizing or reviewing any plan headed for `/cascade`, `/cascade-light`, `/waterfall` or `/pipeline`.** This applies to every agent as well as the main session. A plan written by `/quick` is exempt from the pasting rules; it still reads the real code first. The one-line versions:
 
-The "NEVER WRITE PLAN CODE FROM MEMORY" rule above is the principle. The nine rules below are how to enforce it. Each is reviewer-checkable: another agent or human can verify compliance without trusting prose.
-
-Added after April 2026 rollback-plan errors where plans were rejected for: paraphrased references never actually verified, cross-branch line numbers, global `replace_all` on SHAs corrupting unrelated references, subagent prose treated as truth, and wrong function-boundary claims.
-
-### Rule 1 — Every code reference must paste RAW tool output, not a paraphrase
-
-A `## Verified References` section is incomplete unless every factual claim is backed by a fenced code block containing the literal output of the verification command. REQUIRED format for each entry:
-
-    ### <claim being verified>
-    Command: `<exact command run>`
-    Raw output:
-    ```<lang>
-    <pasted unchanged from tool result>
-    ```
-
-A bullet that says "verified that the production block has env vars" without the raw output is NOT verified. If raw output is not pasted, the claim remains unverified and the plan reviewer should reject it. In agent shells `grep` is a shell function running multithreaded ugrep, which can list files in a different order on each run: end any `Command:` that searches more than one file with `| sort` (or use `command grep`), and when re-checking an unsorted multi-file grep, compare the set of lines, not their order (2026-11-21, kindra refund-line-data: a finalize round failed two correct pastes as "reordered"). Output that depends on a moving branch drifts the same way: a `Command:` that reads `origin/<branch>`, `git branch -r --contains`, or `git log -N <branch>` changes whenever anyone pushes or merges, so resolve the ref to a SHA when you first write the plan, run the command against that SHA, and name the SHA on the Command line; for "is X on staging/production", use `git merge-base --is-ancestor <sha> origin/<branch>; echo $?`, whose answer does not shift when unrelated commits land. (2026-11-25, kindra stripe-connect-return-to-portal: finalize rounds 3 and 4 each failed only on a kinlia-web paste that drifted after another PR was pushed or merged; round 5 passed once every command was pinned.)
-
-### Rule 2 — Line numbers do not cross branches
-
-When a plan describes editing a file at branch/commit X (the implementer's target) using values cited from branch Y (a reference branch), line numbers from Y are NOT valid edit instructions. The same code lives at different line numbers on different branches.
-
-You must do ONE of:
-- Re-find the line at X using `git show X:path | grep -n <unique-token>` and cite X's line number.
-- OR use a unique grep-able string instead of a line number ("the line containing `merchantIdentifier`").
-
-A plan that says "L117 of HEAD has the right value, copy to the rollback" is broken. Reject.
-
-### Rule 3 — No global text replaces on identifier-like strings in plans
-
-When updating a plan, do NOT use `replace_all: true` on commit SHAs, branch names, file paths, or function names. The same string can appear in legitimate but semantically distinct contexts (e.g., "fork from commit X" and "branch Y's current tip is X"). Global replace destroys the distinction and silently corrupts other claims.
-
-Each instance must be edited individually after verifying its semantic role.
-
-### Rule 4 — Subagent output is hypothesis, not truth
-
-Any factual claim sourced from an Explore, Plan, or other subagent must be RE-VERIFIED by the main agent before being written into the plan. The re-verification command's output must appear in the plan (per Rule 1), not the subagent's prose summary.
-
-The subagent's report is a hint about where to look. It is not evidence.
-
-### Rule 5 — Function boundaries before line-number claims
-
-Before writing "line N is in function F" (or "line N is the X flow") in any plan, read 30 lines of context around line N and verify the nearest enclosing `function`/`const F = `/`override fun F` declaration. Paste both the line and the enclosing-function header in the plan as evidence.
-
-Single-line citations without surrounding-function context are NOT enough — the surrounding declaration is what makes "line N is in function F" true or false.
-
-### Rule 6 — Reviewer findings get per-issue resolution
-
-When a pipeline reviewer reports N issues, the plan's revision section must list EACH ISSUE INDIVIDUALLY:
-- ✅ Fixed at <file:line> (with verification per Rule 1)
-- ⏸ Deferred, rationale: <why>
-- ❌ Disagree, rationale: <why>
-
-A summary like "all critical issues addressed" is not acceptable. It prevents the next reviewer from auditing the fixes and lets misdiagnosed fixes hide as "✅".
-
-### Rule 7 — Code claims in chat need pasted evidence too
-
-When you state a function exists, returns X, takes args Y, or that a schema has field Z — pair the claim with file:line + the actual pasted code line. If you can't paste it, don't state it. This applies in chat and quick answers, not just plan files. "I recall" / "I think" / "I believe" about a code reference is forbidden — re-read instead. A claim about where an error or log line ends up — caught, logged, swallowed, contained, captured — needs the place it finally lands, not the first handler you find: trace every enclosing `try`/`except`/`rescue`/`catch` up the call chain and into the library's own source until something actually writes, counts or re-raises it, and paste that code or a pasted run of a small probe (2026-10-22, event_scraper nightly-freeze run: "caplog captures INFO", "a dead browser logs as failed" and "a Playwright handler error is contained" were all wrong, each cost a review round). A claim about what shape a library value has (a string, a tuple, which keys) needs the library line that BUILDS the value, not its typespec, docstring or type file, which Elixir and JS never enforce at runtime (2026-11-28, kindra clear-purchase-errors: `Stripe.Error.request_id` is typed `String.t()` but built by `List.keyfind("Request-Id", 0)` as a tuple; new log lines would have crashed in production, and it passed five finalize rounds and two plan-review rounds because everyone read the typespec).
-
-### Rule 8 — "We already do this elsewhere" must be verified as reachable in production
-
-When a plan, comment, or chat answer uses existing code as precedent for a decision ("this already logs the full number", "we already skip the lock here"), the precedent is only an argument if that code actually runs for real users. Read the cited code's enclosing guards — env checks (`E2E_TEST_MODE`, `Mix.env()`, `process.env.NODE_ENV`, `__DEV__`, an `eas.json` profile), feature flags, test-only branches, dead routes, a legacy screen tree the shipping app never reaches — and paste them alongside the citation (Rule 1). If the precedent is gated, say so and state what is genuinely new about the change.
-
-Why (2026-10-19, kindra `docs/plans/2026-09-28-phone-verify-followups-send-guard-and-login-wrong-code.md`): the plan defended a new `Logger.info` that interpolates a full phone number by citing `phone_auth.ex:29` as logging a full number "unconditionally (not gated to E2E/staging)". `:29` is reachable only when `E2E_TEST_MODE == "true"` and the number begins `+1555`, so it never fires in production, and the `IO.inspect` the new line replaced logged only Twilio's error string. The change was therefore the first production log of full phone numbers on that path, and the owner approved "keep" on the opposite understanding. Code review caught it at the last reading gate; three earlier gates had re-run every evidence block and could not, because the paste itself was correct. The same trap in the mobile app has its own entry — see `KindraApp/CLAUDE.md`, "Legacy registrations are NOT reachable in the shipping app."
-
-### Rule 9 — An outside service the plan relies on must answer one real call before the plan is ready
-
-When a plan's result depends on an outside service (a Google, OpenCage, Stripe, Twilio or similar API), make ONE real, read-only call to it, with the key and from the environment that will run it (staging or production box, or the same key), and paste the answer. Mocked tests prove the logic, never that the service answers. Existing code calling a service is not proof either: it may have been failing silently for months. If a real call is not possible during planning, say so in the plan as "NOT verified live" and make it the first implementation step.
-
-Why (2026-11-28, kindra `docs/plans/2026-11-25-event-timezone-from-location.md`): the whole plan rested on `GoogleMaps.timezone/1`. Address lookups had moved to OpenCage in April and Google's billing was off, so Google answered every call `REQUEST_DENIED`, and the old code silently used Los Angeles. Five finalize rounds, every reviewer and 4,089 green tests (all mocking Google) missed it. The first real call, on staging after merge, failed. One call during planning would have found it.
+1. Every code reference pastes the raw output of the command that verified it, not a paraphrase. Sort searches that cover more than one file, and pin a moving branch to a SHA.
+2. Line numbers do not cross branches: find the line again on the target branch, or cite a unique searchable string.
+3. No "replace all" on commit SHAs, branch names, file paths or function names in a plan.
+4. What a subagent reports is a hint about where to look. Verify it yourself and paste your own output.
+5. Before writing "line N is in function F", read around the line and paste the enclosing function's header.
+6. Each reviewer finding gets its own line: fixed (with evidence), deferred (with the reason) or disagree (with the reason).
+7. This one applies in chat too: a claim about code needs file:line and the pasted line, never "I recall". Where an error ends up needs the place it finally lands; the shape of a library value needs the line that builds it, not its typespec.
+8. "We already do this elsewhere" counts only if that code runs for real users: paste the guards around it.
+9. An outside service the plan relies on must answer one real read-only call before the plan is ready, or the plan says "NOT verified live".
 
 ## File Safety
 
