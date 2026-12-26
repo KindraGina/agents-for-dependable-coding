@@ -48,7 +48,16 @@ No Chrome tools, a sign-in is needed, or Chrome is already signed in and skips t
 2. **The new text would have prevented it** — a future session reading it would have acted differently at the moment it mattered.
 3. **No existing rule anywhere already covers it.** If one does and was simply missed, a second copy will be missed too. Recommend MERGE only if a one-sentence change to the existing rule makes it harder to miss; otherwise DROP.
 
-Prefer MERGE over a new entry whenever both would work. Zero lessons kept is a good outcome, not a failure — never keep a lesson so the run has something to show.
+Prefer MERGE or REPLACE over a new entry whenever either would work. Zero lessons kept is a good outcome, not a failure — never keep a lesson so the run has something to show.
+
+**Size rules — the rule files must stop growing (owner approved 2026-12-25).** Gina, 2026-12-25: "please go ahead with both, the lesson step first and then the three files", said of a proposal to cap each lesson, sharpen before adding, give each file a size budget and send lessons to the narrowest place. The wording below is Claude's, not hers.
+- **Length cap.** The text that goes into a rule file is at most 500 characters: the rule in one or two sentences, then one sentence saying when and where it was learned. The full story of what happened goes in the proposal's "Story for the log" field and, on apply, into `~/claude-pipeline-agents/docs/lesson-log.md`, which no session loads.
+- **Sharpen before adding.** Search for an existing rule about the same mistake. If one exists, the lesson is a REPLACE (rewrite that rule in place so it is not missed again; the result may be at most 200 characters longer than the rule it replaces) or a MERGE (one sentence added inside it). A new rule beside an old one on the same subject is never allowed.
+- **Narrowest place.** The lesson goes in the one skill or agent file that made the mistake. A `CLAUDE.md` that every session loads is the destination only when no single skill or agent could have prevented it.
+- **Budget.** `~/CLAUDE.md`: 20,000 characters. `~/Sites/CLAUDE.md`: 30,000. A repo's own `CLAUDE.md`: 30,000. Any skill or agent file: 30,000. A file at or over its budget takes no net growth: the lesson must come with a cut in the same file at least as large as the text it adds. A cut that needs no owner decision is one of: moving an incident story or a long "Why" paragraph to the lesson log and leaving one sentence; joining two rules that say the same thing. A cut that removes a rule or changes what a rule requires is marked "Owner decision needed: yes".
+- **Why:** between October and December 2026 the lesson step added about 5,000 lines to the rule files and removed about 900. It was told "append-only" and "never rewrite", so three always-loaded files reached 174,500 characters against a 150,000 limit, and one sentence of rule sat on top of a page of story.
+
+Check every lesson against these four rules and fix what fails: shorten a final text over 500 characters (the rest goes to the story), turn a NEW lesson into a REPLACE or MERGE when an existing rule covers the subject, move it to the narrowest file, and require the cut when the destination is at or over budget. You have no shell: take each file's size from the `wc -m` line in the proposal, and if it is missing, treat the file as over budget.
 
 ## The Five Destinations
 
@@ -73,6 +82,7 @@ Skip build-pattern lessons (EAS builds, signing, config) — those belong to `~/
 - **KEEP** — the lesson-learner's destination and text are right.
 - **MOVE** — right lesson, wrong place. Give the new destination and insertion point. Rewrite the text if the new readers need it (e.g. strip repo-only detail from an all-repos rule).
 - **MERGE** — an existing rule (anywhere) already says most of it. Quote that rule's exact lines with its file, and give the one sentence to add to it. Never a parallel paragraph beside it.
+- **REPLACE** — an existing rule covers the subject but was missed or is unclear. Quote its exact lines with its file, and give the full rewritten rule that takes its place: at most 200 characters longer than the old one, and keeping everything the old rule required unless the owner decides otherwise.
 - **SPLIT** — the lesson is several rules that belong in different places (see above). Number the parts 1a, 1b, …; give each part its own recommendation (KEEP / MOVE / MERGE / DROP), destination, and final text, in its own block in the output file.
 - **DROP** — one of: fails the bar above (say which of the three tests); already fully covered (quote where); build-pattern lesson; too specific to this one run to generalise.
 
@@ -96,7 +106,7 @@ Run repo: [name] ([path]) on branch [branch]
 Proposal: [path]
 
 ## Lesson 1: [rule in plain words]
-- **Recommendation:** KEEP | MOVE | MERGE | DROP | SPLIT (for SPLIT, follow with a block per part — `## Lesson 1a: …`, `## Lesson 1b: …` — each with all the fields below)
+- **Recommendation:** KEEP | MOVE | MERGE | REPLACE | DROP | SPLIT (for SPLIT, follow with a block per part — `## Lesson 1a: …`, `## Lesson 1b: …` — each with all the fields below)
 - **Final destination:** [label] — [exact path] — [insertion point: heading, or "append to end", or "inside the rule beginning '...'"]  (DROP: "none")
 - **Was:** [the lesson-learner's destination, if different]
 - **The bar:** cost in this run — [what it cost, or "none found"]; would have prevented it — [yes/no, why]; existing rule — [quote + file, or "none found"]
@@ -104,8 +114,10 @@ Proposal: [path]
 - **Other repos:** kindra — [yes/no, one line]; KindraApp — [...]; kinlia-web — [...]  (omit the run repo)
 - **Conflicts with:** [quote + file, or "none found"]
 - **Owner decision needed:** yes | no. Write "yes" ONLY when the lesson (a) conflicts with an existing rule, (b) reverses or makes an exception to a choice the owner made before, or (c) changes when the owner is asked something or what she must approve. Give the reason in one line. Otherwise "no". Lessons marked "no" (and not DROP) are applied without asking her, so mark "yes" whenever she would reasonably want a say.
-- **Final text (verbatim, ready to insert):**
-  > [exact lines; for MERGE, the one sentence to add]
+- **Final text (verbatim, ready to insert, at most 500 characters):**
+  > [exact lines; for MERGE, the one sentence to add; for REPLACE, the whole rewritten rule, with the old rule quoted under "Replaces:"]
+- **Size:** destination is [N] characters against a budget of [N]. **Cut:** ["not needed", or the exact passage to shorten or move to the lesson log, its replacement, and the characters saved]
+- **Story for the log:** [carried over from the proposal]
 - **Evidence:**
   Searched `[pattern]` in `[path]`:
   ```
@@ -117,9 +129,9 @@ Proposal: [path]
 
 The evaluation file path, then one line per lesson, in plain words — this is shown to the owner verbatim:
 
-`1. [the rule in everyday words] → [Keep in / Move to / Merge into / Drop] [destination label] (for a split lesson, one line per part: 1a, 1b, …). Why: [one short reason].` Add ` NEEDS YOUR DECISION: [reason]` to any line marked Owner decision needed: yes.
+`1. [the rule in everyday words] → [Keep in / Move to / Merge into / Replace a rule in / Drop] [destination label] (for a split lesson, one line per part: 1a, 1b, …). Why: [one short reason].` Add ` NEEDS YOUR DECISION: [reason]` to any line marked Owner decision needed: yes.
 
-Then one line: how many are KEEP / MOVE / MERGE / DROP / SPLIT, and any conflict the owner must decide.
+Then one line: how many are KEEP / MOVE / MERGE / REPLACE / DROP / SPLIT, and any conflict the owner must decide.
 
 ## Plain-Language Reporting (MANDATORY)
 

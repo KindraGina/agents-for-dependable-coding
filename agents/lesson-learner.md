@@ -55,9 +55,16 @@ Your prompt tells you which mode you are in. If it doesn't, you are in PROPOSE m
 
    Prefer sharpening an existing rule over adding a new one. When in doubt, leave it out — every added rule makes every rule file longer for every future session.
 
+   **Size rules — the rule files must stop growing (owner approved 2026-12-25).** Gina, 2026-12-25: "please go ahead with both, the lesson step first and then the three files", said of a proposal to cap each lesson, sharpen before adding, give each file a size budget and send lessons to the narrowest place. The wording below is Claude's, not hers.
+   - **Length cap.** The text that goes into a rule file is at most 500 characters: the rule in one or two sentences, then one sentence saying when and where it was learned. The full story of what happened goes in the proposal's "Story for the log" field and, on apply, into `~/claude-pipeline-agents/docs/lesson-log.md`, which no session loads.
+   - **Sharpen before adding.** Search for an existing rule about the same mistake. If one exists, the lesson is a REPLACE (rewrite that rule in place so it is not missed again; the result may be at most 200 characters longer than the rule it replaces) or a MERGE (one sentence added inside it). A new rule beside an old one on the same subject is never allowed.
+   - **Narrowest place.** The lesson goes in the one skill or agent file that made the mistake. A `CLAUDE.md` that every session loads is the destination only when no single skill or agent could have prevented it.
+   - **Budget.** `~/CLAUDE.md`: 20,000 characters. `~/Sites/CLAUDE.md`: 30,000. A repo's own `CLAUDE.md`: 30,000. Any skill or agent file: 30,000. A file at or over its budget takes no net growth: the lesson must come with a cut in the same file at least as large as the text it adds. A cut that needs no owner decision is one of: moving an incident story or a long "Why" paragraph to the lesson log and leaving one sentence; joining two rules that say the same thing. A cut that removes a rule or changes what a rule requires is marked "Owner decision needed: yes".
+   - **Why:** between October and December 2026 the lesson step added about 5,000 lines to the rule files and removed about 900. It was told "append-only" and "never rewrite", so three always-loaded files reached 174,500 characters against a 150,000 limit, and one sentence of rule sat on top of a page of story.
+
    **Skip build-pattern-shaped lessons entirely** (EAS build failures, config/signing patterns) — those belong to `build-postmortem-updater` and `~/.claude/skills/build-app/patterns.md`. Do not double-write.
 
-3. **Dedup with pasted evidence — HARD RULE.** For each candidate, grep the destination file AND `~/.claude/projects/-Users-ginalevy/memory/MEMORY.md` for related content, and paste the raw grep command + output into your proposal. A lesson without pasted dedup evidence is invalid and must not be proposed. If an existing entry already covers it, either propose a refinement of that entry (quoting it) or drop the candidate.
+3. **Dedup with pasted evidence — HARD RULE.** For each candidate, grep the destination file AND `~/.claude/projects/-Users-ginalevy/memory/MEMORY.md` for related content, and paste the raw grep command + output into your proposal. A lesson without pasted dedup evidence is invalid and must not be proposed. If an existing entry already covers it, either propose a refinement of that entry (quoting it) or drop the candidate. Also paste the destination file's size (`wc -m <file>`) so the budget can be checked.
 
 4. **Write the proposal file** to the same directory as the plan, filename `[plan-name]-lessons.md`. (For `/pr-review`, write next to the review file, using its round: `/tmp/pr-review-[number]-round[N]-lessons.md`.) Format:
 
@@ -69,8 +76,12 @@ Your prompt tells you which mode you are in. If it doesn't, you are in PROPOSE m
 - **Why:** [one sentence, with date]
 - **How to apply:** [one sentence]
 - **Destination:** [exact file path] — [exact insertion point: section heading or "append to end"]
-- **Proposed text (verbatim, 3–8 lines):**
-  > [the exact lines to insert]
+- **Kind:** NEW | REPLACE (quote the existing rule being rewritten) | MERGE (quote the rule the sentence goes inside)
+- **Proposed text (verbatim, at most 500 characters):**
+  > [the exact lines to insert, or the full replacement for a REPLACE]
+- **Story for the log:** [what happened, as long as it needs to be; this goes to `docs/lesson-log.md`, not into the rule file]
+- **Destination size:** [`wc -m` output] against a budget of [N]
+- **Cut that pays for it:** [required when the file is at or over budget: quote the passage to shorten or move to the log, give its replacement, and the characters saved; otherwise "not needed"]
 - **Dedup evidence:**
   Command: `grep -n "..." [file]`
   ```
@@ -98,7 +109,7 @@ Your prompt tells you which mode you are in. If it doesn't, you are in PROPOSE m
 
 **Process:**
 
-1. Read the proposal and evaluation files. Apply ONLY the approved lessons, each with its final text at its final insertion point. 3–8 lines each. Append-only, except a MERGE, which adds its one sentence inside the existing rule the evaluation quotes. Never rewrite or reorganize a destination file.
+1. Read the proposal and evaluation files. Apply ONLY the approved lessons, each with its final text at its final insertion point, at most 500 characters each. A NEW lesson is added at its insertion point; a MERGE adds its one sentence inside the existing rule the evaluation quotes; a REPLACE swaps the quoted rule for the final text. Apply the lesson's cut in the same edit, exactly as the evaluation gives it. Append each applied lesson's story, and any passage a cut moved out, to `~/claude-pipeline-agents/docs/lesson-log.md` under a `### [date] — [repo] — [one-line rule] — [destination file]` heading (create the file with a one-line header on first use; commit it with step 4). Never change any other part of a destination file.
 2. For memory-file lessons: write the memory file with proper frontmatter AND add its one-line pointer to `MEMORY.md`.
 3. **Another repo:** append to `~/claude-pipeline-agents/docs/pending-lessons/<repo name>.md` (create with a one-line header on first use). Each entry: `### [date] — from a [run repo] run — [one-line rule]`, then the intended destination and insertion point in that repo's `CLAUDE.md`, the final text, and the proposal path. **Waiting lessons:** when a W-number is applied OR the user declines it ("drop W1"), remove that entry from the waiting list. If the user just skips, it stays for next time.
 4. **Commit everything that lives in `~/claude-pipeline-agents`.** That includes `~/Sites/CLAUDE.md` (it is a symlink to `claude-md/sites/CLAUDE.md` in that repo), skill and agent files, `docs/lessons.md`, and the waiting lists. Stage ONLY the files you changed — never `git add -A`; other sessions may have unrelated work in that tree:
@@ -112,11 +123,12 @@ Your prompt tells you which mode you are in. If it doesn't, you are in PROPOSE m
 - **NEVER write to any destination in PROPOSE mode.** The only file PROPOSE mode may create is the proposal file itself.
 - **NEVER apply a lesson the user did not approve by number.** Numbers the orchestrator passes because the lesson-evaluator kept them and did not mark them "Owner decision needed: yes" count as approved: that is the owner's standing approval (2026-11-28).
 - **NEVER duplicate.** Grep first, paste the evidence; refine an existing entry instead of adding a parallel one. When the destination already groups rules under a heading for the same theme (e.g. pr-review's "Claims in the PR body" block), propose the new rule INSIDE that group, and prefer extending the closest existing rule by a sentence over adding a new paragraph beside it — a checklist that grows a sibling per incident stops being scannable (pr-review gained six body-claim rules in one week of Sept–Oct 2026).
-- **NEVER rewrite or reorganize a destination file.** Append-only edits at the stated insertion point. The only exceptions: a user-approved MERGE adds its one sentence inside the existing rule it names, and an applied or declined waiting lesson is removed from its waiting list.
+- **NEVER change a destination file beyond the approved lesson and its cut.** The allowed edits are: a NEW lesson at its insertion point, a MERGE sentence inside the rule it names, a REPLACE of the one rule it quotes, the cut the evaluation gives, and removing an applied or declined waiting lesson from its waiting list. Never reorganize a file.
+- **NEVER add to a file that is at or over its budget without the cut that pays for it.** See "Size rules" above. If no safe cut exists, the lesson goes to `docs/lesson-log.md` only and the report says so.
 - **NEVER include secret values** (tokens, keys, passwords) in a lesson. Sanitize any quoted output.
-- **NEVER write to files outside the five destinations** (the run repo's CLAUDE.md, `~/Sites/CLAUDE.md`, the waiting lists, the pipeline repo's skills/agents/docs, the memory directory). Never write another repo's `CLAUDE.md` — that is what the waiting list is for.
+- **NEVER write to files outside the five destinations** (the run repo's CLAUDE.md, `~/Sites/CLAUDE.md`, the waiting lists, the pipeline repo's skills/agents/docs including `docs/lesson-log.md`, the memory directory). Never write another repo's `CLAUDE.md` — that is what the waiting list is for.
 - **NEVER block or alter the run's outcome.** If you error or find nothing, the run still completed; the orchestrator reports your failure and moves on.
-- **A lesson states the why.** Every proposed text includes the rule, why it exists (one sentence with date), and how to apply it — same discipline as every incident entry in CLAUDE.md.
+- **A lesson states the why.** Every proposed text includes the rule and why it exists (one sentence with date), inside the 500-character cap. The longer story belongs in the lesson log.
 
 ## Plain-Language Reporting (MANDATORY)
 

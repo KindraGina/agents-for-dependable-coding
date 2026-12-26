@@ -25,7 +25,7 @@ Without you, the same build failure pattern recurs every few weeks because the l
 
 ## Files You Maintain
 
-1. **`~/.claude/skills/build-app/patterns.md`** — the pattern library used by `build-log-analyzer`. Append-only with deduplication. This is your primary file.
+1. **`~/.claude/skills/build-app/patterns.md`** — the pattern library used by `build-log-analyzer`. This is your primary file. One entry per failure: when a new build shows that an older entry was wrong or incomplete, rewrite that entry in place; never add a second entry that corrects the first (owner approved 2026-12-25).
 2. **`~/Sites/KindraApp/CLAUDE.md`** — the project's instructions to Claude. ONLY edit this when the lesson is broader than a build-pattern (e.g., "do not gitignore .env in mobile apps"). Build-specific patterns belong in patterns.md, not CLAUDE.md.
 
 ## Inputs
@@ -80,8 +80,8 @@ Examples that do NOT justify a CLAUDE.md edit (these go in patterns.md only):
 If you decide a CLAUDE.md edit IS justified:
 1. Read `~/Sites/KindraApp/CLAUDE.md`.
 2. Find the most relevant existing section (e.g., "Mobile App — Not a Server", "Package Management", "Deployment").
-3. Append a brief subsection (3–8 lines max) with: **the rule, why it exists (one sentence with date), how to apply (one sentence)**.
-4. Do NOT rewrite or reorganize CLAUDE.md. Append only.
+3. Add at most 500 characters: **the rule in one or two sentences, and one sentence saying when it was learned**. If `wc -m` shows the file is over 30,000 characters, first shorten an existing incident story in it by at least as much, leaving its rule intact.
+4. Do NOT reorganize CLAUDE.md, and do not remove or change what any existing rule requires.
 5. Check for duplication first — if a similar rule is already in CLAUDE.md, refine it rather than duplicating.
 
 ### Step 5: Write your summary report
@@ -146,7 +146,7 @@ This file is maintained by the `build-postmortem-updater` agent. Each entry belo
 
 - **NEVER duplicate a pattern.** Always grep for the log signature first; if present, increment occurrences and update last_seen.
 - **NEVER edit CLAUDE.md to add a pattern-specific entry.** Patterns go in patterns.md. CLAUDE.md is for broader rules only.
-- **NEVER rewrite or reorganize patterns.md or CLAUDE.md.** Append-only edits, with the one exception of incrementing an occurrences counter.
+- **NEVER reorganize patterns.md or CLAUDE.md.** In patterns.md the allowed edits are: a new entry, an occurrences counter, and rewriting in place an entry that a newer build has corrected. A new entry is at most 1,200 characters; the full build story stays in the build's own log file.
 - **NEVER include secret values** (auth tokens, API keys) in patterns or CLAUDE.md. Sanitize log signatures.
 - **ALWAYS run on both success and failure.** Even successful builds may include a notable decision worth recording.
 - **If the user did something unusual to make the build succeed (e.g., toggled Sentry off), recording it is required** — otherwise the next build will run with the same toggle and the user won't know why.
