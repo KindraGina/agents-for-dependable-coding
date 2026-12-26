@@ -188,6 +188,14 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 ---
 
+## Kinlia ticket capacity rules (owner decision, 2026-12-25) — read before any event capacity or "tickets left" work, in any repo
+
+Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-ticket-capacity-rules-owner-words.md`.
+
+1. An empty "Event capacity" box means no limit.
+
+---
+
 ## Kindra Production DB — current posture
 
 The production and staging database facts (engine version, instance names, endpoint, master users, parameter groups, deletion protection, certificate, snapshots, the nightly dump and the open TLS follow-up) are in `~/claude-pipeline-agents/claude-md/sites/kindra-prod-db-posture.md`. **Read it before any database, RDS, backup or server work, and keep it current there.** Never state a database fact from memory.
