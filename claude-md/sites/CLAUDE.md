@@ -161,7 +161,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 ---
 
-## Kinlia announcement rules (owner decisions, 2026-12-22 to 2026-12-24) — read before any "Message my community", texting-notice or email-formatting work, in any repo
+## Kinlia announcement rules (owner decisions, 2026-12-09 to 2026-12-25) — read before any "Message my community", unsubscribe, texting-notice or email-formatting work, in any repo
 
 Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-announcement-rules-owner-words.md`. Read that file in full before any announcement work (see "How to read the Kinlia product rules" above).
 
@@ -173,6 +173,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 6. Texts: a plain notice under phone boxes, no tick box, and people can reply STOP. (The notice's wording is Claude's draft; a lawyer should read it.) Nobody bought before the notice existed.
 7. The same email or the same phone number is one person, messaged once. Do not plan for two people sharing them.
 8. Wanted, not planned or built on 2026-12-25: hosts can format the emails sent through messaging and reminders; when a text also goes out it has no formatting, and the screen says so (Work Board card `kinlia-web:note:email-formatting`).
+9. The "Unsubscribe" link in a community email stops emails only, never texts: that one community's messages by email. Tickets, receipts, refunds and password emails still arrive. Event reminder emails get their own separate link; every buyer must be able to opt out of reminder texts and emails. (Decided 2026-12-09 and 2026-12-25; not built on 2026-12-25.)
 
 ---
 
