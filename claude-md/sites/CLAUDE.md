@@ -121,14 +121,14 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 **Event assistants**
 
 12. Event assistants are there to check people in. They see the tickets and ticket orders of every event they assist, with the buyer's email, phone and payment, whatever else they are in the community. They can download the ticket spreadsheet, for checking people in by hand with no internet (2026-12-25). They should be able to mark add-ons such as a T-shirt as handed out (not built; never treat that refusal as the intended rule).
-13. Event assistants cannot change the event, cannot refund, and do not see the overall money collected or earned.
+13. Event assistants cannot change the event, cannot refund, and do not see the overall money collected or earned. They cannot email an event's ticket holders, but they can resend a buyer's confirmation email, from the app's check-in pages (2026-12-25).
 
 **Contact details (email and phone)**
 
 14. Only the community's leaders and Kinlia staff see every member's email and phone. Kinlia staff can open every community and see members', event hosts' and event assistants' contact details (2026-12-25 settled that her "the only people" sentence includes Kinlia staff).
 15. A community event organizer or event host who is not a community leader sees the community's members like any member does, in the app and on the website, without their email or phone. They get the email and phone of the ticket buyers of their own events, on the Orders page only.
 16. That person gets no email or phone on the Members page, none for people invited to the community (people invited to their own event they do see), and none for people who bought a product or donated with no ticket.
-17. Community leaders see the contact details of every event's creator, event hosts and event assistants. Community event organizers, event hosts and event assistants in the same community see each other's, and see the community leaders'.
+17. Community leaders see the contact details of every event's creator, event hosts and event assistants. Community event organizers, event hosts and event assistants in the same community see each other's, and see the community leaders'. The contact details of the community's leaders and community event organizers are visible to every event host (2026-12-25). Someone taken off the organizer list is no longer shown to the rest of the team (2026-12-25).
 18. An event's private details are seen only by people who help run that event or lead its community (and Kinlia staff, Claude's reading).
 
 **Other**
