@@ -17,3 +17,5 @@ Gina, 2026-12-23: "treat jon@kinlia.com and gina@kinlia.com and gina@kindra.life
 Gina, 2026-12-24, on what happens when a claim is approved: "for every placeholder/stand-in, when a new person claims it , they should repalce the stand-in and the stand-in should be removed." Do not ask her this again. (Built in kindra pull request 2184, not merged on 2026-12-24.)
 
 What this means (Claude's reading, not her words): a community led only by placeholder (stand-in) accounts can be claimed. One a real person leads cannot; the host is told who leads it and to ask for an invite. The list lives in kindra `CommunityClaim` (`@placeholder_leader_emails`); never write a second list. gina@kindra.life is also the account that stands in as creator while a real leader's Stripe is broken (the real leader is then in `original_creator_id`); that community has a real leader.
+
+Gina, 2026-12-25, after being told that a stand-in can stay on as co-leader when a real person already leads the community and someone else's claim is approved: "we shuld remove the stand-in once a real person is added. that can be done manually or automatically." (Not built for that case on 2026-12-25.)

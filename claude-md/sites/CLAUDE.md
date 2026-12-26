@@ -150,11 +150,11 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 
 ---
 
-## Kinlia community claim rules (owner decisions, 2026-12-22 to 2026-12-24) — read before any claim or "who leads this community" work, in any repo
+## Kinlia community claim rules (owner decisions, 2026-12-22 to 2026-12-25) — read before any claim or "who leads this community" work, in any repo
 
 Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-claim-rules-owner-words.md`. Read that file in full before any claim work (see "How to read the Kinlia product rules" above).
 
-1. A community led only by placeholder (stand-in) accounts can be claimed. When the claim is approved, the new person replaces the stand-in and the stand-in is removed.
+1. A community led only by placeholder (stand-in) accounts can be claimed. When the claim is approved, the new person replaces the stand-in and the stand-in is removed. Once a real person is added, the stand-in goes, by hand or automatically (2026-12-25).
 2. A community a real person leads cannot be claimed. The site still asks "is this your community?", then says it already has a leader, names the leader, and tells the person to ask for an invitation as another leader.
 3. Which accounts are placeholders is listed in one place only, kindra `CommunityClaim` (`@placeholder_leader_emails`); her words name them. Never write a second list. One of them also stands in as creator while a real leader's Stripe is broken (the real leader is then in `original_creator_id`); that community has a real leader.
 4. Every leader has a name and every community has a leader. Do not build or ask about a leader with no name or a community with no leader.
