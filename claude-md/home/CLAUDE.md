@@ -2,6 +2,8 @@
 
 ## Your Rules
 
+The full story behind each **Why** line in this file is in `~/claude-pipeline-agents/claude-md/home/why-these-rules-exist.md`. Read it when a rule's reason matters to a decision.
+
 ### NO MULTIPLE CHOICE QUESTIONS — EVER
 
 **This is non-negotiable.** Do NOT use `AskUserQuestion` to present 2/3/4-option pick-lists. The user has asked for this rule repeatedly across many sessions and is tired of repeating it.
@@ -25,11 +27,7 @@ or hides a feature.
 This covers plans, code comments, commits, pull requests, Work Board cards, summaries, and any
 note or `/quick` line written for her to paste into another terminal.
 
-**Why (kinlia-web PR #311, 2026-12-15 to 12-16):** one terminal recommended leaving lifetime
-memberships out of ticket checkout. The note Gina carried to the next terminal dropped "not yet
-decided by the owner", the `/quick` line written there dropped "recommend", and the building
-terminal hid them from buyers and recorded it as her decision in the plan and a code comment.
-She had never been asked in that work, and wanted them offered.
+**Why:** in December 2026 a recommendation to hide lifetime memberships lost the words "not yet decided by the owner" on its way between terminals and was built as her decision (kinlia-web PR #311).
 
 ### What the human says is how it works (owner approved 2026-12-17)
 
@@ -67,9 +65,12 @@ Four rules, for every terminal, skill and agent:
    anything. (Refusing bad input, something sold out, or someone not signed in is ordinary and
    not covered.)
 4. **Never credit your own wording to a person.** "(owner, DATE)", or any "<name> said", must be
-   followed by that person's exact words. When the owner states a product rule, save it in her
-   words in `~/Sites/CLAUDE.md`, where every repo's terminal reads it, not only in one repo's
-   notes.
+   followed by that person's exact words. When the owner states a product rule, save it in her exact
+   words, with the date, in that area's owner-words file in `~/claude-pipeline-agents/claude-md/sites/`
+   (for example `kinlia-organizer-rules-owner-words.md`; start a new `kinlia-<area>-rules-owner-words.md`
+   for a new area), and add or update one line in that area's summary in `~/Sites/CLAUDE.md`, where
+   every repo's terminal reads it. Never paste her full words into `~/Sites/CLAUDE.md` itself: it must
+   stay small (owner approved 2026-12-25).
 
 Every `/cascade`, `/cascade-light`, `/waterfall` and `/quick` run shows the human, at the start
 and again at the top of its final report, what it thinks they said, and carries on without
@@ -79,15 +80,7 @@ human is the only one who can tell a real quote from a made-up one.
 The short form of these rules is the "HUMAN'S WORD RULE" block at the top of the plan, code and
 test agents and of `/finalize-plan` and `/critique`. Keep the copies in step with this section.
 
-**Why (kindra PR #2168, 2026-12-14 to 12-17):** on 2026-12-14 she said "there should only be one
-kind of membership. A subscription". Three days later a membership bought with a ticket was still
-a one-off charge. The terminal twice answered her rule by describing the code ("That kind is not
-a subscription", "There's one other way to buy a membership, and it works differently") and had a
-card asking her to "Decide" a point she had settled. It then built the right behavior as an
-option that no screen asks for, starting with a side case (a free ticket plus one membership),
-and refused the rest: a second membership, a free one, a lifetime one. Each refusal got a buyer
-sentence and a test, a checker added one mid-run, and a code comment credited "ONE membership" to
-her. Every reviewer compared the code to the plan; none compared the plan to her words.
+**Why:** three days after she said every membership is a subscription, the code still made a one-off charge. Terminals kept explaining the code instead of fixing it, and refusals she never asked for were built and credited to her (kindra PR #2168, December 2026).
 
 ### Check the real thing (owner approved 2026-12-24)
 
@@ -116,14 +109,7 @@ The short form is the "CHECK THE REAL THING" block near the top of every skill a
 `my-dna`, `styleguide` and `terminal-color`. Keep the copies identical and in step with this
 section.
 
-**Why (kindra PR #2193, 2026-12-23 to 12-24):** a `/quick` run added a "Log in to the organizer
-portal" button. It asked both website addresses for an answer, got 200 twice, and told her "Both
-website addresses loaded when I opened them." The production website has no organizer pages and
-gives the same generic page for a made-up address. On staging the button opened the phone-number
-step, for someone who had just set an email password, though `?method=email` opens the email form.
-The search for the login page's code had failed in the wrong folder and was never followed up. The
-pull request truthfully said "Seen in a browser": the page was looked at, and the button's
-destination never was. The one reviewer found no must-fix items.
+**Why:** a run reported a new button's two addresses as "loaded" because both answered 200. One page did not exist, the other opened the wrong step, and nobody had pressed the button (kindra PR #2193, December 2026).
 
 ### A message for the human stands on its own (owner approved 2026-12-22)
 
@@ -153,14 +139,7 @@ and Work Board cards.
 Where a skill's own instructions ask for brevity ("one line", "keep it brief"), this rule wins
 for anything the human has to understand or act on.
 
-**Why (kinlia-web Orders refund work, 2026-12-22):** a `/wrap` item read: "Blocked: Chrome is
-signed in to staging as a leader, who is allowed to refund. You: sign Chrome in to staging as an
-event organizer of a TEST community who is not a leader, then reply "do 1"... (#304, check
-3.384)". Her reply: "i have no idae what this mean". It had no technical words; it assumed she
-remembered the whole conversation. The terminal's second try (what this is about, why it could
-not be checked, what is needed, what is not known, whether it can wait) was clear. `/wrap` had
-asked for "one short sentence of detail" and "Keep it brief", and its own sample answer was
-written the same clipped way.
+**Why:** a `/wrap` item written in clipped labels assumed she remembered the whole conversation. Her reply: "i have no idae what this mean" (2026-12-22).
 
 ### One piece of work, all its repos, one terminal (owner decided 2026-12-22; NOT BUILT YET)
 
@@ -182,11 +161,7 @@ ask her again whether she wants cross-repo work. When a piece of work needs two 
 skills cannot build both halves in one run yet" and plan both halves together, as rule 2 of
 "What the human says is how it works" already requires.
 
-**Why:** notes carried between terminals lost her words (kinlia-web PR #311, 2026-12-15 to
-12-16), and a backend half shipped with no screen using it (kindra PR #2168, 2026-12-14 to
-12-17). The one-repo rule dates from the July 2026 tag-taxonomy incident, where a run edited a
-folder another terminal was using; the fix for that is a private working copy per repo, not one
-repo per run.
+**Why:** notes carried between terminals lost her words, and a backend half shipped with no screen using it (December 2026). The one-repo rule came from a July 2026 run that edited a folder another terminal was using; the fix for that is a private working copy per repo.
 
 ### Plan Mode — Do NOT auto-exit
 
@@ -222,7 +197,7 @@ Then once the topic is clear:
 2. **Tell her the sharing steps in the same message as the link, every time.** Sharing is done from the page's Share menu, not from the terminal. Say plainly: (a) set general access so anyone with the link can view; (b) invite the interns by email as Contributor (or Editor) so they can mark and add notes. The platform does not allow anonymous editing, and on a personal (non-Team) plan an outside person invited by email can only write while the page is NOT also shared by public link — say that trade-off out loud so she can choose.
 3. **After publishing, verify the shared store once** (an `ArtifactData` list of the collection the page writes) and say in one line what was and was not exercised.
 
-**Why:** on 2026-10-09 the staging-QA checklist was published with browser-only ticks and private sharing. The interns could not open it, and even once shared their marks would never have reached Gina. She had asked for team-usable pages repeatedly before; this is the rule that should have existed already.
+**Why:** on 2026-10-09 a QA checklist was published with browser-only ticks and private sharing, so the interns could not open it and their marks would never have reached her.
 
 ### Loose ends go on the Kinlia Work Board
 
@@ -265,11 +240,7 @@ any terminal that adds work to a branch by hand.
    If it could not look, the pull request's first line and the summary both say "Not seen in
    a browser yet", and the report does not call the pull request ready.
 
-**Why (kinlia-web product-checkout waterfall, 2026-11-28 to 2026-12-12):** a part with six
-lines of app code took seven plan-check rounds; a staging merge and a late fix reached
-staging with no reviewer, on a pull request that was not a draft; critique concerns were
-held for the final summary and lost when the conversation was condensed; staging was
-brought in only at the end, twelve days in; and nothing was seen in a browser before merge.
+**Why:** in a two-week kinlia-web run (2026-11-28 to 12-12) a late fix and a staging merge reached staging with no reviewer, concerns were lost, staging was brought in only at the end, and nothing was seen in a browser.
 
 ## NEVER auto-invoke multi-agent skills
 
@@ -291,7 +262,7 @@ If you proposed running a pipeline and the user replied ambiguously, you must AS
 
 Before a planning terminal says "the plan is ready", or prints a `/cascade`, `/cascade-light` or `/waterfall` line for the human to paste, all of this has happened in that same terminal:
 
-1. **The `plan-creator` agent wrote the plan.** The terminal does not write a cascade plan itself. If it already drafted one, the `plan-creator` rewrites it from the real code. The `plan-creator` hears none of the conversation, so the terminal gives it every decision the human made, in the human's exact words with the date. Before printing the cascade line it also saves, in `~/Sites/CLAUDE.md`, each of those decisions that is a product rule or changes what someone pays, in the human's words with the date (rule 4 of "What the human says is how it works"): the cascade's checkers never see the planning conversation, so a quote that is only in the plan cannot be traced and has to be taken out of the code or asked again. (2026-12-24, kindra membership card-fee-once: the move to a 0.7% Stripe Billing rate rested on "please change it" and a code comment on "why not?", both only "relayed" in the plan; the final audit failed on the comment and the critique left the rate change unconfirmed. Gina, 2026-12-24: "apply 3", said of a one-line description of this addition; the wording of these two sentences is Claude's, not hers.)
+1. **The `plan-creator` agent wrote the plan.** The terminal does not write a cascade plan itself. If it already drafted one, the `plan-creator` rewrites it from the real code. The `plan-creator` hears none of the conversation, so the terminal gives it every decision the human made, in the human's exact words with the date. Before printing the cascade line it also saves, in that area's owner-words file with one line in `~/Sites/CLAUDE.md`, each of those decisions that is a product rule or changes what someone pays, in the human's words with the date (rule 4 of "What the human says is how it works"): the cascade's checkers never see the planning conversation, so a quote that is only in the plan cannot be traced and has to be taken out of the code or asked again.
 2. **One finalize check has come back READY.** The terminal launches one fresh agent to run `/finalize-plan` on the plan. If the verdict is NEEDS WORK, the terminal tells the human in plain words what was found, has the `plan-creator` fix it, and checks again. A finding that needs the human's decision is asked right there, while the human is in the conversation.
 3. **Nothing that changes what gets built was decided after that READY.** If the human changes or adds such a decision afterwards, the `plan-creator` revises the plan and the finalize check runs again before any line is handed over. (This point is Claude's addition, taken from the incident below.)
 
@@ -299,7 +270,7 @@ Until all three are true, every message about the plan starts "The plan is not r
 
 Asking a planning terminal for a plan that will go to a cascade is the permission for these two launches (the `plan-creator` and the finalize check) for that plan only. They need no separate "yes /finalize-plan". It is not permission to start the cascade: "The terminal that wrote the plan never runs it" above is unchanged. `/quick` is the exception here too: it plans and builds in one terminal and has no finalize check.
 
-**Why (kindra membership-one-subscription cascade, 2026-12-22):** the planning terminal read the code for seven minutes, wrote the whole plan itself in one save, and told the owner "the plan is ready" four minutes later. The `plan-creator` never ran. The owner then chose a different payment design, the terminal changed the plan with eight edits in about thirty seconds, and the cascade started two minutes after that. The cascade's first finalize check failed 9 of its 12 basic items and found 11 mistakes that changed what would be built; the next five checks found 8, 5, 3, 1 and 1 more. Each round was a full check and a full rewrite by agents that had never heard the conversation. Five and a half hours after the cascade started, no code had been written.
+**Why:** on 2026-12-22 a planning terminal wrote a plan itself in minutes and handed it over. The cascade's checks then found dozens of mistakes over five and a half hours, before any code was written.
 
 ## Pipeline Agents — Source of Truth
 
@@ -322,16 +293,6 @@ A new skill is not finished until it is committed and pushed. "It works locally"
 
 **VERIFY, don't assume.** To check whether something is backed up, resolve it — `python3 -c "import os,sys;print(os.path.realpath(sys.argv[1]))" ~/.claude/skills/<name>/SKILL.md`. If the resolved path does not start with `/Users/ginalevy/claude-pipeline-agents/`, it is NOT backed up and that is a defect to fix immediately, not a fact to report and move past.
 
-**Why this rule is phrased as a rule and not a list (Sept 15, 2026):** this section used to enumerate skill names. Seven skills — including `build-app`, whose `patterns.md` holds every build-failure lesson paid for with burned EAS credits — existed nowhere but this laptop. `/cascade-light` was created Aug 25 with `mkdir ~/.claude/skills/cascade-light` + `Write`, and the repo was never opened. A new skill's name is by definition absent from a hand-typed list, so the list could never catch the one case that mattered. Worse, the gap was noticed twice and waved through both times: `/wrap` reported "outside this repo, so nothing to commit here — safe to close," and commit `479aac2`'s own message said "cascade-light (outside this repo) got the same preflight locally." Both treated "not backed up" as a property of the file rather than a defect. All skills were moved into the repo and symlinked on Sept 15, 2026.
+**Why:** until 2026-09-15 seven skills, including every build lesson, existed only on this laptop, because a hand-typed list of names could never include a new skill, and "not backed up" was twice reported as a fact instead of fixed.
 
 <!-- agentic-loop-detected -->
-## Detected Project Info
-
-- Runtime: Node.js
-
-
-
-
-
-
-*Auto-detected by agentic-loop. Edit freely.*
