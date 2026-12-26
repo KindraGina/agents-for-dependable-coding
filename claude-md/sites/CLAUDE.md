@@ -141,9 +141,13 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 21. Tickets and products are only sold on claimed communities. Do not raise unclaimed communities as a gap in anything about selling; TEST Claude being unclaimed is a staging quirk.
 22. Marking an event as "priority" is a Kinlia staff tool for putting events in emails, not something community event organizers or event hosts do. Leave it out of their work (2026-12-25).
 
-**Wanted by Gina on 2026-12-25, not built and not planned (her words are in the owner-words file; read them before planning any of it):** a second kind of event host who is shown on the event page to help with marketing and does not manage the event, with no limit on how many; a "show on event page" tick box for each event host; an "Invite" section on each event, where any kind of event host or a community leader pastes or uploads a list of people to invite by email or text; adding an event host by phone number as well as email, with no account needed first. Not settled by her: the name of the second kind ("Special host" or "Featured Host" were her ideas), and whether the event's creator chooses which event hosts can manage the event.
-
-**Two of her sentences disagree and she has not said which holds:** "The creator on kinlia also always has full access  Can never be removed." (2026-12-25) and rule 5 above (2026-12-23). Do not pick one.
+**Decided by Gina on 2026-12-25, not built and not planned on that day (her words are in the owner-words file; read them before planning any of it):**
+- Every person added to an event is an event host, with two tick boxes set by the event's creator: "Show on the event page" and "Can manage the event". An event host who is shown but cannot manage is called a "featured host"; it is there to help market the event, and there is no limit on how many an event has. Rules 1 to 22 above describe an event host who can manage.
+- Anyone can be added as a featured host, with no Kinlia account needed.
+- Each event gets an "Invite" section where any event host of that event, of either kind, or a community leader pastes or uploads a list of people and invites them by email or text. A featured host with no account who tries to invite gets a pop-up telling them to create an account. She called this "the thing in luma that i most want to include". The community "Invite people" panel already does this for communities.
+- An event host is added by phone number or by email, phone being the main way, because new accounts log in by phone only.
+- The public event page's "MESSAGE us on the Kinlia mobile app or Instagram" block is how a visitor contacts the host. Do not report a missing "contact the host" button as a gap.
+- A community leader can take an event's creator off (rule 5 stands).
 
 **Not decided by owner:** who may remove an assistant, beyond "an assitant can't remove another assistant" (until she says, the people who may change the event keep removing event assistants, as the code does).
 
