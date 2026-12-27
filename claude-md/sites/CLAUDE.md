@@ -200,6 +200,14 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 ---
 
+## Kinlia ticket pricing rules (owner decision, 2026-12-27) — read before any pay-what-you-want or ticket price work, in any repo
+
+Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-ticket-pricing-rules-owner-words.md`.
+
+1. A pay-what-you-want ticket whose host set the lowest amount to $0 can be bought for $0 (not built on 2026-12-27; plans in kindra, kinlia-web and KindraApp).
+
+---
+
 ## Kinlia event extras rules, such as parking or tent rental (owner decision, 2026-12-27) — read before any ticket-type or event add-on work, in any repo
 
 Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-event-extras-rules-owner-words.md`.
