@@ -138,6 +138,8 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 21. Tickets and products are only sold on claimed communities. Do not raise unclaimed communities as a gap in anything about selling; TEST Claude being unclaimed is a staging quirk.
 22. Marking an event as "priority" is a Kinlia staff tool for putting events in emails, not something community event organizers or event hosts do. Leave it out of their work (2026-12-25).
 
+23. Two people working on the same event is not rare (2026-12-26). One person's save removing what another person added is a bug to fix, never a "rare" to-do note.
+
 **Decided by Gina on 2026-12-25, not built and not planned on that day (her words are in the owner-words file; read them before planning any of it):**
 - Every person added to an event is an event host, with two tick boxes set by the event's creator: "Show on the event page" and "Can manage the event". An event host who is shown but cannot manage is called a "featured host"; it is there to help market the event, and there is no limit on how many an event has. Rules 1 to 22 above describe an event host who can manage.
 - Anyone can be added as a featured host, with no Kinlia account needed.
