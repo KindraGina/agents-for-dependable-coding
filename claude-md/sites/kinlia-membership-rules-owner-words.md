@@ -23,6 +23,8 @@ Her earlier decisions that still stand:
 - A host cannot end a lifetime membership. (2026-12-15)
 - Buyer-facing wording is "subscribe", never "join" ("join" means the community page in the app). (2026-12-17)
 - At event checkout a buyer can buy add-ons, memberships included, with no ticket. (2026-12-17)
+- Gina, 2026-12-27, asking for the plans `kindra docs/plans/2026-12-17-addons-without-ticket-at-event-checkout.md` and `kinlia-web docs/plans/2026-12-27-addons-without-ticket-website.md`: "Plan the server and website halves together, so a buyer on an event page can buy any add-on, memberships included, with no ticket. Also cover the Work Board card kindra:note:community-page-membership-for-someone-else: on a community page, buy several memberships at once or for someone else. Follow the membership rules in ~/Sites/CLAUDE.md."
+- Gina, 2026-12-23, asked "Should I remove the purchase limit completely?" (the server's limit of 10 product or membership purchases a minute, shared by every buyer on Kinlia because the server sees them all at one address): "yes. let's do the purchase limit in a differen tplan so we can finalize and merge 2190". Never put a per-address limit on purchases again. (Built as kindra PR #2212, open on 2026-12-27.)
 
 How to apply:
 - A membership bought with a ticket and one bought on its own must behave the same. Any difference in the code is a bug to fix, never a design to keep, explain or ask about.

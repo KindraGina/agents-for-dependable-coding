@@ -72,7 +72,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 2. A membership bought on its own and one bought at ticket checkout are the same thing and must behave the same. Any difference in the code is a bug, never a design to keep, explain or ask about.
 3. It can be free or paid, and monthly, yearly or lifetime. A lifetime membership is a one-time payment, and saying so to a host is correct.
 4. Memberships are never refunded. Monthly and yearly ones can be cancelled. A host cannot end a lifetime membership.
-5. A buyer can buy any number of memberships in one purchase, alone or with a ticket. At event checkout a buyer can buy add-ons, memberships included, with no ticket.
+5. A buyer can buy any number of memberships in one purchase, alone or with a ticket. At event checkout a buyer can buy add-ons, memberships included, with no ticket. On a community page a buyer can buy several memberships at once or for someone else (2026-12-27). There is no limit on purchases a minute (2026-12-23).
 6. A membership names who it is for. It can be bought for someone else, and then the buyer gives that person's name, email and phone. Never take the member's details from the ticket holders.
 7. Only the person whose card is charged can turn a cancelled paid membership back on. (Claude's reading: both people can cancel; on a free one both can undo.)
 8. When a membership is bought with a ticket, the card's fixed fee is charged once for the payment, not once per item. (Claude's reading: the first payment is a little less than a renewal, the page shows both amounts, and the host still gets the full listed price.)
@@ -189,6 +189,8 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 1. When a host who has already set up Stripe has a problem with their account, sales fall back to Kinlia's Stripe account, as tickets do. Products, services and community-page memberships should fall back too (agreed 2026-12-17, not built; Work Board card `kindra:note:products-switch-to-kinlia-stripe`).
 2. The fallback is for later trouble, not for the beginning. A host who has never set up Stripe is rightly told "Connect to Stripe before activating offerings." when switching on a PAID offering; never report that sentence as a bug, as "not built yet" or as a limit she did not ask for. A FREE offering needs no Stripe.
 3. There is no switch to Kinlia's Stripe for an event where every ticket is free.
+4. A new community with a new event never defaults to Kinlia's Stripe; the fallback is only for a community whose own Stripe was receiving money and then had a problem (2026-12-27). On that day the code switched new communities too, and a daily check undid the switch: Work Board card `kindra:note:stripe-fallback-daily-restore-flip-flop`.
+5. A community Kinlia runs with stand-in leaders has no paid offerings for sale (2026-12-27); do not plan or ask about that case.
 
 ---
 
