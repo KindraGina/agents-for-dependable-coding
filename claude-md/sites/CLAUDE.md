@@ -200,6 +200,15 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 ---
 
+## Kinlia rules for offerings sold on another website (owner decisions, 2026-12-27) — read before any "Book externally" or "Link to external store" work, in any repo
+
+Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-external-offerings-rules-owner-words.md`.
+
+1. When a host sells or books an offering on another website, the link they typed must show up for visitors (for a "Book externally" service: not built on 2026-12-27).
+2. "Book externally" services are left out of the add-ons shown while someone buys a ticket.
+
+---
+
 ## Kindra Production DB — current posture
 
 The production and staging database facts (engine version, instance names, endpoint, master users, parameter groups, deletion protection, certificate, snapshots, the nightly dump and the open TLS follow-up) are in `~/claude-pipeline-agents/claude-md/sites/kindra-prod-db-posture.md`. **Read it before any database, RDS, backup or server work, and keep it current there.** Never state a database fact from memory.
