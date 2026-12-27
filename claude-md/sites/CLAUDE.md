@@ -139,7 +139,7 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 22. Marking an event as "priority" is a Kinlia staff tool for putting events in emails, not something community event organizers or event hosts do. Leave it out of their work (2026-12-25).
 
 23. Two people working on the same event is not rare (2026-12-26). One person's save removing what another person added is a bug to fix, never a "rare" to-do note.
-24. A website visitor's message about an event goes to the community's leader, the event's creator and its event hosts, support@kinlia.com copied (2026-12-27; website box not built on that day).
+24. A website visitor's message about an event goes to the community's leader, the event's creator and its event hosts, support@kinlia.com copied. The box goes on both community pages and event pages (2026-12-27; website box not built on that day).
 
 **Decided by Gina on 2026-12-25, not built and not planned on that day (her words are in the owner-words file; read them before planning any of it):**
 - Every person added to an event is an event host, with two tick boxes set by the event's creator: "Show on the event page" and "Can manage the event". An event host who is shown but cannot manage is called a "featured host"; it is there to help market the event, and there is no limit on how many an event has. Rules 1 to 22 above describe an event host who can manage.
