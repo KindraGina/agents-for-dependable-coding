@@ -226,6 +226,8 @@ before executing that step. For kindraapp, the test reviewers will not approve w
 Anything unresolved that needs user input.
 ```
 
+**`## Planning Terminal`:** if the plan has this section, keep it exactly as it is in every revision, and copy it into every part when you split a plan. The build uses it to find the terminal that heard the human. Never write one yourself.
+
 ## Revision Format
 
 When revising, append to the plan:

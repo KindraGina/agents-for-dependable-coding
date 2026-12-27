@@ -1,6 +1,6 @@
 ---
 name: intent-check
-description: Run in the terminal that WROTE the plan, after /cascade, /cascade-light, /waterfall or /quick has built it, whether that ran in another terminal or (for /quick) in this same one. Checks the finished work against everything said in this planning conversation. Does it actually solve the problem we discussed? Is anything we talked about missing from the plan or the code? It does not defend the plan; it looks for where the work falls short. Read-only. Usage - /intent-check [path to plan file]
+description: Run in the terminal that WROTE the plan, after /cascade, /cascade-light, /waterfall or /quick has built it in another terminal. The builder starts it by itself by sending this terminal a message when it finishes; the user can also type it. Checks the finished work against everything said in this planning conversation. Does it actually solve the problem we discussed? Is anything we talked about missing from the plan or the code? It does not defend the plan; it looks for where the work falls short. Read-only. Usage - /intent-check [path to plan file]
 ---
 
 # /intent-check: Does the finished work solve what we discussed?
@@ -22,9 +22,11 @@ No Chrome tools, a sign-in is needed, or Chrome is already signed in and skips t
 The owner's workflow:
 1. Discuss an issue and write a plan in one terminal (the planning session).
 2. Run `/cascade`, `/cascade-light`, `/waterfall` or `/quick` on that plan in a second terminal.
-3. Come back to the planning session and run `/intent-check`.
+3. When the build finishes, the second terminal messages the planning session, which runs this check and sends the result back. The human reads it in the second terminal, followed by the builder's side. Nobody pastes anything. (Gina, 2026-12-26.)
 
-**A `/quick` that planned and built in this same terminal gets this check too.** (Gina, 2026-12-24: "if that terminal wrote the /quick plan and it is run in the same terminal, i should still run /intent-check.. because it finds things it missed.") You then wrote both the plan and the code, so the cardinal rule below covers your code as well: read the diff again from the files, not from memory of writing it.
+**If a builder's message started this check, read `check-back.md` in this folder first and follow its "In A" steps.** It says where to save the report, and that questions go in the report instead of stopping to ask. The human can still type `/intent-check` here at any time.
+
+**Older `/quick` runs planned and built in one terminal; if this is one, it gets this check too.** (Gina, 2026-12-24: "if that terminal wrote the /quick plan and it is run in the same terminal, i should still run /intent-check.. because it finds things it missed.") You then wrote both the plan and the code, so the cardinal rule below covers your code as well: read the diff again from the files, not from memory of writing it.
 
 **What each run leaves behind:** below, "the cascade" means whichever of the four ran. `/waterfall` has a `-waterfall.md` status file listing several plans; check every plan in it. `/quick` leaves only its one-page plan, the code and its Final Report (in the terminal that ran it), so a missing critique or audit file is normal there, not a finding. If its test counts are not in this conversation or on the pull request, say so.
 
@@ -43,7 +45,7 @@ You helped write this plan, so you are biased toward it. Correct for that:
 - **What was asked for** comes from THIS CONVERSATION: the owner's own words and the decisions made together. Quote the owner's words where you can. This is the one skill where the conversation is the source.
 - **What was built** comes ONLY from files read in THIS run, never from memory of what the plan "should" say. Read the plan as it is now (the cascade may have revised it), the code changes, and the cascade's own reports.
 
-**If this conversation was summarized** (a compaction summary appears earlier), early details may be lost. Say so at the top of the report, and ask the owner in one plain sentence whether anything important from early in the discussion is missing from your list.
+**If this conversation was summarized** (a compaction summary appears earlier), early details may be lost. Say so at the top of the report, and ask the owner there, in one plain sentence, whether anything important from early in the discussion is missing from your list.
 
 ## Assume the work is not merged and not yet checked on staging
 
@@ -69,7 +71,7 @@ Then write a second, separate list: **"My choices, not the human's"**. Everythin
 - The real pages: open each changed screen you can, and every page a new or changed button leads to, on staging and on production. Read that page's code on both branches. Compare what you see with what the run's report says it checked.
 - Test results: quote the final pass/fail counts from the cascade's reports. Don't rerun the suite unless a number looks wrong.
 
-If you can't find the cascade's output or the code, stop and ask the owner one plain question (for example: "Which folder did the cascade run in?"). Don't guess.
+If you can't find the cascade's output or the code, stop and ask one plain question (for example: "Which folder did the cascade run in?"): ask the builder if its message started this check, otherwise the owner. Don't guess.
 
 ### Step 3: Check each promise
 For each numbered item, record:
@@ -115,9 +117,9 @@ No shorthand either. Write every line in full sentences for someone who remember
 <one sentence: what to do next. Don't recommend committing or staging testing, since the owner does those anyway; recommend them only if something specific has to be done first>
 ```
 
-Put the evidence (file:line and pasted code) in the saved file, not in the chat summary. Save the full report next to the plan as `[plan-name]-intent-check.md`.
+Save the full report next to the plan as `[plan-name]-intent-check.md`, in two parts: `# Report for the human` holds exactly the report above, word for word, and `# Evidence` holds the file:line and pasted code. The evidence never goes in the chat summary. The builder shows the first part to the human unchanged, so it must make sense on its own.
 
 ## Rules
-- **Read-only.** Don't edit code or the plan, commit, or rerun the cascade. Report and wait for the owner's go-ahead before fixing anything. A fix starts a new plan discussion, as usual.
+- **Read-only, apart from saving the report.** Don't edit code or the plan, commit, or rerun the cascade. Report and wait for the owner's go-ahead before fixing anything. A fix starts a new plan discussion, as usual.
 - **No grading on effort.** A long, well-reviewed run that missed a promise is still "Partly".
 - **No softening.** If the answer is "No", lead with "No".

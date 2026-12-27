@@ -95,8 +95,10 @@ Look back through this conversation for every plan this terminal wrote or rewrot
 to be built with `/cascade`, `/cascade-light`, `/waterfall` or `/quick`. If the conversation was
 summarized, look for plan paths in the summary too. Check each plan on its own.
 
-This includes a `/quick` that planned and built the work in this same terminal: it still needs an
-`/intent-check` here, because the check finds things the build missed. A terminal that only RAN a
+Since 2026-12-26 the terminal that builds the plan starts this check here by itself when it
+finishes, so usually there is nothing to type. An older `/quick` that planned and built the work in
+this same terminal still needs an `/intent-check` here, because the check finds things the build
+missed. A terminal that only RAN a
 plan another terminal wrote owes nothing; that check belongs to the terminal that wrote the plan.
 
 The check is **done** only if `/intent-check` ran in this conversation after the work was built. A
@@ -112,11 +114,12 @@ line, look for its `-critique.md` or `-waterfall.md` file, find its branch with
 Then write one item per plan, using the matching "What you do":
 
 - **Not built yet:** give the exact line to paste into a fresh terminal and the folder to open it
-  in, then say to come back to this terminal when it finishes and type
-  `/intent-check <absolute plan path>`. If the plan has not passed its finalize check, the item
+  in, and say to leave this terminal open: the build contacts it by itself when it finishes. Run
+  `python3 ~/.claude/skills/intent-check/check-back.py stamp <absolute plan path>` first. If the plan has not passed its finalize check, the item
   starts "The plan is not ready yet:" and says what is missing, instead of giving a line to paste.
-- **Being built now:** leave this terminal open, and type `/intent-check <absolute plan path>` here
-  when the other terminal finishes.
+- **Being built now:** leave this terminal open. The other terminal starts the check here by itself
+  when it finishes, and shows the result there. If that build started before 2026-12-26, say to type
+  `/intent-check <absolute plan path>` here when it finishes instead.
 - **Built (merged or not):** type `/intent-check <absolute plan path>` here now.
 - **Cannot tell:** say so, and say what to look for in the other terminal.
 

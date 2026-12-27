@@ -1,10 +1,12 @@
 ---
-description: The default way to build a small change. One terminal, one short plan, code with tests, one review, one full test run, then a pull request to staging. No finalize rounds, no reviewer chain, no critique, no lessons step. Use for bug fixes and small features under roughly 300 lines of app code that do not move money. Usage - /quick [what to build or fix, or the path to a short plan]
+description: The default way to build a small change. Run in a fresh terminal on a one-page plan the planning terminal wrote. Code with tests, one review, one full test run, a pull request to staging, then the planning terminal checks the work and the builder answers. No finalize rounds, no reviewer chain, no critique, no lessons step. Use for bug fixes and small features under roughly 300 lines of app code that do not move money. Usage - /quick [path to the short plan]
 ---
 
 # /quick — Small change, start to pull request
 
-You do this work yourself, in this terminal, from start to finish. The only agent you launch is the one reviewer in Step 4. The whole run should take under an hour and need at most one or two replies from the owner.
+You build this yourself, in this terminal. The only agent you launch is the one reviewer in Step 4. The build should take under an hour and need at most one or two replies from the owner. The check at the end (Step 8) comes on top of that.
+
+**Two terminals, like the other build skills (Gina, 2026-12-26):** "we should still be able to do /quick this way as i found that /quick also makes mistakes and can benefit from a separate temrinal doing hte /intent-check." The planning terminal discusses the issue and writes the one-page plan; a fresh terminal builds it. `/quick` only decides how many steps the build has.
 
 **Why this exists (2026-11-29 process review):** over five weeks, a typical fix was 20 to 700 lines of app code, but it travelled with a 1,300 to 6,000 line plan, 25 to 60 agent runs, and 4 to 10 hours of machine work spread over days. An 18-line fix took 27 agent runs. The heavy process stays available for risky work. This is the lane for everything else.
 
@@ -29,6 +31,12 @@ Stop before writing anything and recommend `/cascade-light` or `/cascade` if the
 - **Is big**: you expect more than about 300 lines of app code (tests and docs don't count), or it is really several separate problems.
 
 If you only discover this partway through, stop then, say what you found in one or two sentences, and recommend the heavier process. Do not quietly carry on.
+
+## Fresh Terminal Check — before anything else
+
+Did THIS conversation discuss the issue with the human, or write or edit the plan? Then it does not build it, however the run was started. Do Steps 1 and 2 only (the two lines and the one-page plan, written in the repo it is for), run `python3 ~/.claude/skills/intent-check/check-back.py stamp <absolute plan path>`, and say: "The plan is written. Open a fresh terminal in `<folder>`, start Claude, and paste this line:" followed by `/quick <absolute plan path>` on its own. Then say that nothing else is needed from them: when the build finishes, it contacts this terminal by itself, so leave this one open if they can. Stop there.
+
+Otherwise this is the fresh terminal: carry on. If the plan path is missing, ask for it.
 
 ## Step 0 — Where am I (seconds, no questions)
 
@@ -57,11 +65,11 @@ Read the real code first: the functions you will change and whoever calls them. 
 - **Tests** — the handful of tests you will add, one line each.
 - **How to check it on staging** — numbered steps an intern can follow. Name the screen and button for each step only after grepping the website and app for the endpoint and reading the screen that calls it; an error or message you promise the tester will see must be text that screen actually displays, not a field in the server's reply. If no screen shows it, point the tester at the log line or history table that does. (2026-12-05, kindra staging SMS allow-list: the steps named a "send test" button the Reminders tab does not have and a reason no screen reads; testers would have been told to check their message length or add a phone number they already had.)
 
-**This plan has no `Verified References` section and no pasted command output.** You are the one writing the code minutes later, with the files open, so there is no hand-off for pasted evidence to protect. This is the stated exception to the plan-pasting rules in `~/Sites/CLAUDE.md`.
+**This plan has no `Verified References` section and no pasted command output.** The builder opens every file itself before changing it. This is the stated exception to the plan-pasting rules in `~/Sites/CLAUDE.md`.
 
-If you were given a path to a plan that already exists, use it as it is. Do not expand it.
+**In the fresh terminal, the plan already exists: use it as it is and do not expand it.** Read the real code and open the real page it is about anyway, before Step 3. If the plan is wrong about the code, fix the plan's line, and say so in the Final Report. If it is wrong about what the human said, stop and ask.
 
-**Show the human what you think they said, before building.** As soon as the plan is written, send one short message:
+**Show the human what you think they said, before building.** In the fresh terminal, once you have read the plan and the code, send one short message:
 
 ```
 This is what I understand you said:
@@ -122,7 +130,7 @@ Do not merge. Merging is the owner's call, because merging is what deploys stagi
 
 ## Step 7 — The Final Report (short form)
 
-This is the last message of the run, with every heading below. Use "None." rather than dropping a heading. Write each heading's content in full sentences for someone who remembers nothing from this terminal, per "A message for the human stands on its own" in `~/CLAUDE.md`: no fragments, no shorthand, and as many lines as it takes to be clear. Anything under "Recommendations and decisions for you" or "Staging checks" that needs the human says what it is about, why it is open, the steps, and whether it can wait. Technical details the human does not act on (the commit id, the branch name) stay on the **Plan** and **Saved** lines only. If a stop came after Step 6 started (a merge clash, a question), send the full report once that is answered and the pull request is open, never a short "it's done" note. It is the short form of the Final Report in Stage 4 of `skills/cascade/SKILL.md`. **Why (2026-12-11, owner request):** runs had stopped ending with a clear overview, and the owner had to ask for the conclusion.
+Send this with every heading below. Only the check-back (Step 8) comes after it. Use "None." rather than dropping a heading. Write each heading's content in full sentences for someone who remembers nothing from this terminal, per "A message for the human stands on its own" in `~/CLAUDE.md`: no fragments, no shorthand, and as many lines as it takes to be clear. Anything under "Recommendations and decisions for you" or "Staging checks" that needs the human says what it is about, why it is open, the steps, and whether it can wait. Technical details the human does not act on (the commit id, the branch name) stay on the **Plan** and **Saved** lines only. If a stop came after Step 6 started (a merge clash, a question), send the full report once that is answered and the pull request is open, never a short "it's done" note. It is the short form of the Final Report in Stage 4 of `skills/cascade/SKILL.md`. **Why (2026-12-11, owner request):** runs had stopped ending with a clear overview, and the owner had to ask for the conclusion.
 
 ```
 ## /quick Complete: [plan name] — [one everyday sentence: what it fixes or adds]
@@ -142,13 +150,17 @@ This is the last message of the run, with every heading below. Use "None." rathe
 **Saved:** [committed as <sha>, pushed, pull request <link> into <staging branch>, NOT merged / not saved, because ...]
 ```
 
-Put loose ends on the Kinlia Work Board. Then end the report by telling the human the one check left before closing: `/intent-check <absolute plan path>`, typed in the terminal that wrote the plan (this one, unless you were given a plan another terminal wrote). Do not run it yourself.
+Put loose ends on the Kinlia Work Board.
+
+## Step 8 — The check-back
+
+Read `~/.claude/skills/intent-check/check-back.md` in full and do its "In B" steps now, without asking: the planning terminal runs `/intent-check` on your work, you show the human its report word for word, you give your side point by point, and you stop. The run is not finished until that is done.
 
 ## What this skill never does
 
 - No `/finalize-plan`, no plan reviewers, no verification auditor, no `/critique`, no lessons step.
-- No review or audit files. The only document this run creates is the one plan.
-- No "shall I proceed?" between steps. The sanctioned stops are: the change belongs in a heavier process, Step 1 says don't build, a product decision only the owner can make (a new "no" for a buyer is always one), or tests that still fail after two tries.
+- No review or audit files. The only documents are the one plan and the two reports the check-back saves next to it.
+- No "shall I proceed?" between steps. The sanctioned stops are: the Fresh Terminal Check, the change belongs in a heavier process, Step 1 says don't build, a product decision only the owner can make (a new "no" for a buyer is always one), or tests that still fail after two tries.
 
 ## Plain language
 

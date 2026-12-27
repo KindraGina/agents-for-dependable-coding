@@ -38,7 +38,7 @@ Every claim, every file reference, every assertion must come from reading actual
 
 **A terminal that wrote or edited the plan may not run it.** Before any other step, answer one question from this conversation's own history (including any summary of its earlier part): before this run started, did THIS conversation draft the plan with the owner, write the plan file, or edit it? That includes the plan this one was split from.
 
-- **Yes:** STOP. Launch no agent and run no later stage. Tell the owner, in plain words: "I wrote (or edited) this plan, so I should not be the one to run it. Open a fresh terminal in `<folder the plan's Target names>`, start Claude, and paste this line:" followed by the one line on its own, with the plan's absolute path: `/cascade <absolute plan path>`. If the run was conditional ("if it needs three plans..."), say first what you decided and why, in one sentence. Then stay available in this terminal for `/intent-check` afterwards.
+- **Yes:** STOP. Launch no agent and run no later stage. Tell the owner, in plain words: "I wrote (or edited) this plan, so I should not be the one to run it. Open a fresh terminal in `<folder the plan's Target names>`, start Claude, and paste this line:" followed by the one line on its own, with the plan's absolute path: `/cascade <absolute plan path>`. Before giving the line, run `python3 ~/.claude/skills/intent-check/check-back.py stamp <absolute plan path>`, so the run can find its way back here. If the run was conditional ("if it needs three plans..."), say first what you decided and why, in one sentence. Then say that the run will contact this terminal by itself for the `/intent-check` when it finishes, so they should leave this one open if they can.
 - **No:** carry on to Stage 0.
 
 This applies however the run was started: typed as a slash command, or asked for in a sentence. There is no "run it here anyway".
@@ -223,13 +223,13 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 
 **If the critique verdict is REJECT, or the pipeline's final audit did not pass: save nothing.** Leave the work on disk and report.
 
-**Why (2026-11-29 process review):** the most common reason a finished cascade sat idle was a closing question such as "Should I commit, push and open a pull request?", often for hours, and the owner's answer was almost always yes. A pull request changes nothing on staging until it is merged, so opening one is safe to do unasked. The `/intent-check` in the planning terminal still happens before the merge.
+**Why (2026-11-29 process review):** the most common reason a finished cascade sat idle was a closing question such as "Should I commit, push and open a pull request?", often for hours, and the owner's answer was almost always yes. A pull request changes nothing on staging until it is merged, so opening one is safe to do unasked. The `/intent-check` by the planning terminal (Stage 5) still happens before the merge.
 
 ---
 
 ## Stage 4 — Done: the Final Report
 
-**The Final Report is the last message of every run, and it always has every section below.** `/cascade-light` and `/waterfall` use this same report; `/quick` uses a short form of it.
+**Every run sends the Final Report, and it always has every section below.** Only the check-back (Stage 5) comes after it. `/cascade-light` and `/waterfall` use this same report; `/quick` uses a short form of it.
 
 - **Nothing replaces it.** A stop after the critique (a merge clash at Stage 3.5, a lesson that needs the owner, any question) is not the end of the run. Ask the question; once it is answered and the work is saved, send the full Final Report with the updated **Saved** line. Never end with a short "it's done, here's the link" note.
 - **Fill it from the files, not from memory.** Long runs condense their own history. Before writing, re-read: the plan's `## Summary`, `## Proposed Changes` and `## Pipeline Results`, the critique file, and the lesson proposal and lesson evaluation files from this run.
@@ -284,8 +284,8 @@ A long `## Verified References` section is **evidence, not scope**: the repo's r
 ### Saved
 [Committed on <branch> as <sha>, pushed, pull request <link> into <staging branch> (draft if CONCERNS), NOT merged / NOT saved, because <merge conflict in <files> / critique REJECT / target is a production branch>, and the changes exist only on disk in <path>]
 
-[If APPROVE]: All stages passed. The one decision left is yours: merge the pull request to put it on staging.
-[If CONCERNS]: The pull request is a draft because of the concerns above. Tell me to fix them, or to mark it ready as it is.
+[If APPROVE]: All stages passed. Next, the planning terminal checks this against what you asked for. After that, the decision to merge is yours.
+[If CONCERNS]: The pull request is a draft because of the concerns above. Next, the planning terminal checks this against what you asked for. After that, tell me to fix the concerns, or to mark it ready as it is.
 [If REJECT]: The critique rejected the work. Nothing was saved. Details: [critique file path].
 ```
 
@@ -295,9 +295,15 @@ If the critique capped its verdict at CONCERNS because of unverified interaction
 
 ---
 
+## Stage 5 — The Check-Back
+
+Right after the Final Report, read `~/.claude/skills/intent-check/check-back.md` in full and do its "In B" steps, without asking: the planning terminal runs `/intent-check` on this work, you show the human its report word for word, you give the builder's side point by point, and you stop. The run is not finished until that is done. In this one stage you read the code yourself, to answer each point (an exception to Rule 1); you still change nothing. (Gina, 2026-12-26.)
+
+---
+
 ## Rules
 
-**THIS IS AUTOPILOT MODE — one invocation, all stages, no permission asks.** From `/cascade [plan]` to the Stage 4 summary, never ask "shall I proceed?", "want me to run X?", or any variant between stages. The ONLY sanctioned stops are the ones this file scripts: the Fresh Terminal Check, a failed Stage 0 preflight, a correction from the owner to the Stage 0.3 "what the plan says you said" message (the message itself does not wait), the Stage 0.4 real-user gate, the Stage 0.5 scope gate, a stale finalize verdict, finalize stalling on a repeated finding or hitting its 5-round ceiling with a repeat or build-changing finding (Stage 1 step 6), an uncommitted-changes or cross-repo conflict (Rules 9/10), the pipeline's own internal circuit breakers and safety valves, the pipeline's check before code review when the target branch has changed the same files, an `HUMAN QUESTION` from any agent (Rule 11), and a critique verdict of CONCERNS or REJECT. Everything else runs straight through. Two things that are NOT stops and NOT reasons for another round: a new answer from the human after the coder has started (Rule 12: it becomes a follow-up), and a post-build round whose findings are all wording-only (the pipeline's "WORDING-ONLY FINDINGS" section: fixed on the spot). Announcements (Rule 3, Rule 5's pipeline-choice report) are status updates that do NOT wait for a reply — say it and keep moving; the user can interrupt to override.
+**THIS IS AUTOPILOT MODE — one invocation, all stages, no permission asks.** From `/cascade [plan]` to the end of Stage 5, never ask "shall I proceed?", "want me to run X?", or any variant between stages. The ONLY sanctioned stops are the ones this file scripts: the Fresh Terminal Check, a failed Stage 0 preflight, a correction from the owner to the Stage 0.3 "what the plan says you said" message (the message itself does not wait), the Stage 0.4 real-user gate, the Stage 0.5 scope gate, a stale finalize verdict, finalize stalling on a repeated finding or hitting its 5-round ceiling with a repeat or build-changing finding (Stage 1 step 6), an uncommitted-changes or cross-repo conflict (Rules 9/10), the pipeline's own internal circuit breakers and safety valves, the pipeline's check before code review when the target branch has changed the same files, an `HUMAN QUESTION` from any agent (Rule 11), and a critique verdict of CONCERNS or REJECT. Everything else runs straight through. Two things that are NOT stops and NOT reasons for another round: a new answer from the human after the coder has started (Rule 12: it becomes a follow-up), and a post-build round whose findings are all wording-only (the pipeline's "WORDING-ONLY FINDINGS" section: fixed on the spot). Announcements (Rule 3, Rule 5's pipeline-choice report) are status updates that do NOT wait for a reply — say it and keep moving; the user can interrupt to override.
 
 1. **You are an orchestrator.** You do NOT read code, write code, review plans, or make implementation decisions. You invoke skills and agents and pass results between them.
 

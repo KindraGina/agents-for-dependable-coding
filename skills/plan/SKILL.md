@@ -60,7 +60,7 @@ Use the Agent tool to launch the `plan-creator` agent:
    - Number of files to change
    - Whether tests are included
    - That one finalize check passed, and in which round
-4. Say what you recommend next, in one sentence, and give the one line to paste into a fresh terminal (`/cascade <absolute plan path>`, `/cascade-light <absolute plan path>`, or `/quick ...` for a small change that moves no money). Do not start that run from this terminal.
+4. Run `python3 ~/.claude/skills/intent-check/check-back.py stamp <absolute plan path>`, so the build can send its report back to this terminal. Then say what you recommend next, in one sentence, and give the one line to paste into a fresh terminal (`/cascade <absolute plan path>`, `/cascade-light <absolute plan path>`, or `/quick ...` for a small change that moves no money). Do not start that run from this terminal.
 
 **Why (2026-12-22, kindra membership-one-subscription):** a planning terminal wrote a plan itself after seven minutes of reading and called it ready. The cascade's first finalize check found 11 mistakes that changed what would be built, and the run spent five and a half hours on the plan before any code was written.
 

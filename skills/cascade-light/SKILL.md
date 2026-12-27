@@ -37,7 +37,7 @@ Every claim, every file reference, every assertion must come from reading actual
 
 ## Before Stage 0 — Fresh Terminal Check (added 2026-12-01)
 
-**A terminal that wrote or edited the plan may not run it.** Apply the Fresh Terminal Check exactly as written in `skills/cascade/SKILL.md`, before any other step. If this conversation drafted, wrote or edited the plan before this run started: STOP, launch nothing, and give the owner the one line to paste into a fresh terminal: `/cascade-light <absolute plan path>`. There is no "run it here anyway".
+**A terminal that wrote or edited the plan may not run it.** Apply the Fresh Terminal Check exactly as written in `skills/cascade/SKILL.md`, before any other step. If this conversation drafted, wrote or edited the plan before this run started: STOP, launch nothing, record this terminal in the plan as that check says (`check-back.py stamp`), and give the owner the one line to paste into a fresh terminal: `/cascade-light <absolute plan path>`. There is no "run it here anyway".
 
 ---
 
@@ -179,7 +179,7 @@ Do exactly what Stage 3.5 of `skills/cascade/SKILL.md` says: commit only this ru
 
 ## Stage 4 — Done: the Final Report
 
-Send the **Final Report** exactly as written in Stage 4 of `skills/cascade/SKILL.md`: every section, filled from the files rather than memory, with the first line `## /cascade-light Complete: [plan name] — [one everyday sentence]` and **Pipeline:** `/pipeline-light`. It is the last message of the run. If anything stopped the run after the critique (a merge clash, a lesson that needs the owner), send the full report once that is answered and the work is saved, never a short "it's done" note. (2026-12-11, owner request: runs had stopped ending with the full overview.)
+Send the **Final Report** exactly as written in Stage 4 of `skills/cascade/SKILL.md`: every section, filled from the files rather than memory, with the first line `## /cascade-light Complete: [plan name] — [one everyday sentence]` and **Pipeline:** `/pipeline-light`. Only the check-back (Stage 5) comes after it. If anything stopped the run after the critique (a merge clash, a lesson that needs the owner), send the full report once that is answered and the work is saved, never a short "it's done" note. (2026-12-11, owner request: runs had stopped ending with the full overview.)
 
 Fill **Saved** from `git status --short`, `git log origin/<branch>..HEAD` and `gh pr view --json url,isDraft,state` run at this moment — never call the work finished or "ready for your review before merge" without it. **Why (2026-10-10, kindra login-history fix):** the cascade-light summary said "Coding stage: finished" and listed staging checks while nothing was committed, so the work could not reach staging.
 
@@ -187,9 +187,15 @@ If the critique capped its verdict at CONCERNS because of unverified interaction
 
 ---
 
+## Stage 5 — The Check-Back
+
+Do Stage 5 of `skills/cascade/SKILL.md`, right after the Final Report and without asking. The steps are in `~/.claude/skills/intent-check/check-back.md`. The run is not finished until that is done.
+
+---
+
 ## Rules
 
-**THIS IS AUTOPILOT MODE — one invocation, all stages, no permission asks.** From `/cascade-light [plan]` to the Stage 4 summary, never ask "shall I proceed?", "want me to run X?", or any variant between stages. The ONLY sanctioned stops are the ones this file scripts: the Fresh Terminal Check, a failed Stage 0 preflight, a correction from the owner to the Stage 0.3 "what the plan says you said" message (the message itself does not wait), the Stage 0.4 real-user gate, the Stage 0.5 scope gate, a stale finalize verdict, finalize stalling on a repeated finding or hitting its 5-round ceiling with a repeat or build-changing finding (Stage 1 step 6), the needs-full-pipeline escalation (Rule 5), the protected-branch check (Rule 7), an uncommitted-changes or cross-repo conflict (Rules 9/10), the pipeline's own internal circuit breakers and safety valves, an `HUMAN QUESTION` from any agent (Rule 11 of `skills/cascade/SKILL.md`, which applies here exactly as written: no stage adds a "no", and done means the human's sentence is true), and a critique verdict of CONCERNS or REJECT. Everything else runs straight through. Announcements (Rule 3) are status updates that do NOT wait for a reply — say it and keep moving; the user can interrupt to override.
+**THIS IS AUTOPILOT MODE — one invocation, all stages, no permission asks.** From `/cascade-light [plan]` to the end of Stage 5, never ask "shall I proceed?", "want me to run X?", or any variant between stages. The ONLY sanctioned stops are the ones this file scripts: the Fresh Terminal Check, a failed Stage 0 preflight, a correction from the owner to the Stage 0.3 "what the plan says you said" message (the message itself does not wait), the Stage 0.4 real-user gate, the Stage 0.5 scope gate, a stale finalize verdict, finalize stalling on a repeated finding or hitting its 5-round ceiling with a repeat or build-changing finding (Stage 1 step 6), the needs-full-pipeline escalation (Rule 5), the protected-branch check (Rule 7), an uncommitted-changes or cross-repo conflict (Rules 9/10), the pipeline's own internal circuit breakers and safety valves, an `HUMAN QUESTION` from any agent (Rule 11 of `skills/cascade/SKILL.md`, which applies here exactly as written: no stage adds a "no", and done means the human's sentence is true), and a critique verdict of CONCERNS or REJECT. Everything else runs straight through. Announcements (Rule 3) are status updates that do NOT wait for a reply — say it and keep moving; the user can interrupt to override.
 
 1. **You are an orchestrator.** You do NOT read code, write code, review plans, or make implementation decisions. You invoke skills and agents and pass results between them.
 
