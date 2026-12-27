@@ -120,7 +120,7 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 
 **Event assistants**
 
-12. Event assistants are there to check people in. They see the tickets and ticket orders of every event they assist, with the buyer's email, phone and payment, whatever else they are in the community. They can download the ticket spreadsheet, for checking people in by hand with no internet (2026-12-25). They should be able to mark add-ons such as a T-shirt as handed out (not built; never treat that refusal as the intended rule).
+12. Event assistants are there to check people in, with the phone app (2026-12-26; the app screen is not built). They see the tickets and ticket orders of every event they assist, with the buyer's email, phone and payment, whatever else they are in the community. They can download the ticket spreadsheet, for checking people in by hand with no internet (2026-12-25). They should be able to mark add-ons such as a T-shirt as handed out (not built; never treat that refusal as the intended rule).
 13. Event assistants cannot change the event, cannot refund, and do not see the overall money collected or earned. They cannot email an event's ticket holders, but they can resend a buyer's confirmation email, from the app's check-in pages (2026-12-25).
 
 **Contact details (email and phone)**

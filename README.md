@@ -10,11 +10,11 @@ This is a set of markdown-based agent prompts and skill playbooks that turn Clau
 
 | The work | Run | What happens |
 |----------|-----|--------------|
-| A small fix or small feature (under roughly 300 lines of app code, no money involved) | `/quick` | One terminal: a one-page plan, code with tests, one review, one full test run, then a pull request into staging. |
+| A small fix or small feature (under roughly 300 lines of app code, no money involved) | `/quick` | Builds a one-page plan from the planning terminal: code with tests, one review, one full test run, then a pull request into staging. |
 | Anything bigger, with a plan already drafted | `/cascade` | Checks the plan, builds it, reviews it, then critiques the result. Uses the light pipeline unless the plan moves money or restructures stored data; then it uses the full pipeline with every reviewer. |
 | A plan that turns out to be several separate problems | `/waterfall` | Runs each part as its own cascade, one after another, in one terminal, with one pull request at the end. |
 
-Every one of these ends the same way: the run commits its own work, pushes the feature branch and opens a pull request into the staging branch. It never merges; merging is the owner's decision.
+Every one of these ends the same way: the run commits its own work, pushes the feature branch and opens a pull request into the staging branch. It then sends its report to the terminal that wrote the plan, which runs `/intent-check`; the builder shows that report and answers it. It never merges; merging is the owner's decision.
 
 ## Architecture
 
@@ -55,7 +55,7 @@ Chains finalize → pipeline → critique in one command, then saves the work as
 
 ### `/quick`
 
-The lane for small changes. No finalize rounds, no reviewer chain, no critique: the session writes a one-page plan, builds it with tests, gets one review, runs the full test suite once and opens the pull request. It stops and recommends `/cascade` if the change moves money, rewrites stored data, or is bigger than about 300 lines of app code.
+The lane for small changes. No finalize rounds, no reviewer chain, no critique: the planning terminal writes a one-page plan, and a fresh terminal builds it with tests, gets one review, runs the full test suite once and opens the pull request. It stops and recommends `/cascade` if the change moves money, rewrites stored data, or is bigger than about 300 lines of app code.
 
 ### `/waterfall`
 
@@ -63,7 +63,7 @@ For a plan that is really several separate problems. Runs each one through the c
 
 ### `/intent-check`
 
-Run in the terminal where the plan was discussed, after a cascade finishes elsewhere. It checks the finished work against everything said in that planning conversation, which the cascade's own agents never see.
+Runs in the terminal where the plan was discussed. The build run starts it by itself when it finishes, shows the result and answers it (`skills/intent-check/check-back.md`). It checks the finished work against everything said in that planning conversation, which the cascade's own agents never see.
 
 ### `/critique` — Adversarial post-pipeline audit
 
@@ -154,7 +154,7 @@ The rules in this system weren't designed theoretically — each one exists beca
 
 | Skill | How to run it | What it does |
 |-------|---------------|--------------|
-| [`/quick`](skills/quick/SKILL.md) | `/quick [what to build or fix, or the path to a short plan]` | The default way to build a small change. One terminal, one short plan, code with tests, one review, one full test run, then a pull request to staging. No finalize rounds, no reviewer chain, no critique, no lessons step. |
+| [`/quick`](skills/quick/SKILL.md) | `/quick [path to the short plan]` | The default way to build a small change. Run in a fresh terminal on a one-page plan the planning terminal wrote. Code with tests, one review, one full test run, a pull request to staging, then the planning terminal checks the work and the builder answers. |
 | [`/cascade`](skills/cascade/SKILL.md) | `/cascade [path to plan file]` | End-to-end plan-to-critique cascade. Run this AFTER you and the Plan Creator have finished drafting the plan together. Chains finalize-plan → pipeline (or pipeline-light) → critique in sequence, with automatic revision loops where needed. |
 | [`/cascade-light`](skills/cascade-light/SKILL.md) | `/cascade-light [path to plan file]` | Lightweight plan-to-critique cascade. Run this AFTER you and the Plan Creator have finished drafting the plan together. Chains finalize-plan → pipeline-light → critique in sequence, with automatic revision loops where needed. |
 | [`/waterfall`](skills/waterfall/SKILL.md) | `/waterfall plan-a.md plan-b.md ... \| /waterfall big-plan.md \| /waterfall <waterfall status file> (to resume)` | Run several plans one after another in ONE terminal, each as a full cascade (finalize → pipeline → critique), on one branch, with one PR at the end. |
@@ -169,7 +169,7 @@ The rules in this system weren't designed theoretically — each one exists beca
 | [`/plan`](skills/plan/SKILL.md) | `/plan` | Create an implementation plan using the plan-creator agent with strict verified references. Use when you want a formal plan that will go through the pipeline. |
 | [`/finalize-plan`](skills/finalize-plan/SKILL.md) | `/finalize-plan [path to plan file]` | Pre-pipeline gate. Run this AFTER drafting a plan but BEFORE running /pipeline or /pipeline-light. Verifies the plan is comprehensive, every code reference has pasted grep/read evidence, no internal contradictions, no cross-repo bleed, and tests are specific. |
 | [`/review-plan`](skills/review-plan/SKILL.md) | `/review-plan` | Run iterative review loops on an existing plan with the human in the loop. Reviews the plan, shows you the feedback, and you decide what to change before each next round. |
-| [`/intent-check`](skills/intent-check/SKILL.md) | `/intent-check [path to plan file]` | Run in the terminal that WROTE the plan, after /cascade, /cascade-light, /waterfall or /quick has built it, whether that ran in another terminal or (for /quick) in this same one. Checks the finished work against everything said in this planning conversation. |
+| [`/intent-check`](skills/intent-check/SKILL.md) | `/intent-check [path to plan file]` | Run in the terminal that WROTE the plan, after /cascade, /cascade-light, /waterfall or /quick has built it in another terminal. The builder starts it by itself by sending this terminal a message when it finishes; the user can also type it. |
 
 ### Code review and checking
 
