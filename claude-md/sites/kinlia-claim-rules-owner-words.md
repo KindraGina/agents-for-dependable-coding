@@ -19,3 +19,12 @@ Gina, 2026-12-24, on what happens when a claim is approved: "for every placehold
 What this means (Claude's reading, not her words): a community led only by placeholder (stand-in) accounts can be claimed. One a real person leads cannot; the host is told who leads it and to ask for an invite. The list lives in kindra `CommunityClaim` (`@placeholder_leader_emails`); never write a second list. gina@kindra.life is also the account that stands in as creator while a real leader's Stripe is broken (the real leader is then in `original_creator_id`); that community has a real leader.
 
 Gina, 2026-12-25, after being told that a stand-in can stay on as co-leader when a real person already leads the community and someone else's claim is approved: "we shuld remove the stand-in once a real person is added. that can be done manually or automatically." (Not built for that case on 2026-12-25.)
+
+Gina, 2026-12-27, asking a KindraApp terminal for a plan: "let a host claim a community in the app the same way as on the website." (Not built on 2026-12-27; plan: KindraApp `docs/plans/2026-12-27-claim-community-in-app.md`.)
+
+Her earlier words about how claiming works, copied on 2026-12-27 from kinlia-web pull request 327, its plan `docs/plans/2026-12-17-community-claim-fixes.md` and the Work Board card `KindraApp:note:community-claim-in-app`, because they were not in this file:
+- 2026-12-17, about the app and the website: "They might be working differently and i want to make sure they work the same."
+- 2026-12-22: "the form should require them to answer what their role is"
+- 2026-12-22: "please add a back link on the claim form."
+- 2026-12-22, about someone whose claim is waiting: "she should be able to start another community."
+- 2026-12-22: "yes when a leader clicks add a community they should also get is this your community."

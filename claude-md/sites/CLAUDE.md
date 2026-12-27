@@ -161,6 +161,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 2. A community a real person leads cannot be claimed. The site still asks "is this your community?", then says it already has a leader, names the leader, and tells the person to ask for an invitation as another leader.
 3. Which accounts are placeholders is listed in one place only, kindra `CommunityClaim` (`@placeholder_leader_emails`); her words name them. Never write a second list. One of them also stands in as creator while a real leader's Stripe is broken (the real leader is then in `original_creator_id`); that community has a real leader.
 4. Every leader has a name and every community has a leader. Do not build or ask about a leader with no name or a community with no leader.
+5. Claiming works the same in the app as on the website: people who already lead a community are asked too, role is required, the form has a way back, and someone with a waiting claim can start another community (2026-12-17 to 2026-12-27; not built in the app on 2026-12-27).
 
 ---
 
