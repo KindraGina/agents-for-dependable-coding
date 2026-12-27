@@ -112,7 +112,7 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 **The event's team**
 
 6. Only the event's creator, the community's leaders and Kinlia staff can add or remove an event host. An event host cannot. Hosts are added and removed; there is no "Change host" (2026-12-26).
-7. Anyone working on an event, event assistants included, can add an event assistant to it. Nobody can add one to an event that is not their own. An event assistant cannot remove another event assistant.
+7. Anyone working on an event, event assistants included, can add an event assistant to it. Nobody can add one to an event that is not their own. An event assistant cannot remove another event assistant. An event assistant can open their event's Team tab on the website to add one (2026-12-27; not built on that day).
 8. Team members can be added by email or by phone number, ignoring capital letters in the email.
 9. Community event organizer and event host are two different things, on purpose. A community event organizer can also be added as an event host of someone else's event, and then manages that one too. Never put an event host on the community's list of event organizers, and never treat the two records being separate as a bug.
 10. A person added as an event host gets an email saying they were added and need to create an account to log in with their phone number. This must work whether they were added by email or by phone.
@@ -120,7 +120,7 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 
 **Event assistants**
 
-12. Event assistants are there to check people in, with the phone app (2026-12-26; the app screen is not built). They see the tickets and ticket orders of every event they assist, with the buyer's email, phone and payment, whatever else they are in the community. They can download the ticket spreadsheet, for checking people in by hand with no internet (2026-12-25). They should be able to mark add-ons such as a T-shirt as handed out, later, in the app's check-in section (not built; never treat that refusal as the intended rule).
+12. Event assistants are there to check people in, with the phone app (2026-12-26), where check-in is already built (2026-12-27). They see the tickets and ticket orders of every event they assist, with the buyer's email, phone and payment, whatever else they are in the community. They can download the ticket spreadsheet, for checking people in by hand with no internet (2026-12-25). They should be able to mark add-ons such as a T-shirt as handed out, later, in the app's check-in section (not built; never treat that refusal as the intended rule).
 13. Event assistants cannot change the event, cannot refund, and do not see the overall money collected or earned. They cannot email an event's ticket holders, but they can resend a buyer's confirmation email, from the app's check-in pages (2026-12-25).
 
 **Contact details (email and phone)**
