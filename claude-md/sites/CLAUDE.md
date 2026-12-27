@@ -111,7 +111,7 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 
 **The event's team**
 
-6. Only the event's creator, the community's leaders and Kinlia staff can add or remove an event host. An event host cannot.
+6. Only the event's creator, the community's leaders and Kinlia staff can add or remove an event host. An event host cannot. Hosts are added and removed; there is no "Change host" (2026-12-26).
 7. Anyone working on an event, event assistants included, can add an event assistant to it. Nobody can add one to an event that is not their own. An event assistant cannot remove another event assistant.
 8. Team members can be added by email or by phone number, ignoring capital letters in the email.
 9. Community event organizer and event host are two different things, on purpose. A community event organizer can also be added as an event host of someone else's event, and then manages that one too. Never put an event host on the community's list of event organizers, and never treat the two records being separate as a bug.
@@ -120,7 +120,7 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 
 **Event assistants**
 
-12. Event assistants are there to check people in, with the phone app (2026-12-26; the app screen is not built). They see the tickets and ticket orders of every event they assist, with the buyer's email, phone and payment, whatever else they are in the community. They can download the ticket spreadsheet, for checking people in by hand with no internet (2026-12-25). They should be able to mark add-ons such as a T-shirt as handed out (not built; never treat that refusal as the intended rule).
+12. Event assistants are there to check people in, with the phone app (2026-12-26; the app screen is not built). They see the tickets and ticket orders of every event they assist, with the buyer's email, phone and payment, whatever else they are in the community. They can download the ticket spreadsheet, for checking people in by hand with no internet (2026-12-25). They should be able to mark add-ons such as a T-shirt as handed out, later, in the app's check-in section (not built; never treat that refusal as the intended rule).
 13. Event assistants cannot change the event, cannot refund, and do not see the overall money collected or earned. They cannot email an event's ticket holders, but they can resend a buyer's confirmation email, from the app's check-in pages (2026-12-25).
 
 **Contact details (email and phone)**
@@ -134,7 +134,7 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 **Other**
 
 19. A community event organizer or event host who is not a community leader cannot edit the community's products. Messaging the whole community (announcements) stays with community leaders; a leader can send the invitation or make that person a community leader.
-20. A community event organizer or event host whose account has no email gets a pop-up when they do something that needs one, saying an email is required. The email they give is saved to their account and they are told it is being saved. This needs the server and the website together.
+20. A community event organizer or event host whose account has no email gets a pop-up saying an email is required only when sending a reminder, announcement or message, so people can reply (2026-12-26). Saving, refunding, resending and marking items must not need one. The email they give is saved to their account and they are told it is being saved. This needs the server and the website together.
 21. Tickets and products are only sold on claimed communities. Do not raise unclaimed communities as a gap in anything about selling; TEST Claude being unclaimed is a staging quirk.
 22. Marking an event as "priority" is a Kinlia staff tool for putting events in emails, not something community event organizers or event hosts do. Leave it out of their work (2026-12-25).
 
