@@ -1,0 +1,9 @@
+# Kinlia event extras (parking, tent rental) rules: Gina's exact words
+
+The short summary is in `~/Sites/CLAUDE.md`. Quote Gina from here. New decisions are added at the bottom, in her exact words with the date.
+
+Gina, 2026-12-27, after Claude explained that the old admin panel's "Add Add-On" button makes an extra for one event and that Claude found no such button in the organizer portal: "but there is another issue... does the current portal allow add-ons like parking or tent rental on events? It should have the same functional as the old admin panel. Please advise."
+
+(Claude's reading, not her words: a person setting up an event's tickets in the organizer portal should be able to add an extra that belongs to that one event, as "Add Add-On" does in the old panel. How it looks and what it is called were not decided by owner on that day.)
+
+Where the code stood on 2026-12-27 (kinlia-web `origin/staging` 54476cd, kindra `origin/develop` 1a2c97fb3): not possible in the portal. `TicketTypeEditor.tsx` never sends `is_addon`. The server accepts it (`ticket_type.ex` casts `:is_addon`). The portal's products have only a community, not an event (`marketplace/product.ex`), so one ticked "As an add-on at event checkout" is offered at every event of the community.

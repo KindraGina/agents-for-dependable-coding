@@ -200,6 +200,14 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 ---
 
+## Kinlia event extras rules, such as parking or tent rental (owner decision, 2026-12-27) — read before any ticket-type or event add-on work, in any repo
+
+Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-event-extras-rules-owner-words.md`.
+
+1. The organizer portal must offer add-ons on events, such as parking or tent rental, the way the old admin panel does (not built on 2026-12-27).
+
+---
+
 ## Kinlia rules for offerings sold on another website (owner decisions, 2026-12-27) — read before any "Book externally" or "Link to external store" work, in any repo
 
 Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-external-offerings-rules-owner-words.md`.
