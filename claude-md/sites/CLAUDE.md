@@ -140,6 +140,7 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 
 23. Two people working on the same event is not rare (2026-12-26). One person's save removing what another person added is a bug to fix, never a "rare" to-do note.
 24. A website visitor's message about an event goes to the community's leader, the event's creator and its event hosts, support@kinlia.com copied. The box goes on both community pages and event pages (2026-12-27; website box not built on that day).
+25. The phone number is the source of truth for an account, on the website and in the app. Someone who logs in with an email and has no phone number is prompted to add one (2026-12-27; not built on that day).
 
 **Decided by Gina on 2026-12-25, not built and not planned on that day (her words are in the owner-words file; read them before planning any of it):**
 - Every person added to an event is an event host, with two tick boxes set by the event's creator: "Show on the event page" and "Can manage the event". An event host who is shown but cannot manage is called a "featured host"; it is there to help market the event, and there is no limit on how many an event has. Rules 1 to 22 above describe an event host who can manage.
