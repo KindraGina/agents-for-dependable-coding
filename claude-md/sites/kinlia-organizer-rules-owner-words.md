@@ -152,3 +152,9 @@ Gina, 2026-12-27, evening, answering the final report on the event's Team tab (k
 
 Gina, 2026-12-28, on who gets a website visitor's message about an event, shown again the question "should a message about an event also go to the event's creator and its event hosts, along with the community's main leader?":
 - "agree yes. but what if there are five hosts? it should only go to the event creator not all the hosts." This replaces her 2026-12-27 "YES" as far as event hosts go. Do not ask her this again. (Claude's reading, not her words: the community's main leader and the event's creator get it, support@kinlia.com copied; event hosts do not. On that day the code on staging, kindra pull request #2216, still wrote to every event host.)
+
+Gina, 2026-12-28, on the limits and the robot trap in "Message the host", answering the planning terminal's check of the finished button (kinlia-web pull request 391):
+- On how many messages one person can send: "we can keep this at 5 messages in case of an emergency.. no more than 5 an hour and no more than 8 in a day." This replaces Claude's 3 an hour. Do not ask her this again.
+- On also counting 3 messages an hour per internet connection, so that people on one Wi-Fi share the count: "i dont' think the internet connection is a thing." (Claude's reading, not her words: the count per internet connection comes out, and only the visitor's email address is counted.)
+- On the hidden box that catches robots: "yes i liek the hidden box that catches robots allthough many people might be using agents so we don't want to lsoe them  right?" (Claude's reading, not her words: the box stays, and a person whose AI assistant fills in the form for them must still get through.)
+- None of this was built on that day: the server still counted 3 an hour per email address and 3 per internet connection.
