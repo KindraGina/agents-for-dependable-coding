@@ -139,7 +139,7 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 22. Marking an event as "priority" is a Kinlia staff tool for putting events in emails, not something community event organizers or event hosts do. Leave it out of their work (2026-12-25).
 
 23. Two people working on the same event is not rare (2026-12-26). One person's save removing what another person added is a bug to fix, never a "rare" to-do note.
-24. A website visitor's message about an event goes to the community's leader, the event's creator and its event hosts, support@kinlia.com copied. The box goes on both community pages and event pages (2026-12-27; website box not built on that day).
+24. A website visitor's message about an event goes to the community's leader, the event's creator and its event hosts, support@kinlia.com copied. The box goes on both community pages and event pages (2026-12-27; website box not built on that day). Never on an event from an unclaimed community: see claim rule 6.
 25. The phone number is the source of truth for an account, on the website and in the app. Someone who logs in with an email and has no phone number is prompted to add one (2026-12-27; not built on that day).
 
 **Decided by Gina on 2026-12-25, not built and not planned on that day (her words are in the owner-words file; read them before planning any of it):**
@@ -163,6 +163,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 3. Which accounts are placeholders is listed in one place only, kindra `CommunityClaim` (`@placeholder_leader_emails`); her words name them. Never write a second list. One of them also stands in as creator while a real leader's Stripe is broken (the real leader is then in `original_creator_id`); that community has a real leader.
 4. Every leader has a name and every community has a leader. Do not build or ask about a leader with no name or a community with no leader.
 5. Claiming works the same in the app as on the website: people who already lead a community are asked too, role is required, the form has a way back, and someone with a waiting claim can start another community (2026-12-17 to 2026-12-27; not built in the app on 2026-12-27).
+6. A community no real person leads (unclaimed) has no community page, sells nothing, and gives visitors no way to reach a host: its events have no "Message the host" button (2026-12-27). Never raise what happens on unclaimed communities as a gap or a question.
 
 ---
 

@@ -28,3 +28,8 @@ Her earlier words about how claiming works, copied on 2026-12-27 from kinlia-web
 - 2026-12-22: "please add a back link on the claim form."
 - 2026-12-22, about someone whose claim is waiting: "she should be able to start another community."
 - 2026-12-22: "yes when a leader clicks add a community they should also get is this your community."
+
+Gina, 2026-12-27, told that the "Message the host" button also showed on events from communities nobody has claimed (she says she has said this many times; do not raise it or ask her again):
+- "I DON'T CARE ABOUT COMMUNITIES THAT HAVE NO REAL PERSON LEADING THEM. ANY EVENTS THAT DO NOT HAVE REAL PEOPLE LEADING THEM DO NOT SELL TICKETS, DO NOT SELL PRODUCTS AND SERVICES AND THERE IS NO ONE TO MESSAGE. so if there are events shared that are being scrapped .. they should not have a way to reach a host. any questions about this? unclaimed communities should not have a way to reach a host."
+- "unclaimed communities should not show up as a community page in kinlia. And fi there is an event from an unclaimed community.. we do not have message the host button."
+(Claude's notes, not her words, checked that day: the event itself still shows. On staging an unclaimed community's page already answers "not found" (kindra pull request 2184); on the live site it still opened that day, because that work was not released there. The button is hidden in kinlia-web pull request 391.)
