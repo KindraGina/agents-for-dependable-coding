@@ -139,7 +139,7 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 22. Marking an event as "priority" is a Kinlia staff tool for putting events in emails, not something community event organizers or event hosts do. Leave it out of their work (2026-12-25).
 
 23. Two people working on the same event is not rare (2026-12-26). One person's save removing what another person added is a bug to fix, never a "rare" to-do note.
-24. A website visitor's message about an event goes to the community's leader, the event's creator and its event hosts, support@kinlia.com copied. The box goes on both community pages and event pages (2026-12-27; website box not built on that day). Never on an event from an unclaimed community: see claim rule 6.
+24. A website visitor's message about an event goes to the community's leader and the event's creator, support@kinlia.com copied, and not to the event hosts (2026-12-28; on that day the code still wrote to every event host). The box goes on both community pages and event pages (2026-12-27). Never on an event from an unclaimed community: see claim rule 6.
 25. The phone number is the source of truth for an account, on the website and in the app. Someone who logs in with an email and has no phone number is prompted to add one (2026-12-27; not built on that day).
 
 **Decided by Gina on 2026-12-25, not built and not planned on that day (her words are in the owner-words file; read them before planning any of it):**
