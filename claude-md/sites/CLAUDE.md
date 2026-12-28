@@ -224,8 +224,8 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-external-offerings-rules-owner-words.md`.
 
-1. When a host sells or books an offering on another website, the link they typed must show up for visitors (for a "Book externally" service: not built on 2026-12-27).
-2. "Book externally" services and "Link to external store" products are left out of the add-ons shown while someone buys a ticket, and the host's form does not show the "As an add-on at event checkout" box for them (the box: not built on 2026-12-27).
+1. When a host sells or books an offering on another website, the link they typed must show up for visitors (for a "Book externally" service: on staging since 2026-12-27, not on production that day).
+2. "Book externally" services and "Link to external store" products are left out of the add-ons shown while someone buys a ticket, and the host's form does not show the "As an add-on at event checkout" box for them (the box: on staging since 2026-12-27, not on production that day).
 
 ---
 
