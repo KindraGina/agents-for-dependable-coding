@@ -228,6 +228,15 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 ---
 
+## Kinlia community tags rules (owner decisions, 2026-12-27) — read before any community tag work, in any repo
+
+Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-community-tags-rules-owner-words.md`.
+
+1. Community leaders can see the tags and pick them for their own community (not built for leaders who are not Kinlia staff on 2026-12-27).
+2. Only Kinlia staff can change the master list of tag groups that every community shares.
+
+---
+
 ## Kindra Production DB — current posture
 
 The production and staging database facts (engine version, instance names, endpoint, master users, parameter groups, deletion protection, certificate, snapshots, the nightly dump and the open TLS follow-up) are in `~/claude-pipeline-agents/claude-md/sites/kindra-prod-db-posture.md`. **Read it before any database, RDS, backup or server work, and keep it current there.** Never state a database fact from memory.
