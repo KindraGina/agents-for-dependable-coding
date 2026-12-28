@@ -11,3 +11,7 @@ Where the code stood on 2026-12-27 (kinlia-web `origin/staging` 54476cd, kindra 
 Gina, 2026-12-27, after Claude proposed a button called "Add an extra" on the event's tickets section, for an extra that belongs to that one event, does not use up the event's capacity, and can be added by anyone who can change the event: "yes shoudl be add an extra becus it is part of an event, and isn't a separate product. pelase write a plan for "Add an extra" button."
 
 (Claude's reading, not her words: this settles the name, left open above. The plans, not built on that day: kinlia-web `docs/plans/2026-12-27-add-an-extra-to-an-event.md` and kindra `docs/plans/2026-12-27-extras-do-not-sell-out-the-event.md`.)
+
+Gina, 2026-12-27, after Claude suggested telling hosts in the "Add an extra" window that an extra does not use up the event's capacity: "it would be assume that an extra doesn't impact the ticket capacity. not sure you need to say it."
+
+(Claude's reading, not her words: extras never count towards the event's capacity, and the window does not need a sentence about it.)
