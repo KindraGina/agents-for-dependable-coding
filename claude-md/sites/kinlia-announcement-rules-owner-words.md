@@ -34,3 +34,4 @@ Settled: do not ask her any of these again. "Claude's reading" is not her words.
   - "Add a "Start emails again" button, because today support needs a developer to do it.": "yes"
   - In the same message she said "yes" again to stopping the "come back and finish getting tickets" emails.
 - Gina, 2026-12-27, again on tickets: "they are unsubcribed but if they buy a ticket they still need to receive confirmation email.. so they are not unsubscribd to that even if the ticket comes from that community, please reconfirm this.."
+- Gina, 2026-12-28, asked "should an email that bounces also show the leader "not sent"? I recommend yes, as separate work later." (Claude's wording, about event reminder emails): "yes an email that bounces also show the leader "not sent"". (Not built on 2026-12-28.)

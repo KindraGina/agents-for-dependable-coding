@@ -167,7 +167,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 ---
 
-## Kinlia announcement rules (owner decisions, 2026-12-09 to 2026-12-25) — read before any "Message my community", unsubscribe, texting-notice or email-formatting work, in any repo
+## Kinlia announcement rules (owner decisions, 2026-12-09 to 2026-12-28) — read before any "Message my community", unsubscribe, texting-notice or email-formatting work, in any repo
 
 Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-announcement-rules-owner-words.md`. Read that file in full before any announcement work (see "How to read the Kinlia product rules" above).
 
@@ -181,6 +181,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 8. Wanted, not planned or built on 2026-12-25: hosts can format the emails sent through messaging and reminders; when a text also goes out it has no formatting, and the screen says so (Work Board card `kinlia-web:note:email-formatting`).
 9. The "Unsubscribe" link in a community email stops emails only, never texts: that one community's messages by email. The unsubscribe message must say clearly that it is that community, not all of Kinlia. There are two buckets of emails: community emails, and emails about events the person has tickets to. Tickets, receipts, refunds, password emails and messages to an event's ticket holders still arrive (those ticket-holder messages lose their dead "Unsubscribe" link). Event reminder emails get their own separate link; every buyer must be able to opt out of reminder texts and emails. (Decided 2026-12-09 and 2026-12-25; not built on 2026-12-25.) The stop covers that community's "Invite people" emails too; an invitation by text can still go out, and the leader is told the email wasn't sent because the person unsubscribed (2026-12-27; not built on that day). "Come back and finish getting tickets" emails stop too (2026-12-27; not built on that day). Also decided 2026-12-27, not built on that day: the "Invite people" email gets its own stop link; the older admin site's invitation email stops too, for that one community; a held-back invitation is kept, so the leader sees it and the person is still added if they sign up; and people get a "Start emails again" button.
 10. The Sent list shows one row for every announcement, text-only included, with texts sent, texts failed and emails sent (as event reminders do) and the groups. "Text + Email" sends one message per person, and a sentence under it says each person gets a text, or an email if we can't text them. (Decided 2026-12-25; not built on that day.)
+11. A reminder email that bounces (a mistyped address, for example) also shows the leader "not sent" (2026-12-28; not built on that day).
 
 ---
 
