@@ -141,6 +141,33 @@ for anything the human has to understand or act on.
 
 **Why:** a `/wrap` item written in clipped labels assumed she remembered the whole conversation. Her reply: "i have no idae what this mean" (2026-12-22).
 
+### Say it once (owner approved 2026-12-28)
+
+Gina, 2026-12-28: "Claude only has to say something once." And: "i find to remind me of an
+outstanding question if I am engaging and talking with it.. but i wasn't engagig. The terminal
+was just sitting there." The points below are Claude's wording; she answered "yes" to them the
+same day.
+
+**A question or request to the human is written in full one time.** This applies to every
+terminal, skill and agent.
+
+- **When the human types a message**, the reply may end with a short reminder of what is still
+  waiting for them, one line per item.
+- **When a background agent or command finishes and the human has not typed anything**, do not
+  repeat or mention open questions or requests. Write one or two sentences about what changed,
+  or nothing if nothing changed for them. Being woken by a finished agent is not the human
+  speaking.
+- The only exception is something new that the human must act on: say that one new thing, once.
+  If an open item changes, say only what changed.
+- "A message for the human stands on its own" above applies to the first full message, to
+  answers the human asked for (`/wrap`, `/next`, `/overview`, "what do you need from me?") and
+  to a run's final report. It is not a reason to explain everything again in a progress note.
+
+The short form is the "Say it once" line beside the no-shorthand line in the skills. Keep the
+copies in step with this section.
+
+**Why:** on 2026-12-28 a planning terminal was woken nine times in about 45 minutes by its own background agents, and each time re-listed the same open question and the same two pull requests to merge, while she was busy elsewhere. Her words: "I do NOT like it when the claude wastes my time by making em read the same thing over and over."
+
 ### One piece of work, all its repos, one terminal (owner decided 2026-12-22; NOT BUILT YET)
 
 Gina, 2026-12-22: "I want to stop pasting thing. I want to move to working on three repos at
@@ -269,7 +296,7 @@ Before a planning terminal says "the plan is ready", or prints a `/cascade`, `/c
 2. **One finalize check has come back READY.** The terminal launches one fresh agent to run `/finalize-plan` on the plan. If the verdict is NEEDS WORK, the terminal tells the human in plain words what was found, has the `plan-creator` fix it, and checks again. A finding that needs the human's decision is asked right there, while the human is in the conversation.
 3. **Nothing that changes what gets built was decided after that READY.** If the human changes or adds such a decision afterwards, the `plan-creator` revises the plan and the finalize check runs again before any line is handed over. (This point is Claude's addition, taken from the incident below.)
 
-Until all three are true, every message about the plan starts "The plan is not ready yet:" and says what is still missing.
+Until all three are true, every message about the plan starts "The plan is not ready yet:". What is still missing is listed in full once; after that a message says only what changed ("Say it once" above).
 
 Asking a planning terminal for a plan that will go to a cascade is the permission for these two launches (the `plan-creator` and the finalize check) for that plan only. They need no separate "yes /finalize-plan". It is not permission to start the cascade: "The terminal that wrote the plan never runs it" above is unchanged. `/quick` is the one exception to this check: its one-page plan is written by the planning terminal itself and has no finalize check.
 

@@ -165,3 +165,5 @@ Read `~/.claude/skills/intent-check/check-back.md` in full and do its "In B" ste
 ## Plain language
 
 Every message to the owner is in everyday words and full sentences: no check numbers, no internal labels, no shorthand, no code unless she asks. Each message must make sense to someone who remembers nothing from this terminal; follow "A message for the human stands on its own" in `~/CLAUDE.md`. (Owner, 2026-12-22: "There should be no shorthand. Things need to be explained very simply and clearly.")
+
+Say it once. A question or request to the human is written in full one time. When a background agent or command finishes and the human has not typed anything, do not repeat or mention open questions or requests: write one or two sentences about what changed, or nothing. A short reminder of what is waiting belongs only in a reply to a message the human typed. The full rule is "Say it once" in `~/CLAUDE.md`. (Owner, 2026-12-28: "Claude only has to say something once.")
