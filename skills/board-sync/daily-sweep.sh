@@ -126,6 +126,9 @@ if bash "${HERE}/list-items.sh" > "${TMP}/items2.json" 2>/dev/null; then
   fi
 else echo "   could not read the board; skipped"; fi
 echo
+echo "4. Card numbers (cards added by hand)"
+python3 "${HERE}/number-cards.py" ${DRY} 2>&1 | sed 's/^/   /'
+echo
 echo "Not done by this sweep: reading the team checklist (Pass/Fail marks). Run /next or /board-sync for that."
 } > "${TMP}/report.txt" 2>&1
 cat "${TMP}/report.txt"

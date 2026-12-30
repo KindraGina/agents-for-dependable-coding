@@ -12,6 +12,7 @@
 #     "area": "Backend",                  Backend, Mobile, Website, Skills pipeline, Scraper, Ops
 #     "next_action": "...", "waiting_on": "...", "where": "...",
 #     "last_touched": "2026-11-21",
+#     "priority": "Top priority",         Top priority, Medium priority or Low priority
 #     "body": "...",                      evidence for the sort; draft cards only
 #     "pr_url": "https://github.com/..."  if set, the card is the real PR, not a draft
 #     "new_key": "kindra:pr:2120",        re-key an existing card (branch got a PR)
@@ -36,7 +37,7 @@ NUMBER="$(gh project list --owner "${OWNER}" --format json \
           --jq ".projects[] | select(.title == \"${PROJECT_TITLE}\") | .number")"
 [ -n "${NUMBER}" ] || { echo "board \"${PROJECT_TITLE}\" not found (is it closed?)" >&2; exit 2; }
 PROJECT_ID="$(gh project view "${NUMBER}" --owner "${OWNER}" --format json --jq '.id')"
-gh project field-list "${NUMBER}" --owner "${OWNER}" --format json > "${TMP}/fields.json" 2>"${TMP}/err.txt" \
+gh project field-list "${NUMBER}" --owner "${OWNER}" --limit 100 --format json > "${TMP}/fields.json" 2>"${TMP}/err.txt" \
   || { grep -qi 'rate limit' "${TMP}/err.txt" && echo "STOPPED before writing: GitHub's hourly request allowance is used up. Nothing was written. Try again after it resets (within the hour)." >&2; echo "could not read the board's fields; nothing written" >&2; exit 3; }
 bash "${HERE}/list-items.sh" > "${TMP}/items.json" 2>"${TMP}/err.txt" \
   || { grep -qi 'rate limit' "${TMP}/err.txt" && echo "STOPPED before writing: GitHub's hourly request allowance is used up. Nothing was written. Try again after it resets (within the hour)." >&2; echo "could not read the board's cards; nothing written" >&2; exit 3; }
@@ -84,6 +85,12 @@ if [ "${DRY}" != "1" ]; then
   # No "is enough left?" sum here: GitHub's remaining count read 200 and then 2958 a few
   # seconds apart on 2026-11-25, so it cannot be trusted. A real refusal stops the run instead.
 fi
+# Every new card gets the next "Card number" (Gina, 2026-12-30). The highest number is also kept
+# in a local file because GitHub's list lags a few seconds behind a write. number-cards.py
+# numbers any card made another way.
+COUNTER="${HOME}/.cache/board-sync/last-card-number"
+LAST_NUMBER="$( { jq -r '.items[]."card number" // empty' "${TMP}/items.json"; cat "${COUNTER}" 2>/dev/null; echo; } | tr -dc '0-9\n' | sort -n | tail -1)"
+LAST_NUMBER="${LAST_NUMBER:-0}"
 CREATED=0; UPDATED=0; UNCHANGED=0; ARCHIVED=0; ERRORS=0
 COUNT="$(jq 'length' "${CARDS}")"
 i=0
@@ -180,6 +187,12 @@ while [ "${i}" -lt "${COUNT}" ]; do
   AREA="$(card .area)"
   case "${AREA}" in "Frontend") AREA="Mobile" ;; "Web") AREA="Website" ;; esac
   set_select "Area" "area" "${AREA}"
+  set_select "Priority" "priority" "$(card .priority)"
+  if [ "${NEW}" = "1" ] && [ -n "$(field_id "Card number")" ]; then
+    LAST_NUMBER=$((LAST_NUMBER+1)); echo "         number: Card ${LAST_NUMBER}"
+    [ "${DRY}" = "1" ] || echo "${LAST_NUMBER}" > "${COUNTER}"
+    set_text "Card number" "card number" "Card ${LAST_NUMBER}"
+  fi
   set_text "Next action" "next action" "$(card .next_action)"
   set_text "Waiting on" "waiting on" "$(card .waiting_on)"
   set_text "Where" "where" "$(card .where)"

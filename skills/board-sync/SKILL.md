@@ -170,6 +170,9 @@ checked-on-production, so finished work stays visible instead of vanishing.
 - **Waiting on:** the title of the card that must ship first (cross-repo order lives here).
 - **Where:** worktree path and branch, or the plan file.
 - **Last touched:** date of the last commit or note update.
+- **Priority:** Top priority, Medium priority or Low priority. Shown on the card. Give every new card one.
+- **Card number:** "Card 412". `apply.sh` gives a new card the next one, and the daily sweep numbers cards
+  added by hand (`number-cards.py`). Never change or reuse a number. Say it whenever you name a card to a person.
 
 ### Not a card
 
