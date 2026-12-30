@@ -230,6 +230,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 1. The organizer portal must offer add-ons on events, such as parking or tent rental, the way the old admin panel does (not built on 2026-12-27).
 2. The button is called "Add an extra". An extra is part of one event, not a separate product (2026-12-27).
 3. An extra does not count towards the event's ticket capacity, and the window does not need to say so (2026-12-27).
+4. An extra uses the buyer's own name, email and phone. Never ask for them again for parking: people are not asked for contact details we already have (2026-12-30; the website does this, the phone app did not on that day).
 
 ---
 

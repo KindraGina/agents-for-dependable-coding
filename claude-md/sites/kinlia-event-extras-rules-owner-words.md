@@ -15,3 +15,7 @@ Gina, 2026-12-27, after Claude proposed a button called "Add an extra" on the ev
 Gina, 2026-12-27, after Claude suggested telling hosts in the "Add an extra" window that an extra does not use up the event's capacity: "it would be assume that an extra doesn't impact the ticket capacity. not sure you need to say it."
 
 (Claude's reading, not her words: extras never count towards the event's capacity, and the window does not need a sentence about it.)
+
+Gina, 2026-12-30, after Claude asked whether the phone app should stop asking for contact details for every parking spot: "if someoen buys parking, they are alrady giving their contact info when they make the purchase . is that what you are asking about? I'm confused. i don't want people being asked for contact info that we alraedy have. so yes, use the buyer's details for parking"
+
+(Claude's reading, not her words: an extra never gets its own name, email or phone boxes; it uses the buyer's. The website already does this. The phone app did not on that day. Plan, not built on that day: KindraApp `docs/plans/2026-12-30-extras-use-buyers-details.md`.)
