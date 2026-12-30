@@ -223,6 +223,14 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 ---
 
+## Kinlia ticket sale date rules (owner decision, 2026-12-30) — read before any "tickets go on sale" or "Start selling" work, in any repo
+
+Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-ticket-sale-date-rules-owner-words.md`.
+
+1. A new event's tickets start selling right away once it is published, not one day before the event; a sale date the host picks is kept (not built on 2026-12-30).
+
+---
+
 ## Kinlia event extras rules, such as parking or tent rental (owner decision, 2026-12-27) — read before any ticket-type or event add-on work, in any repo
 
 Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-event-extras-rules-owner-words.md`.
