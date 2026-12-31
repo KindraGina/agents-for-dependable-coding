@@ -23,3 +23,7 @@ Gina, 2026-12-30, after Claude asked whether the phone app should stop asking fo
 Gina, 2026-12-31, after Claude asked whether the phone app should say tickets are sold out while parking is still for sale: "when tickets are sold out , then it says tickets are sold out but add-one (ie parking) is still available."
 
 (Claude's reading, not her words: when every ticket is gone and an extra can still be bought, the ticket screen says so in words. The question was about the phone app. The website's ticket page had no such words on that day either; whether she wants it there too was not asked. Plan, not built on that day: KindraApp `docs/plans/2026-12-31-say-tickets-sold-out-extras-available.md`.)
+
+Gina, 2026-12-31, after Claude said the website's ticket page never says "sold out" either and asked whether she wants the same sentence there: "yes but tell me what the plan says."
+
+(Claude's reading, not her words: the website's ticket page says it too. Plan, not built on that day: kinlia-web `docs/plans/2026-12-31-ticket-page-says-sold-out.md`.)
