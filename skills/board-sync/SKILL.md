@@ -171,6 +171,7 @@ checked-on-production, so finished work stays visible instead of vanishing.
 - **Where:** worktree path and branch, or the plan file.
 - **Last touched:** date of the last commit or note update.
 - **Priority:** Top priority, Medium priority or Low priority. Shown on the card. Give every new card one.
+  The daily sweep gives its new to-do cards Medium or Low, never Top; `/next` shows Top cards first.
 - **Card number:** "Card 412". `apply.sh` gives a new card the next one, and the daily sweep numbers cards
   added by hand (`number-cards.py`). Never change or reuse a number. Say it whenever you name a card to a person.
 

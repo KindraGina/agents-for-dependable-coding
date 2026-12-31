@@ -84,6 +84,18 @@ def safe(txt):
     return txt if len(txt) <= 1800 else txt[:1800].rsplit(" ", 1)[0] + " …"
 
 
+def priority(txt, sec):
+    """Every new card gets a priority (Gina, 2026-12-31). A script cannot judge what matters most,
+    so it never answers Top: a person or a Claude session moves a card there. An entry marked
+    High, Soon, Urgent, Critical or Medium becomes Medium; the rest, and everything in the
+    security list the owner put off until after launch, becomes Low."""
+    if "after launch" in sec.lower():
+        return "Low priority"
+    m = re.search(r"(?mi)^\W*priority:?\W*([a-z]+)", txt)
+    word = m.group(1).lower() if m else ""
+    return "Medium priority" if word in ("high", "soon", "urgent", "critical", "medium") else "Low priority"
+
+
 def main():
     items = json.load(open(sys.argv[1]))["items"]
     today = datetime.date.today().isoformat()
@@ -110,6 +122,7 @@ def main():
                     "this card in plain words.\n\n**Where it stands:** Not started, unless the entry below says otherwise."
                     f"\n\n**What to do next:** {nxt}\n\n**Where the work is:** {repo} docs/TODO.md\n\n{marker}\n\n---\n\n{safe(txt)}")
             cards.append({"key": k, "title": SECRET.sub("[removed]", title)[:200], "status": "Backlog/Todo", "area": area,
+                          "priority": priority(txt, sec),
                           "next_action": nxt, "where": f"{repo} docs/TODO.md", "last_touched": today, "body": body})
             report.append(f"+ {repo}: {title[:110]}")
 

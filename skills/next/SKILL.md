@@ -45,20 +45,26 @@ bash ~/.claude/skills/board-sync/list-items.sh
 
 Always read the board with `list-items.sh`, never `gh project item-list`: the gh command costs about 300 of GitHub's 5,000 hourly points per read on this board (measured 2026-11-25) and emptied the allowance for every terminal; `list-items.sh` returns the same JSON for about 2.
 
-Each item carries: `title`, `status`, `area`, `key`, `next action`, `waiting on`, `where`, `last touched`.
+Each item carries: `title`, `status`, `area`, `key`, `next action`, `waiting on`, `where`, `last touched`, `priority` (missing when a card has none).
 
 If the command fails or the board is empty, say exactly that and stop. Do not answer from
 memory or from the current repo; a guess here sends a whole day in the wrong direction.
 
 ## Step 2 — Rank
 
-Finishing comes before starting. Take cards in this order until there are three:
+**Top priority cards come first** (Gina, 2026-12-31, "do 2", to Claude's offer to change `/next` to
+show Top cards first). Take every card whose `priority` is "Top priority" and that the Skip list
+below does not rule out, and rank those with the order below. Only if that gives fewer than three,
+fill up from the other cards with the same order.
+
+Finishing comes before starting. The order:
 
 1. **On Staging** cards that another card names in its `waiting on` (they unblock the most).
 2. Other **On Staging** cards, oldest `last touched` first. The job is to run the staging test.
 3. **On Production** cards: run the production test.
 4. **In Progress**, oldest `last touched` first.
-5. **Has Plan**, then **Backlog/Todo**.
+5. **Has Plan**, then **Backlog/Todo**. Inside each: Medium priority, then cards with no priority,
+   then Low priority; oldest `last touched` first.
 
 Skip:
 
