@@ -6,6 +6,7 @@ Used by check-back.md (the ending shared by /quick, /cascade, /cascade-light and
 
   check-back.py stamp PLAN           record THIS terminal in PLAN as its planning terminal
   check-back.py find PLAN            say which conversation wrote PLAN, and whether it is open
+  check-back.py find-builder PLAN    say which conversation BUILT PLAN, and whether it is open
   check-back.py wait FILE MINUTES    return when FILE exists and has stopped changing
 
 Why a conversation ID and not a name (2026-12-26): three open terminals were all
@@ -87,6 +88,45 @@ def earliest_mention(plan):
     return best[1] if best else None
 
 
+def builder_of(plan):
+    """The conversation that saved the plan's final report; else the last one where a
+    person typed a build line naming the plan. The report comes first because the same
+    line is sometimes typed in two terminals and only one of them does the work."""
+    stem = re.sub(r"\.md$", "", os.path.basename(plan))
+    typed = re.compile(r"<command-name>/(quick|cascade|cascade-light|waterfall)</command-name>")
+    saved, started = None, None
+    for path in glob.glob(os.path.join(CLAUDE, "projects", "*", "*.jsonl")):
+        sid = os.path.basename(path)[:-6]
+        if not re.fullmatch(UUID, sid):
+            continue
+        with open(path, errors="replace") as f:
+            for line in f:
+                if stem not in line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                msg = rec.get("message")
+                content = msg.get("content") if isinstance(msg, dict) else None
+                when = rec.get("timestamp") or ""
+                # A typed command is plain text; a tool result quoting one is a list.
+                if rec.get("type") == "user" and isinstance(content, str) \
+                        and content.startswith("<command-") and typed.search(content):
+                    started = max(started or ("", ""), (when, sid))
+                if rec.get("type") == "assistant" and isinstance(content, list):
+                    for part in content:
+                        if part.get("type") == "tool_use" and part.get("name") == "Write" \
+                                and os.path.basename(part["input"].get("file_path", "")) \
+                                == stem + "-final-report.md":
+                            saved = max(saved or ("", ""), (when, sid))
+    if saved:
+        return saved[1], "saved the final report"
+    if started:
+        return started[1], "typed the build line"
+    return None, "not found"
+
+
 def stamp(plan):
     sid = os.environ.get("CLAUDE_CODE_SESSION_ID")
     if not sid:
@@ -109,6 +149,10 @@ def find(plan):
     with open(plan) as f:
         m = re.search(re.escape(HEADING) + r"\n.*?Conversation ID: (" + UUID + ")", f.read(), re.S)
     sid, how = (m.group(1), "recorded in the plan") if m else (earliest_mention(plan), "guessed")
+    report(sid, how)
+
+
+def report(sid, how):
     out = {"conversation_id": sid, "how_known": how}
     if not sid:
         out["state"] = "unknown"
@@ -157,6 +201,8 @@ if __name__ == "__main__":
         stamp(args[1])
     elif len(args) == 2 and args[0] == "find":
         find(args[1])
+    elif len(args) == 2 and args[0] == "find-builder":
+        report(*builder_of(args[1]))
     elif len(args) == 3 and args[0] == "wait":
         wait(args[1], args[2])
     else:

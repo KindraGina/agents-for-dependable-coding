@@ -1,6 +1,6 @@
 ---
 name: intent-check
-description: Run in the terminal that WROTE the plan, after /cascade, /cascade-light, /waterfall or /quick has built it in another terminal. The builder starts it by itself by sending this terminal a message when it finishes; the user can also type it. Checks the finished work against everything said in this planning conversation. Does it actually solve the problem we discussed? Is anything we talked about missing from the plan or the code? It does not defend the plan; it looks for where the work falls short. Read-only. Usage - /intent-check [path to plan file]
+description: Run in the terminal that WROTE the plan, after /cascade, /cascade-light, /waterfall or /quick has built it in another terminal. The builder starts it by itself by sending this terminal a message when it finishes; the user can also type it, and then this terminal gets the builder's answer and shows both sides together. Checks the finished work against everything said in this planning conversation. Does it actually solve the problem we discussed? Is anything we talked about missing from the plan or the code? It does not defend the plan; it looks for where the work falls short. Read-only. Usage - /intent-check [path to plan file]
 ---
 
 # /intent-check: Does the finished work solve what we discussed?
@@ -24,7 +24,9 @@ The owner's workflow:
 2. Run `/cascade`, `/cascade-light`, `/waterfall` or `/quick` on that plan in a second terminal.
 3. When the build finishes, the second terminal messages the planning session, which runs this check and sends the result back. The human reads it in the second terminal, followed by the builder's side. Nobody pastes anything. (Gina, 2026-12-26.)
 
-**If a builder's message started this check, read `check-back.md` in this folder first and follow its "In A" steps.** It says where to save the report, and that questions go in the report instead of stopping to ask. The human can still type `/intent-check` here at any time.
+**If a builder's message started this check, read `check-back.md` in this folder first and follow its "In A" steps.** It says where to save the report, and that questions go in the report instead of stopping to ask.
+
+**If the human typed `/intent-check` here, read `check-back.md` first too, and follow "When the human types /intent-check in A".** The check is not finished when your report is written: you send it to the builder, wait for its answer, and show the human both sides in one message. If the builder's side cannot be had, the first line of your report says so. (Gina, 2026-12-31: "the intent-chck didn't have all sides. what happened?")
 
 **Older `/quick` runs planned and built in one terminal; if this is one, it gets this check too.** (Gina, 2026-12-24: "if that terminal wrote the /quick plan and it is run in the same terminal, i should still run /intent-check.. because it finds things it missed.") You then wrote both the plan and the code, so the cardinal rule below covers your code as well: read the diff again from the files, not from memory of writing it.
 
@@ -117,7 +119,7 @@ No shorthand either. Write every line in full sentences for someone who remember
 <one sentence: what to do next. Don't recommend committing or staging testing, since the owner does those anyway; recommend them only if something specific has to be done first>
 ```
 
-Save the full report next to the plan as `[plan-name]-intent-check.md`, in two parts: `# Report for the human` holds exactly the report above, word for word, and `# Evidence` holds the file:line and pasted code. The evidence never goes in the chat summary. The builder shows the first part to the human unchanged, so it must make sense on its own.
+Save the full report next to the plan as `[plan-name]-intent-check.md`, in two parts: `# Report for the human` holds exactly the report above, word for word, and `# Evidence` holds the file:line and pasted code. The evidence never goes in the chat summary. The first part is shown to the human unchanged, by the builder or by you, together with the builder's side, so it must make sense on its own.
 
 ## Rules
 - **Read-only, apart from saving the report.** Don't edit code or the plan, commit, or rerun the cascade. Report and wait for the owner's go-ahead before fixing anything. A fix starts a new plan discussion, as usual.
