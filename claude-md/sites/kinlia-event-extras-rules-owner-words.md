@@ -19,3 +19,7 @@ Gina, 2026-12-27, after Claude suggested telling hosts in the "Add an extra" win
 Gina, 2026-12-30, after Claude asked whether the phone app should stop asking for contact details for every parking spot: "if someoen buys parking, they are alrady giving their contact info when they make the purchase . is that what you are asking about? I'm confused. i don't want people being asked for contact info that we alraedy have. so yes, use the buyer's details for parking"
 
 (Claude's reading, not her words: an extra never gets its own name, email or phone boxes; it uses the buyer's. The website already does this. The phone app did not on that day. Plan, not built on that day: KindraApp `docs/plans/2026-12-30-extras-use-buyers-details.md`.)
+
+Gina, 2026-12-31, after Claude asked whether the phone app should say tickets are sold out while parking is still for sale: "when tickets are sold out , then it says tickets are sold out but add-one (ie parking) is still available."
+
+(Claude's reading, not her words: when every ticket is gone and an extra can still be bought, the ticket screen says so in words. The question was about the phone app. The website's ticket page had no such words on that day either; whether she wants it there too was not asked. Plan, not built on that day: KindraApp `docs/plans/2026-12-31-say-tickets-sold-out-extras-available.md`.)
