@@ -102,7 +102,7 @@ In her words dated before 2026-12-25, "event organizer", "host" and "organizer" 
 **Ticket orders**
 1. A community event organizer or event host sees only the orders for their own events, and that means everything in those orders. They see anything bought along with a ticket to their own event (a T-shirt, a membership). They see nothing from an order for someone else's event: not the tickets, and not the add-ons or memberships bought with them, which must never appear as rows of their own. (Gina, 2026-12-25, to this wording with the older name "event organizer": "okay" and "that rule works".)
 2. They can refund, resend, check in and mark add-ons as shipped or picked up for their own events, and are stopped from doing any of these for anyone else's event.
-3. A community event organizer or event host who is not a community leader does not see the rows for products, bookings, memberships or donations bought with no ticket. If they click that area they get a pop-up: "Only community leaders manage this. Please ask a community leader to add you as a community leader." (2026-12-25; the pop-up was not built on that day.)
+3. A community event organizer or event host who is not a community leader does not see the rows for products, bookings, memberships or donations bought with no ticket. If they click that area they get a pop-up: "Only community leaders manage this. To manage this section, please ask a community leader to add you as a community leader." (2026-12-25, wording changed 2026-12-30; the products and services page shows the same sentence.)
 
 **Changing an event**
 
