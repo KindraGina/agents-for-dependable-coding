@@ -218,6 +218,16 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 ---
 
+## Kinlia email design rules (owner decisions, 2027-01-01) — read before changing how any email looks, in any repo
+
+Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-email-design-rules-owner-words.md`.
+
+1. Every Kinlia email gets redesigned so a lot of information is easy to read, lined up on the left (not built on 2027-01-01).
+2. An email feels like the community and Kinlia together: the community's name is the big heading and the Kinlia logo is small.
+3. A receipt shows the fees, and product pictures. The host's message sits under the item it belongs to, in a lightly shaded box.
+
+---
+
 ## Kinlia ticket pricing rules (owner decision, 2026-12-27) — read before any pay-what-you-want or ticket price work, in any repo
 
 Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-ticket-pricing-rules-owner-words.md`.

@@ -1,0 +1,22 @@
+# Kinlia email design rules: Gina's exact words
+
+The short summary is in `~/Sites/CLAUDE.md`. Quote Gina from here. New decisions are added at the bottom, in her exact words with the date.
+
+Gina, 2027-01-01, after seeing a sample of the new receipt for a purchase with no ticket (kindra PR #2251: everything centered, every line the same size, no item prices):
+
+"this email is a design mess. [Image #1] . Think about information design. How to enable people to read something easily with lots of information, also let's move to justify left. Ask me questions about the design"
+
+Gina, 2027-01-01, later the same day, answering Claude's seven numbered design questions. The questions, in Claude's wording, shortened:
+1. What should a buyer see first? (Claude suggested anything they still need to do, then what they bought.)
+2. Should the ticket email get the same design?
+3. How should fees appear? (Claude suggested one line called "Fees" just above the total.)
+4. How much should the email feel like the community, and how much like Kinlia? (Claude suggested the community's name as the big heading and a small Kinlia logo.)
+5. Do you want product pictures? (Claude suggested a small one beside each item that has one.)
+6. Where should the host's message go? (Claude suggested under the item it belongs to, in a lightly shaded box, so it is clear the host wrote it.)
+7. Is there a receipt or confirmation email you like?
+
+Her words:
+
+"We need to redesign all of the emails. I was putting it off.. but this one is so awful and unreadable.. so let's just do it now. For all emails. Yes show fees. It should feel like a combinaion fhte community and kinlia. Agree community name big heading and kinlia logo small. i htin product pictures are grea. agree 6."
+
+(Claude's reading, not her words: "all emails" answers question 2. Questions 1 and 7 were not answered that day. Not built on 2027-01-01.)
