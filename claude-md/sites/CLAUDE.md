@@ -225,6 +225,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 1. Every Kinlia email gets redesigned so a lot of information is easy to read, lined up on the left (not built on 2027-01-01).
 2. An email feels like the community and Kinlia together: the community's name is the big heading and the Kinlia logo is small.
 3. A receipt shows the fees, and product pictures. The host's message sits under the item it belongs to, in a lightly shaded box.
+4. The feeling is "minimalist joy". Use the real Kinlia brand from the code; never invent characters or mascots.
 
 ---
 

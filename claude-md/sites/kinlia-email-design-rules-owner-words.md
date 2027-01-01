@@ -20,3 +20,17 @@ Her words:
 "We need to redesign all of the emails. I was putting it off.. but this one is so awful and unreadable.. so let's just do it now. For all emails. Yes show fees. It should feel like a combinaion fhte community and kinlia. Agree community name big heading and kinlia logo small. i htin product pictures are grea. agree 6."
 
 (Claude's reading, not her words: "all emails" answers question 2. Questions 1 and 7 were not answered that day. Not built on 2027-01-01.)
+
+Gina, 2027-01-01, later the same day, after a plain left-aligned sample:
+
+"its okay. but i think you can do much better. What is best practice for this type of email design. Can we make it more playful and fun so it gives people joy."
+
+Gina, 2027-01-01, after Claude answered with a loud purple design full of made-up cartoon creatures:
+
+"im sorry what did you just make? You know the brand. you have the code. what are those creatures?"
+
+And then, naming the direction she wants:
+
+"minamlist joy"
+
+(Claude's reading, not her words: never invent characters for Kinlia; start from the real brand in the code. Claude's next sample uses Birdie, the bird already on the organizer page of the website. She had not approved Birdie in emails when this was written.)
