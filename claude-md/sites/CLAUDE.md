@@ -225,11 +225,13 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 ---
 
-## Kinlia ticket sale date rules (owner decision, 2026-12-30) — read before any "tickets go on sale" or "Start selling" work, in any repo
+## Kinlia ticket sale date rules (owner decisions, 2026-12-30 and 2026-12-31) — read before any "tickets go on sale" or "Start selling" work, in any repo
 
 Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-ticket-sale-date-rules-owner-words.md`.
 
 1. A new event's tickets start selling right away once it is published, not one day before the event; a sale date the host picks is kept (not built on 2026-12-30).
+2. Everything sells until the event ENDS, never only until it starts (2026-12-31). Settled: never ask about it or propose another time. An event with no end time ends at 11:59 PM on its start day (Claude's reading).
+3. Do not raise or fix sale dates on events made before this change, or on copies of them (2026-12-31).
 
 ---
 
