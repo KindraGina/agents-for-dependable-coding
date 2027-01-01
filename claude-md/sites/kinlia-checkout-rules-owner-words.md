@@ -21,3 +21,17 @@ Gina, 2026-12-27, later the same day, answering question (a) of the same two pla
 (c) Yes, remove both of Kinlia's donation limits, the $1 minimum and the $10,000 maximum. Stripe still refuses anything under 50 cents."
 
 (Claude's reading, not her words: "Your other drafted sentences and headings are okay as they are" approves the remaining drafts listed in those plans' Open Question (a) as written on 2026-12-27.)
+
+Two earlier sentences of hers, saved here on 2026-12-31 from the messages she typed (the kindra terminals' saved conversations), because code comments and plans already quote them:
+
+Gina, 2026-11-27, asked "when a product has a required question and the buyer leaves it blank during ticket checkout, what should happen?":
+
+"if its a required question.. it is required."
+
+(Claude's reading, not her words: Claude had recommended in the same message that the website stop the buyer until the question is answered, and that the server not refuse it at ticket checkout, because the tickets are already saved by then.)
+
+Gina, 2026-12-07 (04:42 UTC), in a conversation about the email sent right after someone pays for tickets:
+
+"checkout email to buyer should be like a receipt and include what was paid."
+
+(Claude's reading, not her words: she said it about ticket checkout. Using it for a purchase with no ticket is Claude's reading, and she has not been asked about that on 2026-12-31.)

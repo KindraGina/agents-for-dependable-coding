@@ -214,6 +214,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 1. The "Accept the refund terms." box is hidden when there is no ticket in the cart (not built on 2026-12-27).
 2. Kinlia has no donation minimum and no donation maximum: the $1 minimum and the $10,000 maximum come out (not built on 2026-12-27). Stripe's own 50-cent minimum on a card payment is Stripe's, not Kinlia's.
 3. Membership wording (2026-12-27): on the community page a monthly or yearly membership says it can be cancelled to stop renewals and can't be refunded; a lifetime one says it is a one-time payment with nothing to renew and can't be refunded; the community leader's Refund window says memberships can't be refunded and monthly and yearly ones can be cancelled. Exact sentences in the owner-words file.
+4. A required checkout question must be answered (2026-11-27). The email a ticket buyer gets after paying is like a receipt and includes what was paid (2026-12-07).
 
 ---
 
