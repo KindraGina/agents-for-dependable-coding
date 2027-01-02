@@ -94,3 +94,14 @@ Passages cut from the bullet "Map every promise to a test." to pay for it, word 
 
 1. > (2026-11-27, kindra reminders-1-of-3: seven such one-line reverts passed all 83 planned tests.)
 2. > (2026-11-21, kinlia-web refund-reason-picker: test review's mutations found four named behaviors no test checked — keep the reason after a refusal, drop it after a network failure, lock the controls mid-refund, accept a "pending" refund — costing a test-review round, a fix round and a second code and test review.)
+
+### 2027-01-02 — kindra — When a plan makes existing code call a new function, list the existing tests whose stand-in copy of that module lacks it — agents/plan-creator.md
+
+Run: `docs/plans/2026-12-27-zero-dollar-donation-ticket.md` (kindra, server half).
+
+The plan added `EventTickets.apply_own_prices/1` and called it from both ticket-create controllers. Its "Existing Tests Pinning Current Behavior" section said no existing test was affected, because none posts a pay-what-you-want ticket. That was true of the behavior but missed the mechanism: four test files replace the whole `Kindra.Dating.Events.EventTickets` module with `with_mock`/`with_mocks` and no `[:passthrough]`, so any request through the routes would raise `UndefinedFunctionError`. Finalize rounds 1 to 5 re-ran every pasted command and did not see it. Round 5 returned READY and had even cited `event_ticket_controller_test.exs` line 242 (a Stripe mock), eight lines below one of the mocks that would break (line 234). Round 6 built the planned call in a scratch copy and got `1993 tests, 111 failures, 6 skipped`, 110 of them `apply_own_prices/1 is undefined`. The fix was one line in each of 25 mocks. Limit of the claim: round 6 also had a second finding (test commands aimed at the wrong folder), so this was not the only reason for that round. Finalize round 7 found 32 mocks of `EventTickets`: the 25 listed, 3 with `[:passthrough]`, and 4 that never reach the new call.
+
+Passages cut from the bullet "EXISTING-BEHAVIOR PRESERVATION (scope guardrail)" to pay for it, word for word (the second was shortened to one sentence; "Find those tests", which followed the first, became "Find the pinning tests"):
+
+1. > The April 2026 tier-upsell incident happened because a plan treated intentional 200-with-error-body rendering as "dead FallbackController clauses" — the contract was pinned by `event_ticket_controller_upsell_tiers_test.exs:503` and the change broke staging.
+2. > **Why (2026-10-31, kindra text-only-announcement-no-subject):** the plan read two test files and said no other test pinned the subject rule; controller test C5 did, through a `post_announcement/3` helper that defaults to `"channels" => ["sms"]`, and passed three finalize rounds before plan review caught it.
