@@ -243,6 +243,7 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-promo-code-rules-owner-words.md`.
 
 1. Six points, none built on 2027-01-01: a deleted code or link that was used leaves the host's list and stops working, while past orders and refunds stay right; a switched-off link opens the event page with no discount and counts no clicks or sales; an unfinished checkout stops counting as a use after 15 minutes and a refund gives the use back; a discount of 0 or less, or over 100%, is refused; each code saves on its own (server and website); codes that differ only by capital letters are the same code.
+2. A promo code works until its end time on the event's own clock; a code with no end date works until the event ends (2027-01-01; not built on that day).
 
 ---
 

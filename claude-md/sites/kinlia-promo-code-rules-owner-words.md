@@ -14,3 +14,7 @@ The six points as she saw them (Claude's wording, not hers; her word is "yes"):
 6. Capital letters in promo codes: "Today a host can save both "SAVE10" and "save10", and then a buyer who types either one gets an error at checkout. I recommend treating them as the same code, so the host sees "That code already exists on this event.""
 
 (None of this was built on 2027-01-01. The server half is planned in kindra `docs/plans/2026-12-26-promo-code-fixes.md`; the website half had no plan yet. Her 2026-12-26 words on two people editing the same event's promo codes are in `kinlia-organizer-rules-owner-words.md`.)
+
+Gina, 2027-01-01, pasted a note from another terminal about promo codes that stop working too early (in California a code set to end on a day is refused from about 4 PM that day; a code with no end date stops about 8 hours before the event ends; that note is pasted text, not her words) and asked: "does the plan fix this as well:". Claude said no, recommended adding it to the same plan, and wrote: "After the fix, a promo code would work until its end time on the event's own clock. A code with no end date would work until the event ends." Gina, 2027-01-01: "add it"
+
+(Not built on 2027-01-01; it is item 11 of the same kindra plan.)
