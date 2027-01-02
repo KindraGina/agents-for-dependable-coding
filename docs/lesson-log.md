@@ -62,3 +62,35 @@ Passage shortened in the rule "An insertion point must also name its enclosing M
 Run: the same.
 
 What the rules already cover: the 45-minute limit, checking whether ANOTHER terminal's run is frozen (idle 10 minutes), and not quietly retrying. What they do not cover: that the cause is known, that it is not the branch, and when to give up on your OWN silent run before 45 minutes. In this run 4 of 18 full runs of the branch froze. Test reviewer 1 took a crash dump and read it as "a deadlock in the mocking library"; test reviewer 2 corrected that; the coder hit three freezes in five runs after the develop merge, took another dump and ran develop twice to compare; then a separate diagnosis made five more full runs. It found Erlang 25.3.2.8 failing to wake its internal code purger (OTP-19008, erlang/otp#8119), fixed in 25.3.2.10. Evidence: `docs/plans/2026-12-17-addons-without-ticket-at-event-checkout-freeze-diagnosis.md`. On the same day the PR #2243 terminal also took a crash dump of a freeze in `SmsRemindersTest` waiting on Erlang's code_server (memory note `project_contact_form_really_sends_pr_2243.md`); that it is the same bug is likely, not shown. Strength of the claim: two of the four freezes have dumps that prove the cause; the other two only look the same. That upgrading stops the freezes is a strong hypothesis. The write-up in `docs/TODO.md` is on this branch only, and agents do not read that file before a test run. The lasting fix is the Erlang upgrade, which has its own card and needs the owner's approval; this sentence is meant to be deleted when it ships.
+
+### 2027-01-02 — kindra — Test a separate working copy in its own containers, not through the main folder's container — docs/claude-rules/docker-and-js-tests.md (kindra repo)
+
+Run: `docs/plans/2027-01-01-email-redesign-part-0-store-ticket-sale-price.md` (kindra).
+
+The plan's Testing Plan said "`docker-compose exec app mix test <file>`; a worktree uses the ephemeral container recipe in kindra CLAUDE.md". Finalize round 5 (finding F1) found that no such `mix test` recipe exists there, and that the file `CLAUDE.md` points to gives a command that tests the main checkout, which was at the old commit `e126c6fd3` without this branch's files. `mix test` also runs migrations first (`mix.exs`: `test: ["ecto.create --quiet", "ecto.migrate", "test"]`) and `config/test.exs` fixes the name `kindra_test`, so a run against the usual database would have added the new column to the database every terminal shares. The plan needed a sixth round. The wrong claim was already known: a Claude memory note verified on 2026-07-09 says it "is WRONG and should be corrected in the repo", but the repo was never corrected. With the private database, this run's full suite passed: 6556 tests, 0 failures, 57 skipped.
+
+The evaluator changed the fixed names `wt` / `wt-db` to a name unique to each worktree, because a second terminal using the same names would have tested against the first one's database.
+
+Passage replaced in that file, original text:
+
+**Instead, use the main project's running Docker container to run tests:**
+```bash
+# From ANY worktree, run tests via the main project's container:
+cd ~/Sites/kindra && docker-compose exec app mix test test/path/to/test.exs
+
+# Or use -e for test environment:
+cd ~/Sites/kindra && docker-compose exec -e MIX_ENV=test app mix test test/path/to/test.exs
+```
+
+The test files are shared across worktrees (same git repo), so the main container can see them all. The worktree is just a different checkout of the same code — Docker only needs to run in one place.
+
+### 2027-01-02 — kindra — When a plan saves a value that must stay fixed, plan a test that changes the original afterwards — agents/plan-creator.md
+
+Run: the same.
+
+Part 0 adds `event_tickets.sale_price_cents` because the two existing price fields are filled in later from that day's prices. The plan said "Written once when the ticket is created", but only in a migration comment, so it never became a row in the plan's promise table. Six finalize rounds and a plan review did not notice. The coder's own walk through the diff could not find it either: that step undoes lines that were added, and this fault is an extra save somewhere else. Test review round 1 saved the price again when a report fills in `net_price` (m4) and when the QR code is written at payment confirmation (m5). In both, a $50 ticket became 8000 cents after the host raised the price to $80, and all 35 new tests passed. The shipped code was right; only the test was missing. The fix was one test on both purchase routes and a second test-review round. That round also covered three missing carts, so this gap was not its only cause.
+
+Passages cut from the bullet "Map every promise to a test." to pay for it, word for word:
+
+1. > (2026-11-27, kindra reminders-1-of-3: seven such one-line reverts passed all 83 planned tests.)
+2. > (2026-11-21, kinlia-web refund-reason-picker: test review's mutations found four named behaviors no test checked — keep the reason after a refusal, drop it after a network failure, lock the controls mid-refund, accept a "pending" refund — costing a test-review round, a fix round and a second code and test review.)
