@@ -224,8 +224,9 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 1. Every Kinlia email gets redesigned so a lot of information is easy to read, lined up on the left (not built on 2027-01-01).
 2. An email feels like the community and Kinlia together: the community's name is the big heading and the Kinlia logo is small.
-3. A receipt shows the fees, and product pictures. The host's message sits under the item it belongs to, in a lightly shaded box.
+3. The look is the one in kindra `docs/plans/2027-01-01-email-design-samples/approved-design.html`: lilac page, one white card, thin lines between items, small gray item prices, the total with the fees under it. It has no product pictures or shaded message boxes; she asked for both earlier that day, then chose this cleaner layout.
 4. The feeling is "minimalist joy". Use the real Kinlia brand from the code; never invent characters or mascots.
+5. Her flock of six birds stands on top of the card, small, in place of Birdie. It is her choice "for now", so keep it one picture that is easy to swap. The receipt's headline is "Ooh, what did you get?".
 
 ---
 
