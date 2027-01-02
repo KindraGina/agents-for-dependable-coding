@@ -105,3 +105,15 @@ Passages cut from the bullet "EXISTING-BEHAVIOR PRESERVATION (scope guardrail)" 
 
 1. > The April 2026 tier-upsell incident happened because a plan treated intentional 200-with-error-body rendering as "dead FallbackController clauses" — the contract was pinned by `event_ticket_controller_upsell_tiers_test.exs:503` and the change broke staging.
 2. > **Why (2026-10-31, kindra text-only-announcement-no-subject):** the plan read two test files and said no other test pinned the subject rule; controller test C5 did, through a `post_announcement/3` helper that defaults to `"channels" => ["sms"]`, and passed three finalize rounds before plan review caught it.
+
+### 2027-01-02 — kindra — "The existing tests cover it" is not an answer unless the plan shows the exact test, one for each case — skills/finalize-plan/SKILL.md
+
+Run: the same.
+
+Finalize round 1 found the behavior-to-test table missing and built it. One of its rows read "Behavior: fixed tickets priced as before | 5, 6, existing suites". The plan copied that as "Fixed tickets priced as before | 5, 6, the existing suites". "Promo codes and affiliate links on fixed tickets unchanged", a separate promise in Behaviors to Preserve, got no row of its own. Six more finalize rounds and two plan-review rounds passed both. The change inserted a branch and a placeholder into two SQL price lists that are matched by position, so a slip could have moved a neighbouring price. Test review 1 broke the percentage affiliate line in `calculate_total_sum/1` and the percentage promo line in `calculate_total_sum_by_types/1`: 0 failures each time. Test review 2 repeated both against 562 tests: 0 failures. The first line decides what a buyer is charged ($20 instead of $15 with a 25% link). The app code was right; only tests were missing, and the gap was there before this branch. The coder's walk through the diff could not find it, because that step undoes lines the change added and these lines were already there. Fix: tests 15 to 18 and a second test-review round, which also covered smaller items.
+
+Passages shortened in that file to pay for it, word for word (the first is in "Causal and scope claims need a NEGATIVE control", the other two in Check 9; the full story of the third is under 2026-12-31 above):
+
+1. > **Why (Sept 18, 2026, Jest open-handle plan):** the plan claimed its fix was scoped to one Jest config by one mapping line. The mock file was in fact auto-registered in BOTH suites via `roots`, so deleting the mapping changed nothing. Three finalize rounds mechanically re-ran all 39 `Command:` blocks and could not see it — every block was a positive observation. Code review found it in one negative control.
+2. > (2026-11-25, kindra stripe-connect-return-to-portal: five finalize rounds passed the plan, then all three plan reviewers sent it back for exactly these, and the table exposed an untested behavior.)
+3. > (2026-12-28, kindra add-ons-without-ticket: no table and three READY verdicts; round 16 then found the plan could show a buyer $0.00 for a membership.)
