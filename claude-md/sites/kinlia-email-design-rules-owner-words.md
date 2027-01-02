@@ -84,3 +84,9 @@ Gina, 2027-01-01, later that evening, after Claude told her the chosen design ha
 "let's design this with the host's message in lightly shaded box so it is separate. I'm on the fence about the product and event pictures. What is best practice?"
 
 (Claude's note: the shaded box is decided, and replaces the plain version. Product and event pictures were not decided when this was written.)
+
+Gina, 2027-01-01, later that evening, after Claude opened samples with the shaded box, shown with and without pictures, and recommended small pictures for physical products only and no event photo:
+
+"emails looks great!"
+
+(Claude's note: she did not say which version, so the picture choice is Claude's recommendation, carried out unless she says otherwise, and not a decision of hers. `approved-design.html` now shows the shaded box, a small picture beside products that are shipped or picked up, and no event photo.)
