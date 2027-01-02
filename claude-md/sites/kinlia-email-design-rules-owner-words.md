@@ -52,3 +52,7 @@ And, after Claude suggested putting the community's name big at the top left and
 "i like this . Those birds area hystical looking"
 
 (Claude's reading, not her words: the flock replaces Birdie in emails. Her clean picture had no product pictures, item prices or shaded message boxes, so the sample left them out, although she had agreed to pictures and the shaded box earlier that day; she has not said which wins. Sample: kindra `docs/plans/2027-01-01-email-design-samples/community.html`. She had not given a final yes to the whole design when this was written.)
+
+Gina, 2027-01-01, later the same day, asked whether to show a small gray price beside each item (Claude suggested yes):
+
+"yes show the gray price."
