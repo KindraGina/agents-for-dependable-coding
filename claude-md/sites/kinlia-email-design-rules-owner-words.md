@@ -78,3 +78,9 @@ Gina, 2027-01-01, later that evening, sending a new picture of the flock with a 
 "i keep going back and forth and got some feedback. let's go with this one: [Image #14]"
 
 (Claude's note: this replaces the wide-eyed yellow bird above. The files `approved-design.html`, `flock-approved-original.png` and `flock-approved-cutout.png` in the samples folder now show this flock; the two email pictures are `top-birds-friendly.png` and `top-card-friendly.png`. The wide-eyed flock is kept there as `flock-wild-original.png`.)
+
+Gina, 2027-01-01, later that evening, after Claude told her the chosen design had no shaded box and no product or event pictures:
+
+"let's design this with the host's message in lightly shaded box so it is separate. I'm on the fence about the product and event pictures. What is best practice?"
+
+(Claude's note: the shaded box is decided, and replaces the plain version. Product and event pictures were not decided when this was written.)
