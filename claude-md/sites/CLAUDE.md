@@ -238,6 +238,14 @@ Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/c
 
 ---
 
+## Kinlia promo code and affiliate link rules (owner decision, 2027-01-01) — read before any promo code or affiliate link work, in any repo
+
+Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-promo-code-rules-owner-words.md`.
+
+1. Six points, none built on 2027-01-01: a deleted code or link that was used leaves the host's list and stops working, while past orders and refunds stay right; a switched-off link opens the event page with no discount and counts no clicks or sales; an unfinished checkout stops counting as a use after 15 minutes and a refund gives the use back; a discount of 0 or less, or over 100%, is refused; each code saves on its own (server and website); codes that differ only by capital letters are the same code.
+
+---
+
 ## Kinlia ticket sale date rules (owner decisions, 2026-12-30 and 2026-12-31) — read before any "tickets go on sale" or "Start selling" work, in any repo
 
 Claude's summary, not Gina's words. Her exact words: `~/claude-pipeline-agents/claude-md/sites/kinlia-ticket-sale-date-rules-owner-words.md`.
