@@ -77,7 +77,15 @@ Show everything in A's report for the human (the part under `# Report for the hu
 
 ### 4. Give B's side
 
-Directly after, in the same message, under the title "My side, as the builder". Take each shortfall, each limit or choice "you did not ask for", and each promise marked Partly, Missing or Changed, one by one:
+Directly after, in the same message, under the title "My side, as the builder".
+
+**Start with the pull request**, before any Agree or Disagree, so the human has the context without searching for it (Gina, 2027-01-01: "at the top under this header, list the pull request and what it does and why it was built"). If the run opened more than one, do this for each:
+
+- **Pull request:** its title, number and full clickable link, and whether it is open, a draft or merged right now (look it up in this turn).
+- **What it does:** one to three everyday sentences on what a real person will see or be able to do differently.
+- **Why it was built:** the problem it solves, and who had it. Take this from the plan; if the plan does not say why, say so instead of guessing.
+
+Then take each shortfall, each limit or choice "you did not ask for", and each promise marked Partly, Missing or Changed, one by one:
 
 - **Agree** or **Disagree**, then why, in everyday words.
 - **Look again before answering.** Open the real code, or the real page, in this turn and say what it showed. "I built it that way on purpose" or "the reviewers approved it" is not an answer.
