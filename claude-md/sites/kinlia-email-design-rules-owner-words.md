@@ -66,3 +66,9 @@ Then, sending the picture with the plain turquoise bird and the calmer yellow bi
 "for now let's use this. [Image #12]"
 
 (Claude's reading, not her words: the design is the one in kindra `docs/plans/2027-01-01-email-design-samples/approved-design.html`, and her picture is `flock-approved-original.png` in the same folder. "For now" means the birds may change later, so the flock should be one picture that can be swapped in one place. Claude's suggestion that serious emails, such as refunds and failed payments, use the same card without the birds has not been answered by her.)
+
+Gina, 2027-01-01, a few minutes later, changing the flock to the one with the plain turquoise bird and the wide-eyed yellow bird:
+
+"hmm.. maybe you are right and this one is better. [Image #13]."
+
+(Claude's note: this replaces the calmer yellow bird above. The files `approved-design.html`, `flock-approved-original.png` and `flock-approved-cutout.png` in the samples folder now show this flock.)
