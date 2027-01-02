@@ -34,3 +34,21 @@ And then, naming the direction she wants:
 "minamlist joy"
 
 (Claude's reading, not her words: never invent characters for Kinlia; start from the real brand in the code. Claude's next sample uses Birdie, the bird already on the organizer page of the website. She had not approved Birdie in emails when this was written.)
+
+Gina, 2027-01-01, later the same day, about a picture of six colorful birds singing on a branch, which she supplied:
+
+"what about this instead of birdie.. since it about communities.."
+
+Then, about a picture of a receipt she supplied (lilac background, one white card, the headline "Ooh, what did you get?", plain items with thin lines between them, a total, and a purple blob character peeking over the card):
+
+"what about this replacing the blob head with the birds. [Image #3] it is cleaner.."
+
+"this is a cleaner information design.. so combine clean inforamtion design with the flock of birds iwth the line about what did you get."
+
+"I think the flock is too large.. make it smaller."
+
+And, after Claude suggested putting the community's name big at the top left and moving the small Kinlia logo to the bottom:
+
+"i like this . Those birds area hystical looking"
+
+(Claude's reading, not her words: the flock replaces Birdie in emails. Her clean picture had no product pictures, item prices or shaded message boxes, so the sample left them out, although she had agreed to pictures and the shaded box earlier that day; she has not said which wins. Sample: kindra `docs/plans/2027-01-01-email-design-samples/community.html`. She had not given a final yes to the whole design when this was written.)
