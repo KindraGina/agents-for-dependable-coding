@@ -72,3 +72,9 @@ Gina, 2027-01-01, a few minutes later, changing the flock to the one with the pl
 "hmm.. maybe you are right and this one is better. [Image #13]."
 
 (Claude's note: this replaces the calmer yellow bird above. The files `approved-design.html`, `flock-approved-original.png` and `flock-approved-cutout.png` in the samples folder now show this flock.)
+
+Gina, 2027-01-01, later that evening, sending a new picture of the flock with a friendly yellow chick with ordinary brown eyes, and the turquoise bird with a small orange-tipped crest:
+
+"i keep going back and forth and got some feedback. let's go with this one: [Image #14]"
+
+(Claude's note: this replaces the wide-eyed yellow bird above. The files `approved-design.html`, `flock-approved-original.png` and `flock-approved-cutout.png` in the samples folder now show this flock; the two email pictures are `top-birds-friendly.png` and `top-card-friendly.png`. The wide-eyed flock is kept there as `flock-wild-original.png`.)
