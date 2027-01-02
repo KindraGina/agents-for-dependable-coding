@@ -85,7 +85,22 @@ Directly after, in the same message, under the title "My side, as the builder".
 - **What it does:** one to three everyday sentences on what a real person will see or be able to do differently.
 - **Why it was built:** the problem it solves, and who had it. Take this from the plan; if the plan does not say why, say so instead of guessing.
 
-Then take each shortfall, each limit or choice "you did not ask for", and each promise marked Partly, Missing or Changed, one by one:
+**Everything from this title to the end of the message must make sense to someone who reads only that**, and has not seen A's report, the plan or this terminal. **Why (Gina, 2027-01-01):** "i just want to ber able to read the final section and make choices.. but the wording is so cryptic i have no idea what it is about. for example.. it talks about here some sentence, but i have no idea what sentence". What she had been given was "The reused sentence: agree. The plan told me to use it, and I did."
+
+Then take each shortfall, each limit or choice "you did not ask for", and each promise marked Partly, Missing or Changed, one by one. Each gets a heading that says the point in a full sentence, then, in this order:
+
+1. **What this is about:** which page or button, who sees it, and what happens there. Quote word for word any sentence, label or message being discussed. Say who a kind of person is the first time you name them.
+2. **What the planning terminal said about it**, in one sentence.
+3. **Whether you agree, and why.**
+4. **"Nothing for you to decide."** or **"You have a decision to make: it is under 'Where this leaves you'."**
+
+Never point at something without saying what it is: no "the reused sentence", "the misleading message", "the gap", "all four kinds", "the website half" or "shortfall 2" on its own. Name the four kinds; quote the message.
+
+Too cryptic: "The reused sentence: agree. The plan told me to use it, and I did."
+
+Clear: "**The message people see when they are refused is one you wrote for a different page.** When a community event organizer (someone who can create events but does not lead the community) tries to change a product, they now see: 'Only community leaders manage this. To manage this section, please ask a community leader to add you as a community leader.' You wrote that for the Orders page. The planning terminal pointed out that you never said to use it on the products page too. I agree: the plan told me to reuse it. You have a decision to make: it is under 'Where this leaves you'."
+
+How to work out the answer for each point:
 
 - **Agree** or **Disagree**, then why, in everyday words.
 - **Look again before answering.** Open the real code, or the real page, in this turn and say what it showed. "I built it that way on purpose" or "the reviewers approved it" is not an answer.
@@ -101,10 +116,24 @@ End the message with:
 
 ```
 ## Where this leaves you
-**We agree on:** <each point, one full sentence>
-**We still disagree on:** <each point with both views in one sentence each, or "Nothing.">
-**Should you merge the pull request?** <B's recommendation and the reason. If A recommended something different, say that too.>
+
+### Decisions for you
+<"There is nothing for you to decide." or, numbered, for each one:>
+**1. <The decision as a plain question that makes sense by itself>**
+<What a person sees today, with the exact words or button. What would change if you say yes, and how big that change is. If the planning terminal and I disagree, both views, one sentence each.>
+**I recommend:** <one answer, and why>
+**If you do nothing:** <what happens, and whether it can wait>
+
+### Should you merge the pull request?
+<Yes or no first, then why, in everyday words. The link. What people will notice after it is merged. If another pull request goes with it, its link, what it does, and which to merge first. If A recommended something different, say that too. If it is already merged, say so instead.>
+
+### Still to happen
+<Anything left that is not a decision: what it is, who does it, when, and what stays wrong for people until then. Or "Nothing.">
 ```
+
+Put each decision in full here and only here; the point above just names it. Ask only what the human can really choose: never something they have already decided, and never "do you agree?" about something both terminals agree is fine. Give one recommendation, not a menu.
+
+**Before sending, read from "My side, as the builder" down as if you had seen nothing else.** For every "it", "this", "that sentence" and "the other half", check that the words right there say what it is. Rewrite any that do not.
 
 The skill ends here. Do not fix, commit, push or merge anything, and do not send the argument back to A: it is one round, and the human decides. They can keep talking to B in this terminal. If they approve a fix, it is built and reviewed under the usual rules; if they then ask to check again, run these steps again from step 1.
 
